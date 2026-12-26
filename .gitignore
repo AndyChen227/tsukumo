@@ -1,0 +1,57 @@
+# ============================================================
+# Private: local only, never on GitHub.
+# 只留在本地的私人内容，绝不上传。
+# ============================================================
+
+# Only the sample characters are public. Any other folder in characters/ stays
+# on this PC, so a model without sharing rights cannot be uploaded by accident.
+/characters/*
+!/characters/README.md
+!/characters/README.zh.md
+!/characters/NOTICE.md
+!/characters/sample-a/
+!/characters/sample-c/
+
+# Everything private inside the Unity project goes in this one folder.
+# The public code must never depend on it.
+/unity/Assets/_Local/
+/unity/Assets/_Local.meta
+
+# Secrets
+.env
+*.key
+*[Aa]pi[Kk]ey*.json
+
+# ============================================================
+# Unity generated files
+# ============================================================
+/unity/[Ll]ibrary/
+/unity/[Tt]emp/
+/unity/[Oo]bj/
+/unity/[Bb]uild/
+/unity/[Bb]uilds/
+/unity/[Ll]ogs/
+/unity/[Uu]ser[Ss]ettings/
+/unity/[Mm]emoryCaptures/
+/unity/[Rr]ecordings/
+*.csproj
+*.sln
+*.suo
+*.user
+*.pidb
+*.booproj
+*.unityproj
+*.pdb
+*.mdb
+*.apk
+*.unitypackage
+sysinfo.txt
+crashlytics-build.properties
+
+# Editors and OS
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
