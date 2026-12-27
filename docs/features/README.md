@@ -21,6 +21,9 @@ Every feature has its own page, and every page has the same three parts:
 | 🖱️ | [Mouse and dragging](mouse-and-dragging.md) | She can be grabbed by the body. Clicks beside her reach the app behind |
 | 📍 | [Where she stands](position-and-screens.md) | Bottom right with her feet on the taskbar, always on top, the same size on every screen |
 | 🎭 | [Loading a character](character-loading.md) | The app reads a character folder when it starts |
+| 💃 | [Movements](movements.md) | She breathes, blinks, shifts her weight and stretches now and then |
+| 😊 | [Expressions](expressions.md) | One name changes her face, whatever kind of face the model has |
+| 📋 | [Right-click menu](right-click-menu.md) | A right-click on her: movements, expressions, quit |
 | 📦 | [Building the app](building-the-app.md) | One menu click turns the project into an app you can double-click |
 
 How they connect:
@@ -31,10 +34,15 @@ flowchart TD
     build["📦 Building the app"] --> start(["The app starts"])
     start --> load["🎭 Loading a character"]
     start --> win["🪟 Transparent window"]
+    load --> move["💃 Movements"]
+    load --> face["😊 Expressions"]
     win --> edges["🪜 Smooth edges"]
     win --> place["📍 Where she stands"]
     edges --> mouse["🖱️ Mouse and dragging"]
     place --> mouse
+    mouse --> menu["📋 Right-click menu"]
+    move --> menu
+    face --> menu
 ```
 
 ## ⏳ Planned, not built
@@ -43,7 +51,6 @@ These have no page yet, because there is nothing to explain yet. A page is writt
 
 | | Feature | Stage |
 | :-: | --- | :-: |
-| 💃 | Movements and facial expressions | 1 |
 | 💬 | Typed chat with a speech bubble | 1 |
 | 🗯️ | Starting a conversation by herself | 1 |
 | 🔀 | Switching characters and outfits while the app runs | 1 |

@@ -12,7 +12,8 @@ flowchart TD
     s1["1 · 建好项目"]:::done --> s2["2 · 角色出现在 Unity 里"]:::done
     s2 --> s3["3 · 站上桌面"]:::done
     s3 --> s4["4 · 公开仓库<br>和示例角色"]:::done
-    s4 --> s5["5 · 动作和表情"]:::next
+    s4 --> s5["5 · 动作和表情"]:::done
+    s5 --> s6["6 · 打字聊天"]:::next
     classDef done fill:#d3f9d8,stroke:#2f9e44,color:#1b1b1b
     classDef next fill:#fff3bf,stroke:#f08c00,color:#1b1b1b
 ```
@@ -23,7 +24,8 @@ flowchart TD
 | 2 | [🎨 角色出现在 Unity 里](02-character-in-unity.zh.md) | 2026 年 12 月 26 日 | 我的角色全身显示，有描边和卡通阴影 |
 | 3 | [🪟 站上桌面](03-onto-the-desktop.zh.md) | 2026 年 12 月 26 日 | 她站在桌面上：背景透明、在最上层、可以拖动、点她旁边会穿过去 |
 | 4 | [🎭 公开仓库和示例角色](04-public-repo-and-samples.zh.md) | 2026 年 12 月 26 日 | 一个整理好的公开仓库，任何人都能打包出程序并看到角色 |
-| 5 | 💃 动作和表情 | 下一步 | |
+| 5 | [💃 动作和表情](05-movements-and-expressions.zh.md) | 2026 年 12 月 26 日 | 她会眨眼、呼吸、伸懒腰，能换表情；在她身上点右键有菜单 |
+| 6 | 💬 打字聊天 | 下一步 | |
 
 ## ✍️ 每一章都有同样的五部分
 

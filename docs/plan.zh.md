@@ -52,7 +52,7 @@ flowchart BT
 - [x] 角色在 Unity 里用卡通渲染显示出来。这一步用的是我自己的私人角色。→ [日志 2](journal/02-character-in-unity.zh.md)
 - [x] 透明窗口：始终在最上层、可以拖动、点身体以外的地方会穿过去。→ [日志 3](journal/03-onto-the-desktop.zh.md)
 - [x] 读取并显示示例角色。→ [日志 4](journal/04-public-repo-and-samples.zh.md)
-- [ ] 动作和表情。
+- [x] 动作和表情：眨眼、呼吸、伸懒腰，能换表情。→ [日志 5](journal/05-movements-and-expressions.zh.md)
 - [ ] 打字聊天。
 - [ ] 她自己主动开口。
 - [ ] 切换角色和衣服。
@@ -95,8 +95,8 @@ flowchart BT
 flowchart TD
     setup["Unity 项目"]:::done --> desk["站上桌面"]:::done
     desk --> samples["示例角色"]:::done
-    desk --> move["动作和表情"]:::next
-    desk --> chat["打字聊天"]
+    desk --> move["动作和表情"]:::done
+    desk --> chat["打字聊天"]:::next
     samples --> switch["切换角色和衣服"]
     move --> first["主动开口"]
     chat --> first

@@ -52,7 +52,7 @@ This is version 1.
 - [x] A character shown in Unity with cartoon shading. Done with my own private character. → [Journal 2](journal/02-character-in-unity.md)
 - [x] Transparent window: always on top, draggable, clicks beside the body pass through. → [Journal 3](journal/03-onto-the-desktop.md)
 - [x] Load and show the sample characters. → [Journal 4](journal/04-public-repo-and-samples.md)
-- [ ] Movements and facial expressions.
+- [x] Movements and facial expressions: blinking, breathing, stretching, changing her expression. → [Journal 5](journal/05-movements-and-expressions.md)
 - [ ] Typed chat.
 - [ ] She starts a conversation by herself.
 - [ ] Switch between characters and outfits.
@@ -95,8 +95,8 @@ Highlight 2. A reminder by the clock does not know whether I really drank. A sma
 flowchart TD
     setup["Unity project"]:::done --> desk["On the desktop"]:::done
     desk --> samples["Sample characters"]:::done
-    desk --> move["Movements and<br>expressions"]:::next
-    desk --> chat["Typed chat"]
+    desk --> move["Movements and<br>expressions"]:::done
+    desk --> chat["Typed chat"]:::next
     samples --> switch["Switch characters<br>and outfits"]
     move --> first["She speaks first"]
     chat --> first

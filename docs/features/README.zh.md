@@ -21,6 +21,9 @@
 | 🖱️ | [鼠标和拖动](mouse-and-dragging.zh.md) | 按住身体可以拖动，点她旁边会点到后面的程序 |
 | 📍 | [她站在哪里](position-and-screens.zh.md) | 屏幕右下角，脚踩任务栏，始终在最上层，在每块屏幕上一样大 |
 | 🎭 | [读取角色](character-loading.zh.md) | 程序启动时读取一个角色文件夹 |
+| 💃 | [动作](movements.zh.md) | 她会呼吸、眨眼、换重心，隔一会儿伸个懒腰 |
+| 😊 | [表情](expressions.zh.md) | 说一个名字就能换表情，不管模型的脸是哪一种 |
+| 📋 | [右键菜单](right-click-menu.zh.md) | 在她身上点右键：做动作、换表情、退出 |
 | 📦 | [打包成程序](building-the-app.zh.md) | 点一下菜单，就把项目变成可以双击打开的程序 |
 
 它们之间的关系：
@@ -31,10 +34,15 @@ flowchart TD
     build["📦 打包成程序"] --> start(["程序启动"])
     start --> load["🎭 读取角色"]
     start --> win["🪟 透明窗口"]
+    load --> move["💃 动作"]
+    load --> face["😊 表情"]
     win --> edges["🪜 平滑的边缘"]
     win --> place["📍 她站在哪里"]
     edges --> mouse["🖱️ 鼠标和拖动"]
     place --> mouse
+    mouse --> menu["📋 右键菜单"]
+    move --> menu
+    face --> menu
 ```
 
 ## ⏳ 计划中，还没做
@@ -43,7 +51,6 @@ flowchart TD
 
 | | 功能 | 阶段 |
 | :-: | --- | :-: |
-| 💃 | 动作和表情 | 1 |
 | 💬 | 打字聊天，用文字气泡回答 | 1 |
 | 🗯️ | 主动开口 | 1 |
 | 🔀 | 运行中切换角色和衣服 | 1 |

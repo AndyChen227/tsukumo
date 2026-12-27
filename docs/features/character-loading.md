@@ -20,28 +20,30 @@ When the app starts, it reads one character folder and shows that character: arm
 flowchart TD
     a["1 · Which character?<br>the start argument, otherwise the default"] --> b["2 · Read characters/ID/character.json<br>name and default outfit"]
     b --> c["3 · Load outfits/OUTFIT/model.vrm<br>hidden for now"]
-    c --> d["4 · Lower the arms"]
-    d --> e["5 · Show her"]
-    e --> f["6 · Place the camera<br>to fit her height"]
+    c --> d["4 · Place the camera<br>to fit her height"]
+    d --> e["5 · Bring her to life<br>arms down, breathing and blinking"]
+    e --> f["6 · Show her"]
 ```
 
 **1 · Which character.** A **start argument** is extra text after the program's name, such as `-character sample-c`. If there is none, the app uses the name that is set in the scene.
 
 **2 · The description file.** `character.json` is a small text file in the **JSON** format, a common way to write down names and values. The app reads two values from it: `name` and `defaultOutfit`. The folder layout is on the page [Character folders](../character-format.md).
 
-**3 · The model.** The model is a **VRM** file, a format for 3D characters. The package UniVRM turns it into something Unity can draw. Loading takes a moment. It runs **asynchronously**, which means the app does not freeze while it waits. There are two versions of the format, VRM 0.x and VRM 1.0. Both can be read, and the older one is converted while loading. The model stays hidden at first, so that nobody sees the next step happen.
+**3 · The model.** The model is a **VRM** file, a format for 3D characters. The package UniVRM turns it into something Unity can draw. Loading takes a moment. It runs **asynchronously**, which means the app does not freeze while it waits. There are two versions of the format, VRM 0.x and VRM 1.0. Both can be read, and the older one is converted while loading. The model stays hidden at first, so that nobody sees the next two steps happen.
 
-**4 · The arms.** Models are saved with their arms straight out to the sides. A model has a skeleton of **bones** inside, and moving a bone moves the body around it. Every VRM model has the same standard set of bones, so the app can turn both upper-arm bones down by 72 degrees without knowing anything else about the model.
+**4 · The camera.** Characters differ in height. The app reads how high the head bone is, adds 0.32 metres for the top of the head and the hair, and calls that the top. Then it places the camera at half that height, at a distance of about three times that height. With a view angle of 20 degrees, the picture is then always 6% taller than that top, whatever her height. This happens while the model still stands in the pose it was loaded in, so that the height is measured correctly. The window gets some headroom on top of this, see [Where she stands](position-and-screens.md).
+
+<img src="../assets/camera.en.svg" alt="Side view. A character on the left, a camera on the right at half her height. Dashed lines from the camera reach just above her head and just below her feet" width="100%">
+
+**5 · Bring her to life.** Models are saved with their arms straight out to the sides. A model has a skeleton of **bones** inside, and moving a bone moves the body around it. Every VRM model has the same standard set of bones, so the app can turn both upper-arm bones down by 72 degrees, and bend elbows and fingers a little, without knowing anything else about the model.
+
+In the same step the app gives the model a component called `Character`. From this moment she breathes and blinks, and her expression can be changed. See [Movements](movements.md) and [Expressions](expressions.md).
 
 <img src="../assets/compare-arms.png" alt="Left: sample character A with her arms straight out to the sides, cut off by the edges of the window. Right: the same character with her arms lowered" width="80%">
 
-<sub>Left: step 4 switched off, on purpose, for this picture. Right: what the app does.</sub>
+<sub>Left: lowering the arms switched off, on purpose, for this picture. Right: with the arms lowered. Both pictures were taken before movements were added, when the arms still hung down straight.</sub>
 
-**5 · Show her.** Only now does the model become visible.
-
-**6 · The camera.** Characters differ in height. The app reads how high the head bone is, adds 0.32 metres for the top of the head and the hair, and calls that the top. Then it places the camera at half that height, at a distance of about three times that height. With a view angle of 20 degrees, the picture is then always 6% taller than that top, whatever her height.
-
-<img src="../assets/camera.en.svg" alt="Side view. A character on the left, a camera on the right at half her height. Dashed lines from the camera reach just above her head and just below her feet" width="100%">
+**6 · Show her.** Only now does the model become visible.
 
 ### One hidden trap
 
@@ -60,6 +62,6 @@ Unity packs into the app only what the scene refers to. A model that is read fro
 | --- | --- | --- |
 | [`CharacterLoader.cs`](../../unity/Assets/Tsukumo/Characters/CharacterLoader.cs) | `StartArgument` | Step 1 |
 | | `CharactersFolder` | Finds the folder: beside the app, or at the top of the repository when run inside Unity |
-| | `LoadAsync` | Steps 2, 3 and 5 |
-| | `LowerArms` | Step 4 |
-| | `Frame` | Step 6 |
+| | `LoadAsync` | Steps 2, 3 and 6 |
+| | `Frame` | Step 4 |
+| | `BringToLife` | Step 5 |

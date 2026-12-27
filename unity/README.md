@@ -26,7 +26,7 @@ To start with the other character, run this in that folder:
 .\Tsukumo.exe -character sample-c
 ```
 
-`sample-c` is the name of a folder in `characters`, next to the app. The see-through window works only in the built app, not inside Unity. To close the app, end `Tsukumo` in Task Manager.
+`sample-c` is the name of a folder in `characters`, next to the app. The see-through window works only in the built app, not inside Unity. To close the app, right-click on her and choose Quit.
 
 ## 🧩 Made by others
 

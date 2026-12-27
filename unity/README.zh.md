@@ -26,7 +26,7 @@
 .\Tsukumo.exe -character sample-c
 ```
 
-`sample-c` 是程序旁边 `characters` 里的文件夹名。透明窗口只在打包后的程序里有效，在 Unity 里看不到。要关闭程序，请在任务管理器里结束 `Tsukumo`。
+`sample-c` 是程序旁边 `characters` 里的文件夹名。透明窗口只在打包后的程序里有效，在 Unity 里看不到。要关闭程序，在她身上点右键，选“退出”。
 
 ## 🧩 用到的别人的作品
 

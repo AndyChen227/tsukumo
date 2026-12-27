@@ -21,13 +21,13 @@ The app has to know, at any moment, whether the mouse is on her body. It keeps a
 
 <sub>Left: what you see. Right: what the app looks at, saved from the running app and enlarged. White means "body". The pale shapes at the left edge belong to the test background behind her.</sub>
 
-The silhouette is made from the picture that was just drawn. It stores only alpha, which is the "how solid" value of every pixel. It is half as wide and half as tall as the window, 158 × 264 on my screen, because that is precise enough for a mouse.
+The silhouette is made from the picture that was just drawn. It stores only alpha, which is the "how solid" value of every pixel. It is half as wide and half as tall as the window, 119 × 238 on my screen, because that is precise enough for a mouse.
 
 The picture lives in the graphics card's memory, and the code that reads the mouse cannot look there directly. So the app asks for a copy. The copy arrives a moment later, and the app does not wait for it. Only one request is on its way at a time.
 
 ### What happens in every frame
 
-A **frame** is one picture of the animation. The app draws 30 of them per second, and 60 while the mouse is on her.
+A **frame** is one picture of the animation. The app draws 60 of them per second.
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
@@ -66,9 +66,9 @@ Three details:
 
 ## ⚠️ Limits
 
-- The silhouette is always a moment old, because the copy takes time to arrive. While she stands still this makes no difference.
+- The silhouette is always a moment old, because the copy takes time to arrive. While she stands, she moves less than a pixel per frame, so this makes no difference. In a stretch her hands move fast, and the silhouette is a few pixels behind the picture.
 - It is accurate to two screen pixels, because it is half the window's size.
-- Only the main mouse button is used. There is no right-click menu yet.
+- This page is about the main mouse button only. For the other one, see [Right-click menu](right-click-menu.md).
 
 ## 📂 Where the code is
 

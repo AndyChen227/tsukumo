@@ -34,8 +34,8 @@ On my main screen the numbers are:
 
 | | Width × height | Pixels |
 | --- | :-: | --: |
-| Window | 317 × 529 | 167,693 |
-| Hidden picture | 951 × 1587 | 1,509,237 |
+| Window | 238 × 476 | 113,288 |
+| Hidden picture | 714 × 1428 | 1,019,592 |
 
 That is nine times the drawing work. For a window this small it is affordable.
 

@@ -6,7 +6,7 @@
 
 Every special word used in these pages, in plain language. The words are grouped by topic, not by alphabet, because words of one topic explain each other.
 
-[🪟 Windows](#-windows-and-the-desktop) · [🎨 Pictures](#-pictures-and-colour) · [🧍 3D characters](#-3d-characters) · [🧰 Unity](#-unity) · [🌳 Git and GitHub](#-git-and-github) · [🧪 How the project is run](#-how-the-project-is-run)
+[🪟 Windows](#-windows-and-the-desktop) · [🎨 Pictures](#-pictures-and-colour) · [🧍 3D characters](#-3d-characters) · [💃 Movements](#-movements-and-expressions) · [🧰 Unity](#-unity) · [🌳 Git and GitHub](#-git-and-github) · [🧪 How the project is run](#-how-the-project-is-run)
 
 ## 🪟 Windows and the desktop
 
@@ -35,7 +35,7 @@ Every special word used in these pages, in plain language. The words are grouped
 | **Gamma** | The curve between the numbers stored for a colour and the amount of light on the screen | [Smooth edges](features/smooth-edges.md) |
 | **Aliasing** | Stair steps along slanted or curved edges | [Smooth edges](features/smooth-edges.md) |
 | **Oversampling** | Drawing a picture larger than needed and averaging it down, to smooth the edges | [Smooth edges](features/smooth-edges.md) |
-| **Frame** (of animation) | One picture of a moving image. The app draws 30 or 60 per second | |
+| **Frame** (of animation) | One picture of a moving image. The app draws 60 per second | [Movements](features/movements.md) |
 | **Graphics card** | The part of a PC that draws pictures. Also called GPU | |
 | **Shader** | A small program that runs on the graphics card, once for every pixel | [Smooth edges](features/smooth-edges.md) |
 | **Swapchain** | The small set of pictures a program takes turns drawing into and showing | [Transparent window](features/transparent-window.md) |
@@ -47,7 +47,7 @@ Every special word used in these pages, in plain language. The words are grouped
 | Word | Meaning | More |
 | --- | --- | --- |
 | **Model** | The 3D shape of a character, together with its colours | |
-| **Bone**, **skeleton** | Invisible sticks inside a model. Turning a bone moves the body around it | [Loading a character](features/character-loading.md) |
+| **Bone**, **skeleton** | Invisible sticks inside a model. Turning a bone moves the body around it | [Movements](features/movements.md) |
 | **T-pose** | The pose in which models are saved: standing, arms straight out to the sides | [Loading a character](features/character-loading.md) |
 | **VRM** | A file format for 3D characters with a standard skeleton | [Character folders](character-format.md) |
 | **`.glb`**, **glTF** | A common file format for 3D models of any kind. VRM is built on top of it | [Journal step 2](journal/02-character-in-unity.md) |
@@ -56,6 +56,21 @@ Every special word used in these pages, in plain language. The words are grouped
 | **Camera** | The viewpoint from which Unity draws the scene | [Loading a character](features/character-loading.md) |
 | **View angle** | How wide the camera sees. Also called field of view | [Loading a character](features/character-loading.md) |
 | **Outfit** | One set of clothes. In this project, one outfit is one model file | [Character folders](character-format.md) |
+
+## 💃 Movements and expressions
+
+| Word | Meaning | More |
+| --- | --- | --- |
+| **Movement** | In this project: a movement of the body that code works out, such as the stretch | [Movements](features/movements.md) |
+| **Frame rate** | How many frames are drawn per second. The higher, the more continuous a movement looks | [Movements](features/movements.md) |
+| **Easing** | Starting slowly and stopping slowly, instead of moving at one steady speed | [Movements](features/movements.md) |
+| **Perlin noise** | A number that drifts smoothly and never repeats. Used to imitate the small swaying of someone standing | [Movements](features/movements.md) |
+| **Expression** | A face with a name, such as `happy` | [Expressions](features/expressions.md) |
+| **Blend shape** | A "reshaped face" stored in a model. It can be mixed with the ordinary face in any proportion | [Expressions](features/expressions.md) |
+| **Texture** | A picture that is laid onto the surface of a model | [Expressions](features/expressions.md) |
+| **Texture coordinates**, **UV** | Which spot of the texture belongs to each point of the model's surface | [Expressions](features/expressions.md) |
+| **Interface** | An agreement: whatever happens inside, it is used in the same way from outside | [Expressions](features/expressions.md) |
+| **Thread** | One "worker" inside a program that does things in order. A program can have several | [Right-click menu](features/right-click-menu.md) |
 
 ## 🧰 Unity
 

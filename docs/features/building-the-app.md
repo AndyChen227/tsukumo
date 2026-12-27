@@ -78,7 +78,7 @@ This way a character can be added or changed without building again. A folder is
 - It builds for 64-bit Windows only, and you need Unity 2021.3 to do it.
 - The copy step takes **every** folder in `characters/` that has a `character.json`, also folders that are not on GitHub. Look into the `characters` folder of a build before you give that build to someone.
 - The folder `unity/Builds/` is ignored by git. An app is something made from the source, so it does not belong in the repository.
-- The app has no window frame, so there is no ✕ to close it. For now it is closed in the Task Manager.
+- The app has no window frame, so there is no ✕ to close it. To close it, right-click on her and choose Quit, see [Right-click menu](right-click-menu.md).
 
 ## 📂 Where the code is
 

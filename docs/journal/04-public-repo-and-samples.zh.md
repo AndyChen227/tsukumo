@@ -4,7 +4,7 @@
 
 # 🎭 第 4 步 · 公开仓库和示例角色
 
-<sub>2026 年 12 月 26 日 · [← 第 3 步](03-onto-the-desktop.zh.md) · 下一章：动作和表情</sub>
+<sub>2026 年 12 月 26 日 · [← 第 3 步](03-onto-the-desktop.zh.md) · [第 5 步 →](05-movements-and-expressions.zh.md)</sub>
 
 | 🧑 我决定和检查的 | 🤖 Claude 做的 |
 | --- | --- |

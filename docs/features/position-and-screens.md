@@ -19,10 +19,17 @@ Windows can tell a program how large the main screen is **without the taskbar**.
 | | Rule | On my main screen |
 | --- | --- | --- |
 | Work area | from Windows | 2560 × 1392 |
-| Window height | 38% of the work area's height | 529 |
-| Window width | 60% of the window's height | 317 |
+| View height | 28.5% of the work area's height | 397 |
+| Window width | 60% of the view height | 238 |
+| Window height | the view height plus 20% headroom | 476 |
 
-Both percentages are settings of `DesktopCompanion`: `heightOnScreen` and `aspect`. The character's body is a little smaller than the window, about a third of the screen's height.
+The **view** is the part of the picture the camera uses for her while she stands. The three numbers are settings of `DesktopCompanion`: `heightOnScreen`, `aspect` and `headroom`. The character's body is a little smaller than the view, about a quarter of the screen's height.
+
+### Headroom
+
+When she [stretches](movements.md), her hands go above her head. If the window were only as tall as the view, its top edge would cut the hands off. So the window is 20% taller, upwards.
+
+The hard part: the window gets taller, but she must not get bigger or move. The answer is to let the camera see more **only upwards**, by the same share, while the bottom and both sides stay where they are. The extra strip of window then shows exactly the space above her head, and she herself keeps her place and her size.
 
 ### Position at the start: by the body, not by the window
 
@@ -73,5 +80,6 @@ This one check solves two problems:
 | | `Place` | Moves and sizes the window, marks it topmost, does not activate it |
 | | `Area`, `IsTopmost` | What the guard reads |
 | [`DesktopCompanion.cs`](../../unity/Assets/Tsukumo/Desktop/DesktopCompanion.cs) | `Start`, `StartArea` | Size and first position |
+| | `LateUpdate` | Lets the camera see more upwards only, for the headroom |
 | | `StandOnTaskbar` | Shifts the window by the body |
 | | `Update` | The guard |

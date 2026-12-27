@@ -15,7 +15,7 @@ The program is a team of three. Most of the work is done by ready-made software.
 | Worker | What it is | Its job here |
 | --- | --- | --- |
 | 🎮 **Unity** | A ready-made program for making 3D apps and games, called an engine | Draws the 3D character many times per second, reads model files, and turns the project into an app you can double-click |
-| 🧵 **Our own code** | 5 files, 563 lines, written in the language C# | Chooses and loads the character. Turns the window into a see-through one. Decides what the mouse does |
+| 🧵 **Our own code** | 13 files, 1214 lines, written in the language C# | Chooses and loads the character. Makes her move and change her face. Turns the window into a see-through one. Decides what the mouse does |
 | 🪟 **Windows** | The operating system | Owns the window, blends it with whatever is behind it, and reports where the mouse is |
 
 ## 🗺️ Map of the parts
@@ -28,13 +28,16 @@ flowchart TB
         cam["Camera"]
         loader["CharacterLoader<br>loads the character"]
         companion["DesktopCompanion<br>runs the desktop window"]
+        menu["CharacterMenu<br>right-click menu"]
+        character["Character<br>movements and<br>expressions"]
         cam --- loader
         cam --- companion
     end
     subgraph helpers["🧰 Helpers"]
-        univrm["UniVRM, made by others<br>reads .vrm files"]
-        shader["DesktopPresent shader<br>finishes the picture"]
-        native["NativeWindow<br>talks to Windows"]
+        univrm["UniVRM<br>made by others<br>reads .vrm files"]
+        body["CharacterBones<br>Movement<br>LooseBones<br>VrmFace"]
+        shader["DesktopPresent<br>shader: finishes<br>the picture"]
+        native["NativeWindow<br>NativeMenu<br>talk to Windows"]
     end
     subgraph win["🪟 Windows"]
         dwm["Desktop Window Manager<br>blends all windows"]
@@ -42,8 +45,13 @@ flowchart TB
     end
     folder --> loader
     loader --> univrm
+    loader --> character
+    character --> body
+    companion --> menu
+    menu --> character
     companion --> shader
     companion --> native
+    menu --> native
     native --> dwm
     dwm --> screen
 ```
@@ -52,17 +60,19 @@ Some words in this map:
 
 - A **scene** is Unity's word for one "room" with everything in it. Ours holds a camera and a light. The character is put in when the app starts.
 - A **camera** decides what is in the picture, just like a real one.
-- A **component** is a piece of behaviour attached to something in the scene. `CharacterLoader` and `DesktopCompanion` are two components, and both are attached to the camera.
+- A **component** is a piece of behaviour attached to something in the scene. `CharacterLoader`, `DesktopCompanion` and `CharacterMenu` are three components attached to the camera. `Character` is a component too. It is attached to the character when she is loaded, which is what the arrow from `CharacterLoader` to it means.
 - A **shader** is a tiny program that runs on the graphics card and decides the colour of each pixel.
+- Among the helpers, `CharacterBones`, `Movement` and `LooseBones` look after bones and movements, and `VrmFace` looks after the face.
 
 ## 🎞️ What happens in one frame
 
-A **frame** is one finished picture. The app makes 30 of them per second, or 60 while the mouse is on the character. Every frame travels along two paths: one to the screen, and a smaller one that tells the program where the body is.
+A **frame** is one finished picture. The app makes 60 of them per second. At the start of every frame, `Character` works out her pose and her expression for this moment, see [Movements](features/movements.md). Then the picture travels along two paths: one to the screen, and a smaller one that tells the program where the body is.
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
-    model["3D character<br>and light"] --> big["Big picture<br>3 times wider and taller,<br>colour and alpha"]
+    pose["Work out the pose and<br>expression for this frame"] --> model["3D character<br>and light"]
+    model --> big["Big picture<br>3 times wider and taller,<br>colour and alpha"]
     big --> avg["Shader averages<br>3 x 3 pixels into one"]
     avg --> winpic["Window picture"]
     winpic --> dwm["Windows blends it with<br>what is behind"]
@@ -76,7 +86,7 @@ flowchart TD
 
 **Alpha** is a fourth number stored with every pixel, next to red, green and blue. It says how solid the pixel is: 0 is completely see-through, 1 is completely solid. Almost every trick in this project is about keeping alpha correct on the way to the screen.
 
-On my 2560 × 1440 screen the window picture is 317 × 529 pixels, the big picture is 951 × 1587, and the silhouette is 158 × 264.
+On my 2560 × 1440 screen the window picture is 238 × 476 pixels, the big picture is 714 × 1428, and the silhouette is 119 × 238.
 
 ## 🚀 What happens when the app starts
 
@@ -92,13 +102,14 @@ sequenceDiagram
     DC->>Win: remove the frame
     Note over App: start logo, scene loads
     CL->>CL: read character.json
-    CL->>App: model in, arms down
+    CL->>App: model in, brought to life
     DC->>Win: size, see-through, on top
     App-->>DC: first silhouette
     DC->>Win: stand on the taskbar
     loop every frame
         DC->>Win: where is the mouse?
         DC->>Win: catch or pass clicks
+        App->>App: her pose and expression
     end
 ```
 
@@ -106,10 +117,10 @@ The same in words:
 
 1. You double-click `Tsukumo.exe`, and Unity opens an ordinary window.
 2. Before the start logo appears, `DesktopCompanion` removes the frame and moves the window to the corner where she will stand.
-3. The scene loads. `CharacterLoader` reads `character.json`, loads `model.vrm`, lowers the arms and aims the camera.
+3. The scene loads. `CharacterLoader` reads `character.json`, loads `model.vrm`, aims the camera, lowers her arms and gives her a `Character`. From this moment she breathes and blinks.
 4. `DesktopCompanion` sets the window's size, makes it see-through and keeps it on top.
 5. When the first silhouette arrives, it moves the window so that her feet stand on the taskbar.
-6. From then on, in every frame, it asks where the mouse is and whether the button is down. Then it lets the window catch the mouse or pass it on, and follows a drag.
+6. From then on, in every frame, it asks where the mouse is and whether a button is down. Then it lets the window catch the mouse or pass it on, follows a drag, and opens the menu on a right-click on her body.
 
 ## 📂 The files
 
@@ -117,13 +128,34 @@ All of our own code is in [`unity/Assets/Tsukumo/`](../unity/Assets/Tsukumo).
 
 | File | Lines | Job | Explained in |
 | --- | :-: | --- | --- |
-| [`Characters/CharacterLoader.cs`](../unity/Assets/Tsukumo/Characters/CharacterLoader.cs) | 84 | Reads a character folder, loads the model, lowers the arms, aims the camera | [Loading a character](features/character-loading.md) |
-| [`Desktop/DesktopCompanion.cs`](../unity/Assets/Tsukumo/Desktop/DesktopCompanion.cs) | 193 | The conductor: size, position, the two pictures, the mouse | [Mouse and dragging](features/mouse-and-dragging.md), [Where she stands](features/position-and-screens.md) |
-| [`Desktop/NativeWindow.cs`](../unity/Assets/Tsukumo/Desktop/NativeWindow.cs) | 141 | Every request to Windows is in this one file | [Transparent window](features/transparent-window.md) |
+| [`Characters/CharacterLoader.cs`](../unity/Assets/Tsukumo/Characters/CharacterLoader.cs) | 84 | Reads a character folder, loads the model, aims the camera, brings her to life | [Loading a character](features/character-loading.md) |
+| [`Characters/Character.cs`](../unity/Assets/Tsukumo/Characters/Character.cs) | 160 | The character as the rest of the app sees her: change her face, let her move. Breathing and blinking happen by themselves | [Movements](features/movements.md), [Expressions](features/expressions.md) |
+| [`Characters/CharacterBones.cs`](../unity/Assets/Tsukumo/Characters/CharacterBones.cs) | 125 | Turns the bones of any human-shaped model in the same way | [Movements](features/movements.md) |
+| [`Characters/Movement.cs`](../unity/Assets/Tsukumo/Characters/Movement.cs) | 68 | What all movements have in common, and the stretch | [Movements](features/movements.md) |
+| [`Characters/LooseBones.cs`](../unity/Assets/Tsukumo/Characters/LooseBones.cs) | 56 | Lets hair and skirts swing after the body | [Movements](features/movements.md) |
+| [`Characters/IFace.cs`](../unity/Assets/Tsukumo/Characters/IFace.cs) | 25 | The interface for expressions, and the agreed names | [Expressions](features/expressions.md) |
+| [`Characters/VrmFace.cs`](../unity/Assets/Tsukumo/Characters/VrmFace.cs) | 38 | Faces of VRM models | [Expressions](features/expressions.md) |
+| [`Desktop/DesktopCompanion.cs`](../unity/Assets/Tsukumo/Desktop/DesktopCompanion.cs) | 216 | The conductor: size, position, the two pictures, the mouse | [Mouse and dragging](features/mouse-and-dragging.md), [Where she stands](features/position-and-screens.md) |
+| [`Desktop/NativeWindow.cs`](../unity/Assets/Tsukumo/Desktop/NativeWindow.cs) | 138 | Every request to Windows about the window and the mouse | [Transparent window](features/transparent-window.md) |
+| [`Desktop/CharacterMenu.cs`](../unity/Assets/Tsukumo/Desktop/CharacterMenu.cs) | 56 | Decides what is in the right-click menu | [Right-click menu](features/right-click-menu.md) |
+| [`Desktop/NativeMenu.cs`](../unity/Assets/Tsukumo/Desktop/NativeMenu.cs) | 103 | Shows a Windows menu without freezing her | [Right-click menu](features/right-click-menu.md) |
 | [`Desktop/Shaders/DesktopPresent.shader`](../unity/Assets/Tsukumo/Desktop/Shaders/DesktopPresent.shader) | 67 | Averages the big picture, prepares edge colours, makes the silhouette | [Smooth edges](features/smooth-edges.md) |
 | [`Editor/DesktopBuilder.cs`](../unity/Assets/Tsukumo/Editor/DesktopBuilder.cs) | 78 | The menu item that turns the project into an app. It runs only inside Unity, never in the finished app | [Building the app](features/building-the-app.md) |
 
 Two pieces made by others are used as they are: [UniVRM](https://github.com/vrm-c/UniVRM) reads `.vrm` character files, and Unity's Universal Render Pipeline (URP) does the drawing.
+
+## 🔌 Places made for adding things
+
+This project is open source, so the code has a few **interfaces** on purpose: agreed places to plug something in. Whoever wants to add something writes only their own small piece and changes nothing else.
+
+| To add | You write | It plugs in with | Explained in |
+| --- | --- | --- | --- |
+| A new movement, such as a nod | A `Movement` | `character.AddMovement("nod", ...)` | [Movements](features/movements.md#-adding-a-movement-of-your-own) |
+| A model that makes expressions in another way | An `IFace` | Handed to `Character` when the model is loaded | [Expressions](features/expressions.md#-supporting-another-kind-of-face) |
+| A menu entry | One line in `CharacterMenu` | The text and what to do | [Right-click menu](features/right-click-menu.md#-adding-a-menu-entry) |
+| A reaction of hers to something | No new class | `character.Show("happy")`, `character.Play("stretch")` | [Expressions](features/expressions.md) |
+
+The last row is there for features to come: once chat and speaking up exist, these two calls are how they will change her face and make her move.
 
 ## 🔒 What is public and what is private
 
@@ -158,9 +190,9 @@ flowchart TB
     subgraph today["✅ Exists today"]
         loading["Character loading"]
         window["Desktop window"]
+        motion["Movements and expressions"]
     end
     subgraph later["⏳ Planned, not built"]
-        motion["Movements and expressions"]
         bubble["Speech bubble<br>and typed chat"]
         idle["Speaking by herself"]
         remind["Reminders and<br>homework list"]
@@ -175,5 +207,5 @@ flowchart TB
     idle --> remind
     remind --> hw
     classDef planned stroke-dasharray: 5 4
-    class motion,bubble,idle,remind,judge,hw planned
+    class bubble,idle,remind,judge,hw planned
 ```

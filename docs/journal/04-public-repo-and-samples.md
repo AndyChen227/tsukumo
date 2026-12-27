@@ -4,7 +4,7 @@
 
 # 🎭 Step 4 · Public repository and sample characters
 
-<sub>Dec 26, 2026 · [← Step 3](03-onto-the-desktop.md) · Next: movements and expressions</sub>
+<sub>Dec 26, 2026 · [← Step 3](03-onto-the-desktop.md) · [Step 5 →](05-movements-and-expressions.md)</sub>
 
 | 🧑 I decided and checked | 🤖 Claude did |
 | --- | --- |

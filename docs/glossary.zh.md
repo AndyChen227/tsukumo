@@ -6,7 +6,7 @@
 
 这些页面里用到的专门词汇，都在这里用大白话解释一遍。词是按主题分组的，没有按字母排，因为同一个主题的词可以互相解释。
 
-[🪟 窗口和桌面](#-窗口和桌面) · [🎨 画面和颜色](#-画面和颜色) · [🧍 3D 角色](#-3d-角色) · [🧰 Unity](#-unity) · [🌳 Git 和 GitHub](#-git-和-github) · [🧪 项目是怎么推进的](#-项目是怎么推进的)
+[🪟 窗口和桌面](#-窗口和桌面) · [🎨 画面和颜色](#-画面和颜色) · [🧍 3D 角色](#-3d-角色) · [💃 动作和表情](#-动作和表情) · [🧰 Unity](#-unity) · [🌳 Git 和 GitHub](#-git-和-github) · [🧪 项目是怎么推进的](#-项目是怎么推进的)
 
 ## 🪟 窗口和桌面
 
@@ -35,7 +35,7 @@
 | **gamma** | 颜色保存的数值和屏幕上实际光量之间的那条曲线 | [平滑的边缘](features/smooth-edges.zh.md) |
 | **锯齿**（aliasing） | 斜线和曲线边缘上一格一格的台阶 | [平滑的边缘](features/smooth-edges.zh.md) |
 | **超采样**（oversampling） | 把画面画得比需要的大，再缩小取平均，让边缘变平滑 | [平滑的边缘](features/smooth-edges.zh.md) |
-| **帧**（frame） | 动态画面里的一张。程序每秒画 30 或 60 帧 | |
+| **帧**（frame） | 动态画面里的一张。程序每秒画 60 帧 | [动作](features/movements.zh.md) |
 | **显卡** | 电脑里负责画图的部件，也叫 GPU | |
 | **着色器**（shader） | 在显卡上运行的小程序，每个像素运行一次 | [平滑的边缘](features/smooth-edges.zh.md) |
 | **交换链**（swapchain） | 程序轮流用来画和显示的一小组画面 | [透明窗口](features/transparent-window.zh.md) |
@@ -47,7 +47,7 @@
 | 词 | 意思 | 详细说明 |
 | --- | --- | --- |
 | **模型** | 角色的 3D 形状，连同它的颜色 | |
-| **骨骼**、**骨架** | 模型里面看不见的“小棍”。转动一根骨骼，它周围的身体就跟着动 | [读取角色](features/character-loading.zh.md) |
+| **骨骼**、**骨架** | 模型里面看不见的“小棍”。转动一根骨骼，它周围的身体就跟着动 | [动作](features/movements.zh.md) |
 | **T-pose** | 模型保存时的姿势：站直，手臂向两侧平举 | [读取角色](features/character-loading.zh.md) |
 | **VRM** | 一种 3D 角色的文件格式，带有标准的骨架 | [角色文件夹](character-format.zh.md) |
 | **`.glb`**、**glTF** | 一种常见的 3D 模型文件格式，什么模型都能存。VRM 是在它的基础上做的 | [制作日志第 2 步](journal/02-character-in-unity.zh.md) |
@@ -56,6 +56,21 @@
 | **相机** | Unity 画场景时所用的观察位置 | [读取角色](features/character-loading.zh.md) |
 | **视角**（field of view） | 相机能看到多宽 | [读取角色](features/character-loading.zh.md) |
 | **衣服**（outfit） | 一套服装。在这个项目里，一套衣服就是一个模型文件 | [角色文件夹](character-format.zh.md) |
+
+## 💃 动作和表情
+
+| 词 | 意思 | 详细说明 |
+| --- | --- | --- |
+| **动作**（movement） | 在这个项目里，指用代码算出来的身体动作，比如伸懒腰 | [动作](features/movements.zh.md) |
+| **帧率**（frame rate） | 每秒画多少帧。越高，动作看起来越连贯 | [动作](features/movements.zh.md) |
+| **缓动**（easing） | 慢慢起步、慢慢停下，而不是匀速地动 | [动作](features/movements.zh.md) |
+| **柏林噪声**（Perlin noise） | 一种平滑地漂来漂去、从不重复的数。用来模仿人站着时的小晃动 | [动作](features/movements.zh.md) |
+| **表情**（expression） | 有名字的一种脸，比如 `happy` | [表情](features/expressions.zh.md) |
+| **形态键**（blend shape） | 模型里存着的一张“变了形的脸”，可以和平常的脸按比例混合 | [表情](features/expressions.zh.md) |
+| **贴图**（texture） | 贴在模型表面上的图片 | [表情](features/expressions.zh.md) |
+| **贴图坐标**（UV） | 模型表面的每个点对应贴图上的哪个位置 | [表情](features/expressions.zh.md) |
+| **接口**（interface） | 一份约定：里面怎么做都行，但对外的用法是同一种 | [表情](features/expressions.zh.md) |
+| **线程**（thread） | 程序里按顺序干活的一个“工人”。一个程序可以有好几个 | [右键菜单](features/right-click-menu.zh.md) |
 
 ## 🧰 Unity
 

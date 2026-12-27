@@ -209,6 +209,99 @@ def camera(lang):
     save("camera", lang, 1000, 306, t[0], b)
 
 
+def face(x, y, look, r=26, smile=None):
+    """A small round face. smile from 0 to 1 draws the steps between calm and happy."""
+    b = circle(x, y, r, "#fff", INK, 2.5) + circle(x - r * 0.62, y + r * 0.3, r * 0.17, "#F9C6CF") + circle(x + r * 0.62, y + r * 0.3, r * 0.17, "#F9C6CF")
+    ex, ey, my = r * 0.38, y - r * 0.12, y + r * 0.42
+    dot = lambda side: circle(x + side * ex, ey, r * 0.11, INK)
+    arc = lambda side, h: path(f"M{x + side * ex - r * 0.2:.1f} {ey:.1f} q{r * 0.2:.1f} {-h:.1f} {r * 0.4:.1f} 0", INK, 2.5)
+    brow = lambda side, tilt: line(f"{x + side * ex - r * 0.2:.1f}", f"{ey - r * 0.3 - side * tilt:.1f}", f"{x + side * ex + r * 0.2:.1f}", f"{ey - r * 0.3 + side * tilt:.1f}", INK, 2.5)
+    mouth = lambda bend, w=0.3: path(f"M{x - r * w:.1f} {my:.1f} q{r * w:.1f} {bend:.1f} {r * 2 * w:.1f} 0", INK, 2.5)
+    if smile is not None:
+        return b + (dot(-1) + dot(1) if smile == 0 else arc(-1, r * 0.34 * smile) + arc(1, r * 0.34 * smile)) + mouth(r * 0.5 * smile)
+    eyes = {"happy": arc(-1, r * 0.34) + arc(1, r * 0.34), "relaxed": arc(-1, -r * 0.26) + arc(1, -r * 0.26), "wink": dot(-1) + arc(1, r * 0.34),
+            "surprised": circle(x - ex, ey, r * 0.17, "#fff", INK, 2.5) + circle(x + ex, ey, r * 0.17, "#fff", INK, 2.5),
+            "angry": dot(-1) + dot(1) + brow(-1, r * 0.14) + brow(1, r * 0.14), "sad": dot(-1) + dot(1) + brow(-1, -r * 0.14) + brow(1, -r * 0.14)}
+    mouths = {"neutral": mouth(0, 0.2), "happy": mouth(r * 0.5), "relaxed": mouth(r * 0.25), "wink": mouth(r * 0.4), "angry": mouth(-r * 0.3), "sad": mouth(-r * 0.3),
+              "surprised": circle(x, my + r * 0.04, r * 0.14, "#fff", INK, 2.5)}
+    return b + eyes.get(look, dot(-1) + dot(1)) + mouths[look]
+
+
+def faces(lang):
+    t = {"en": ["One name, two kinds of faces", "The rest of the app", "only says a name", "Kind 1: the shape changes", "the face slides between stored shapes",
+                "Kind 2: another picture is picked", "the face shows one square of a sheet of drawn faces"],
+         "zh": ["一个名字，两种脸", "程序的其他部分", "只说一个名字", "第一种：改变形状", "脸在模型里存好的几种形状之间滑动",
+                "第二种：换一张图", "脸上显示的是一整张“表情贴纸”里的一格"]}[lang]
+    b = rect(40, 126, 210, 62, "#fff", 12, BLUE, 3) + text(145, 165, 'Show("happy")', 21, BLUE, bold=True)
+    b += label(145, 222, t[1], t[2])
+    b += arrow(256, 140, 318, 96, BLUE, 5) + arrow(256, 174, 318, 244, BLUE, 5)
+    for y in (26, 178):
+        b += rect(330, y, 632, 136, "#fff", 12, LINE, 2)
+    b += label(354, 62, t[3], t[4], "start")
+    for i, k in enumerate((0, 0.5, 1)):
+        x = 690 + i * 100
+        b += face(x, 84, "", 26, k) + text(x + 50, 91, "→", 22, SOFT) * (i < 2) + text(x, 132, f"{round(k * 100)}%", 15, SOFT)
+    b += label(354, 214, t[5], t[6], "start")
+    looks = ["neutral", "happy", "angry", "sad", "surprised", "relaxed", "wink"]
+    for i, look in enumerate(looks):
+        x = 354 + i * 50
+        b += rect(x, 252, 50, 50, PANEL, 0, LINE, 1.5) + face(x + 25, 277, look, 18)
+    b += rect(404, 252, 50, 50, "none", 0, ORANGE, 4)
+    b += arrow(716, 277, 800, 277, ORANGE, 5) + face(860, 262, "happy", 30)
+    save("faces", lang, 1000, 340, t[0], b)
+
+
+def timeline(lang):
+    t = {"en": ["The stretch: no two parts start or stop at the same moment",
+                ["A small dip first", "Arms go up", "Shoulders lift", "Back stretches", "Head tilts back", "Fingers spread", "Heels lift", "Eyes are shut",
+                 "Leaning left and right", "Breathing out", "Arms swing out"], "s"],
+         "zh": ["伸懒腰：没有两个部位同时开始，也没有两个同时停下",
+                ["先微微一沉", "手臂举起", "肩膀抬高", "后背伸展", "头向后仰", "手指张开", "踮起脚跟", "闭着眼睛", "向左右两边歪", "呼出一口气", "手臂晃两下"], " 秒"]}[lang]
+    x0, per, top, step, high = 232, 114.0, 46, 28, 20
+    at = lambda sec: x0 + sec * per
+    rows = [[(0, 0.3, 0.3, 0.8)], [(0.3, 1.8, 3.9, 5.2)], [(0.6, 1.9, 3.8, 4.7)], [(0.7, 2.1, 3.9, 4.9)], [(0.9, 2.3, 4.1, 5.1)], [(0.9, 1.9, 4.1, 5.0)],
+            [(1.1, 2.2, 3.7, 4.5)], [(0.6, 1.0, 4.9, 5.2)], "lean", [(4.5, 5.1, 5.1, 6.3)], "swing"]
+    b = ""
+    for sec in range(7):
+        b += line(at(sec), top - 8, at(sec), top + len(rows) * step, LINE, 1.5, 'stroke-dasharray="4 6"') + text(at(sec), top + len(rows) * step + 22, f"{sec}{t[2]}", 15, SOFT)
+    for i, (name, shape) in enumerate(zip(t[1], rows)):
+        base = top + i * step + high
+        b += text(x0 - 16, base - 4, name, 16, INK, "end")
+        b += line(at(0), base, at(6.4), base, LINE, 1.5)
+        if shape == "lean":      # one full wave: to one side, then to the other
+            pts = [(1.9 + k * 2.2 / 40, math.sin(k / 40 * 2 * math.pi)) for k in range(41)]
+            b += path("M" + " L".join(f"{at(s):.1f} {base - high / 2 - v * high / 2:.1f}" for s, v in pts), ORANGE, 3)
+        elif shape == "swing":   # a swing that dies away
+            pts = [(5.2 + k / 40, math.exp(-3 * k / 40) * math.sin(9 * k / 40)) for k in range(45)]
+            b += path("M" + " L".join(f"{at(s):.1f} {base - high / 2 - v * high / 2:.1f}" for s, v in pts), ORANGE, 3)
+        else:
+            for a, c, d, e in shape:
+                b += f'<polygon points="{at(a):.1f},{base} {at(c):.1f},{base - high} {at(d):.1f},{base - high} {at(e):.1f},{base}" fill="{BLUE}" fill-opacity="0.75"/>'
+    save("timeline", lang, 1000, top + len(rows) * step + 40, t[0], b)
+
+
+def menu(lang):
+    t = {"en": ["A right-click on her body opens a menu", ["Stretch"], "Expression", "Quit", ["Neutral", "Happy", "Angry", "Sad", "Surprised", "Relaxed", "Wink"],
+                "Every movement she knows", "is listed here by itself", "Every expression this", "character has; the tick", "marks the current one", "Right-click"],
+         "zh": ["在她身上点右键，会打开一个菜单", ["伸懒腰"], "表情", "退出", ["平静", "开心", "生气", "难过", "惊讶", "放松", "眨单眼"],
+                "她会的每一个动作", "都会自己出现在这里", "这个角色有的每一种", "表情；打勾的是", "现在的那一种", "点右键"]}[lang]
+    b = rect(24, 24, 952, 332, "#DCE9FD", 12) + path("M24 316 H976 V344 a12 12 0 0 1 -12 12 H36 a12 12 0 0 1 -12 -12 z", "none", 0, "#46536E")
+    b += spirit(150, 316, 1.7) + text(150, 168, t[10], 17, ORANGE, bold=True)
+    box = lambda x, y, w, h: rect(x + 3, y + 4, w, h, INK, 8, extra='opacity="0.12"') + rect(x, y, w, h, "#fff", 8, LINE, 2)
+    b += box(198, 77, 190, 128)
+    b += text(234, 107, t[1][0], 18, INK, "start")
+    b += rect(204, 119, 178, 34, "#DCE9FD", 5) + text(234, 142, t[2], 18, INK, "start") + path("M364 129 l7 7 l-7 7", INK, 2.5)
+    b += line(210, 163, 376, 163, LINE, 2) + text(234, 189, t[3], 18, INK, "start")
+    b += box(386, 113, 180, 7 * 26 + 14)
+    for i, name in enumerate(t[4]):
+        b += text(426, 141 + i * 26, name, 18, INK, "start")
+    b += path("M402 134 l5 6 l9 -11", INK, 2.5)
+    b += circle(190, 207, 15, "none", ORANGE, 3) + pointer(190, 207)
+    b += label(640, 62, t[5], t[6], "start", GREEN) + line(632, 70, 316, 100, GREEN, 2)
+    b += text(640, 200, t[7], 19, BLUE, "start", True) + text(640, 224, t[8], 19, BLUE, "start", True) + text(640, 248, t[9], 19, BLUE, "start", True) + line(632, 220, 574, 220, BLUE, 2)
+    save("menu", lang, 1000, 380, t[0], b)
+
+
 def folder_icons():
     def card(name, title, color, inner):
         b = path("M30 52 q0 -14 14 -14 h52 l16 18 h84 q14 0 14 14 v84 q0 14 -14 14 h-152 q-14 0 -14 -14 z", color, 0, color)
@@ -221,6 +314,6 @@ def folder_icons():
 
 if __name__ == "__main__":
     for language in ("en", "zh"):
-        for picture in (window, progress, stand, sampling, camera):
+        for picture in (window, progress, stand, sampling, camera, faces, timeline, menu):
             picture(language)
     folder_icons()

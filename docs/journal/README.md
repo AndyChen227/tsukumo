@@ -12,7 +12,8 @@ flowchart TD
     s1["1 · Project set up"]:::done --> s2["2 · A character in Unity"]:::done
     s2 --> s3["3 · Onto the desktop"]:::done
     s3 --> s4["4 · Public repository,<br>sample characters"]:::done
-    s4 --> s5["5 · Movements and expressions"]:::next
+    s4 --> s5["5 · Movements and<br>expressions"]:::done
+    s5 --> s6["6 · Typed chat"]:::next
     classDef done fill:#d3f9d8,stroke:#2f9e44,color:#1b1b1b
     classDef next fill:#fff3bf,stroke:#f08c00,color:#1b1b1b
 ```
@@ -23,7 +24,8 @@ flowchart TD
 | 2 | [🎨 A character in Unity](02-character-in-unity.md) | Dec 26, 2026 | My character, full body, with outline and cartoon shading |
 | 3 | [🪟 Onto the desktop](03-onto-the-desktop.md) | Dec 26, 2026 | She stands on the desktop: see-through, on top, draggable, clicks beside her pass through |
 | 4 | [🎭 Public repository and sample characters](04-public-repo-and-samples.md) | Dec 26, 2026 | A tidy public repository in which anyone can build the app and see a character |
-| 5 | 💃 Movements and expressions | next | |
+| 5 | [💃 Movements and expressions](05-movements-and-expressions.md) | Dec 26, 2026 | She blinks, breathes and stretches, and her expression can be changed. A right-click on her opens a menu |
+| 6 | 💬 Typed chat | next | |
 
 ## ✍️ Every chapter has the same five parts
 
