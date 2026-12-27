@@ -1,4 +1,5 @@
 using System.IO;
+using Tsukumo.Characters;
 using Tsukumo.Desktop;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
@@ -24,8 +25,11 @@ namespace Tsukumo.Editor
             }
             if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             var scene = EditorSceneManager.GetActiveScene();
-            if (Build(scene.path, OutputRoot + "/" + scene.name + "/Tsukumo.exe"))
-                EditorUtility.RevealInFinder(OutputRoot + "/" + scene.name + "/Tsukumo.exe");
+            string exe = OutputRoot + "/" + scene.name + "/Tsukumo.exe";
+            bool loadsCharacters = Object.FindObjectOfType<CharacterLoader>() != null;
+            if (!Build(scene.path, exe)) return;
+            if (loadsCharacters) CopyCharacters(Path.GetDirectoryName(exe));
+            EditorUtility.RevealInFinder(exe);
         }
 
         public static bool Build(string scenePath, string exePath)
@@ -38,6 +42,21 @@ namespace Tsukumo.Editor
             if (ok) Debug.Log("Built " + Path.GetFullPath(exePath));
             else Debug.LogError("Build failed: " + report.summary.result);
             return ok;
+        }
+
+        // The app reads characters from a folder beside it, so they can be changed
+        // without building again. The notice has to travel with the models.
+        public static void CopyCharacters(string appFolder)
+        {
+            string target = Path.Combine(appFolder, "characters");
+            if (Directory.Exists(target)) FileUtil.DeleteFileOrDirectory(target);
+            Directory.CreateDirectory(target);
+            string source = CharacterLoader.CharactersFolder;
+            foreach (string folder in Directory.GetDirectories(source))
+                if (File.Exists(Path.Combine(folder, CharacterLoader.CharacterFileName)))
+                    FileUtil.CopyFileOrDirectory(folder, Path.Combine(target, Path.GetFileName(folder)));
+            string notice = Path.Combine(source, "NOTICE.md");
+            if (File.Exists(notice)) FileUtil.CopyFileOrDirectory(notice, Path.Combine(target, "NOTICE.md"));
         }
 
         // What a see-through window needs from the player.
