@@ -15,7 +15,7 @@
 | 谁 | 它是什么 | 在这里负责什么 |
 | --- | --- | --- |
 | 🎮 **Unity** | 用来做 3D 程序和游戏的现成工具，也叫“引擎” | 每秒把 3D 角色画很多次，读取模型文件，并把项目变成可以双击打开的程序 |
-| 🧵 **我们自己的代码** | 15 个文件，共 2021 行，用 C# 语言写 | 选择并读取角色，让她动起来、换表情，把窗口变成透明的，决定鼠标做什么 |
+| 🧵 **我们自己的代码** | 15 个文件，共 2134 行，用 C# 语言写 | 选择并读取角色，让她动起来、脸上有表情，把窗口变成透明的，决定鼠标做什么 |
 | 🪟 **Windows** | 操作系统 | 管理窗口，把它和后面的内容叠在一起，并告诉我们鼠标在哪里 |
 
 ## 🗺️ 各部分的关系图
@@ -62,11 +62,11 @@ flowchart TB
 - **相机**决定画面里拍到什么，和真的相机一样。
 - **组件**是挂在场景里某个东西上的一段行为。`CharacterLoader`、`DesktopCompanion` 和 `CharacterMenu` 是挂在相机上的三个组件。`Character` 也是组件，角色读进来时才挂到她身上：图里从 `CharacterLoader` 指向它的箭头就是这个意思。
 - **着色器**是在显卡上运行的小程序，决定每个像素是什么颜色。
-- 帮手里的 `CharacterBones` 负责摆骨骼，`Movements` 是她会的动作，`Emotions` 是每个表情配的身体动作，`LooseBones` 负责头发和裙摆，`VrmFace` 负责脸。
+- 帮手里的 `CharacterBones` 负责摆骨骼，`Movements` 是她会的日常动作，`Emotions` 是带情绪的动作，`LooseBones` 负责头发和裙摆，`VrmFace` 负责脸。
 
 ## 🎞️ 一帧里发生了什么
 
-一**帧**就是一张画好的画面，程序每秒画 60 帧。每一帧开始时，`Character` 先算出她这一刻的姿势和表情，见[动作](features/movements.zh.md)。然后画面走两条路：一条通向屏幕，另一条小一点，用来告诉程序她的身体在哪里。
+一**帧**就是一张画好的画面，程序每秒画 60 帧。每一帧开始时，`Character` 先算出她这一刻的姿势和脸，见[动作](features/movements.zh.md)。然后画面走两条路：一条通向屏幕，另一条小一点，用来告诉程序她的身体在哪里。
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
@@ -129,18 +129,18 @@ sequenceDiagram
 | 文件 | 行数 | 作用 | 在哪一页讲 |
 | --- | :-: | --- | --- |
 | [`Characters/CharacterLoader.cs`](../unity/Assets/Tsukumo/Characters/CharacterLoader.cs) | 84 | 读取角色文件夹，载入模型，让相机对准她，让她活起来 | [读取角色](features/character-loading.zh.md) |
-| [`Characters/Character.cs`](../unity/Assets/Tsukumo/Characters/Character.cs) | 242 | 程序其他部分眼里的角色：换表情、做动作。呼吸、眨眼、换重心和自己找事做由它自己来 | [动作](features/movements.zh.md)、[表情](features/expressions.zh.md) |
-| [`Characters/CharacterBones.cs`](../unity/Assets/Tsukumo/Characters/CharacterBones.cs) | 386 | 用同一种方式给任何人形模型摆姿势：骨头按角度转，脚踩稳、膝盖自己弯，手可以放到指定的地方 | [动作](features/movements.zh.md) |
-| [`Characters/Movement.cs`](../unity/Assets/Tsukumo/Characters/Movement.cs) | 61 | 所有动作（`Movement`）和所有站法（`Posture`）的共同样子 | [动作](features/movements.zh.md) |
-| [`Characters/Movements.cs`](../unity/Assets/Tsukumo/Characters/Movements.cs) | 268 | 她会的十一个动作 | [动作](features/movements.zh.md) |
-| [`Characters/Emotions.cs`](../unity/Assets/Tsukumo/Characters/Emotions.cs) | 230 | 每个表情配的身体：那一刻的动作和之后的站法 | [表情](features/expressions.zh.md) |
-| [`Characters/Poses.cs`](../unity/Assets/Tsukumo/Characters/Poses.cs) | 31 | 好几个动作共用的手的摆法，比如叉腰、背手 | [动作](features/movements.zh.md) |
+| [`Characters/Character.cs`](../unity/Assets/Tsukumo/Characters/Character.cs) | 228 | 程序其他部分眼里的角色：让她做一个动作。呼吸、眨眼、换重心和自己找事做由它自己来 | [动作](features/movements.zh.md)、[表情](features/expressions.zh.md) |
+| [`Characters/CharacterBones.cs`](../unity/Assets/Tsukumo/Characters/CharacterBones.cs) | 411 | 用同一种方式给任何人形模型摆姿势：骨头按角度转，脚踩稳、膝盖自己弯，手可以放到指定的地方 | [动作](features/movements.zh.md) |
+| [`Characters/Movement.cs`](../unity/Assets/Tsukumo/Characters/Movement.cs) | 80 | 所有动作（`Movement`）和所有站法（`Posture`）的共同样子。动作包括身体和脸 | [动作](features/movements.zh.md) |
+| [`Characters/Movements.cs`](../unity/Assets/Tsukumo/Characters/Movements.cs) | 345 | 十一个日常动作，和平时的站法 | [动作](features/movements.zh.md) |
+| [`Characters/Emotions.cs`](../unity/Assets/Tsukumo/Characters/Emotions.cs) | 237 | 六个带情绪的动作：开心、生气、难过、惊讶、放松、眨单眼 | [表情](features/expressions.zh.md) |
+| [`Characters/Poses.cs`](../unity/Assets/Tsukumo/Characters/Poses.cs) | 40 | 好几个动作共用的手的摆法，比如叉腰、背手、挡在嘴前 | [动作](features/movements.zh.md) |
 | [`Characters/LooseBones.cs`](../unity/Assets/Tsukumo/Characters/LooseBones.cs) | 56 | 让头发和裙摆跟着身体晃 | [动作](features/movements.zh.md) |
-| [`Characters/IFace.cs`](../unity/Assets/Tsukumo/Characters/IFace.cs) | 25 | 表情的接口，和约定好的表情名字 | [表情](features/expressions.zh.md) |
+| [`Characters/IFace.cs`](../unity/Assets/Tsukumo/Characters/IFace.cs) | 26 | 脸的接口，和约定好的表情名字 | [表情](features/expressions.zh.md) |
 | [`Characters/VrmFace.cs`](../unity/Assets/Tsukumo/Characters/VrmFace.cs) | 38 | VRM 模型的脸 | [表情](features/expressions.zh.md) |
 | [`Desktop/DesktopCompanion.cs`](../unity/Assets/Tsukumo/Desktop/DesktopCompanion.cs) | 216 | 总指挥：大小、位置、两张画面、鼠标 | [鼠标和拖动](features/mouse-and-dragging.zh.md)、[她站在哪里](features/position-and-screens.zh.md) |
 | [`Desktop/NativeWindow.cs`](../unity/Assets/Tsukumo/Desktop/NativeWindow.cs) | 138 | 窗口和鼠标方面向 Windows 提的所有请求 | [透明窗口](features/transparent-window.zh.md) |
-| [`Desktop/CharacterMenu.cs`](../unity/Assets/Tsukumo/Desktop/CharacterMenu.cs) | 65 | 决定右键菜单里有什么 | [右键菜单](features/right-click-menu.zh.md) |
+| [`Desktop/CharacterMenu.cs`](../unity/Assets/Tsukumo/Desktop/CharacterMenu.cs) | 54 | 决定右键菜单里有什么 | [右键菜单](features/right-click-menu.zh.md) |
 | [`Desktop/NativeMenu.cs`](../unity/Assets/Tsukumo/Desktop/NativeMenu.cs) | 103 | 显示一个 Windows 的菜单，不让她卡住 | [右键菜单](features/right-click-menu.zh.md) |
 | [`Desktop/Shaders/DesktopPresent.shader`](../unity/Assets/Tsukumo/Desktop/Shaders/DesktopPresent.shader) | 67 | 把大图取平均，处理边缘的颜色，生成剪影 | [平滑的边缘](features/smooth-edges.zh.md) |
 | [`Editor/DesktopBuilder.cs`](../unity/Assets/Tsukumo/Editor/DesktopBuilder.cs) | 78 | 把项目打包成程序的菜单。它只在 Unity 里运行，不会进入打包好的程序 | [打包成程序](features/building-the-app.zh.md) |
@@ -154,12 +154,13 @@ sequenceDiagram
 | 想加什么 | 要写什么 | 怎么接上 | 说明 |
 | --- | --- | --- | --- |
 | 一个新动作，比如耸肩 | 一个 `Movement` | `character.AddMovement("shrug", ...)` | [动作](features/movements.zh.md#-加一个自己的动作) |
-| 某个表情的身体动作 | 一个 `Movement`、一个 `Posture`，或者只写其中一个 | `character.Embody("happy", ...)` | [表情](features/expressions.zh.md#-给表情配上身体) |
+| 动作里的脸 | `Movement` 里的 `Face` | 写在动作里，不用另外接 | [表情](features/expressions.zh.md#-给动作配一张脸) |
+| 两个动作之间的另一种站法 | 一个 `Posture` | `character.Stance = ...` | [动作](features/movements.zh.md#-换一种站法) |
 | 另一种做表情的模型 | 一个 `IFace` | 读入模型时交给 `Character` | [表情](features/expressions.zh.md#-支持另一种脸) |
 | 一个菜单项 | `CharacterMenu` 里的一行 | 写上文字和要做的事 | [右键菜单](features/right-click-menu.zh.md#-加一个菜单项) |
-| 让她对某件事做出反应 | 不用写新的类 | `character.Show("happy")`、`character.Play("wave")` | [表情](features/expressions.zh.md) |
+| 让她对某件事做出反应 | 不用写新的类 | `character.Play("happy")`、`character.Play("wave")` | [动作](features/movements.zh.md) |
 
-最后一行是给以后的功能准备的：聊天和主动开口做出来之后，就是用这两句话让她换表情、做动作。
+最后一行是给以后的功能准备的：聊天和主动开口做出来之后，就是用这一句话让她做出反应。带情绪的动作和日常动作用的是同一句。
 
 ## 🔒 哪些公开，哪些只留在本地
 

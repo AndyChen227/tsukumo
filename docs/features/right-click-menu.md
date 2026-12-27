@@ -8,13 +8,12 @@
 
 Click the right mouse button on her body and a menu opens. It is **one list** of everything she can do right now:
 
-- **Movements** come first, eleven at the moment. She does the one you click right away, once.
-- **Expressions** follow below a line: every expression this character has. The current one has a tick. A click changes her face and her body together, and she stays that way until you pick another one.
+- **Every entry is a movement**, seventeen at the moment: everyday ones such as wave, nod and yawn, and ones that show a feeling, such as happy, angry and sad. She plays the one you click right away, once from beginning to end, with her face and her body together, and then stands as before.
 - **Quit** is at the bottom and closes the app. Before this existed, the only way was the Task Manager.
 
-<img src="../assets/menu.en.svg" alt="Drawing: the little spirit stands on the taskbar, the mouse right-clicks on her, and one list opens beside her: Wave, Nod, Bow and more, then below a line Neutral with a tick, Happy, Angry and more, then below another line Quit. Notes beside the list say that a movement is done once and that an expression stays" width="100%">
+<img src="../assets/menu.en.svg" alt="Drawing: the little spirit stands on the taskbar, the mouse right-clicks on her, and one list opens beside her: Wave, Nod, Bow and more, then Happy, Angry, Sad and more, then below a line Quit. A note beside the list says that every entry is a movement: click one and she plays it once from beginning to end, and then stands as before" width="100%">
 
-<sub>A drawing, not a screenshot, and it shows only the first three of each kind. The menu itself is an ordinary Windows menu and looks like the other menus on your system.</sub>
+<sub>A drawing, not a screenshot, and it shows only six of the seventeen movements. The menu itself is an ordinary Windows menu and looks like the other menus on your system.</sub>
 
 On a Chinese Windows the menu is in Chinese, on any other Windows it is in English. A click anywhere outside the menu closes it.
 
@@ -30,15 +29,17 @@ A Windows menu is a small window of its own and can appear anywhere on the scree
 
 ### Where the entries come from
 
-The menu is not fixed. Every time it opens, [`CharacterMenu`](../../unity/Assets/Tsukumo/Desktop/CharacterMenu.cs) asks the character two questions: which [movements](movements.md) do you know? Which [expressions](expressions.md) do you have? Then it puts both answers into the one list.
+The menu is not fixed. Every time it opens, [`CharacterMenu`](../../unity/Assets/Tsukumo/Desktop/CharacterMenu.cs) asks the character one question: which [movements](movements.md) do you know? Then it puts the answer into the list, entry by entry.
 
-So when she learns a new movement later, or when you use a model with more expressions, the menu follows by itself and this file stays untouched.
+So when she learns a new movement later, or when you use a model whose face has more [expressions](expressions.md), the menu follows by itself and this file stays untouched.
 
 ### Why one list
 
-At first the menu had two entries, "Movement" and "Expression", and each opened a list of its own. That split looked tidy in the code, but not on the desktop: an expression also moves her body, and a movement can change her face, so from outside the two are almost the same kind of thing. Having to decide first which of the two lists something is in was one step too many. Now everything is in one list, and nothing has to be opened first.
+This menu was changed twice.
 
-One difference is left, and the line in the list stands for it: a movement ends by itself, an expression stays until the next one.
+At first it had two entries, "Movement" and "Expression", and each opened a list of its own: a movement was done once, and an expression stayed on once it was picked, with a tick in front of it. Later the two lists became one, with a line between them.
+
+But what felt wrong was not really the menu. It was the expression that stays: with "angry" picked, a click on "wave" made her wave with a stern face. So there is no expression that stays any more. Happy, angry and the others are movements that are played once too, and every movement brings the face that goes with it, see [Expressions](expressions.md). That leaves only one kind of thing in the menu, which needs neither the line nor the tick.
 
 ### Why she does not freeze
 
@@ -76,7 +77,7 @@ If the two mouse buttons are swapped in Windows' settings, they are swapped here
 
 ## 🔌 Adding a menu entry
 
-New movements and expressions need no change to the menu. For anything else, add one line to `Open` in `CharacterMenu.cs`, with the text to show and what to do when it is chosen:
+New movements need no change to the menu. For anything else, add one line to `Open` in `CharacterMenu.cs`, with the text to show and what to do when it is chosen:
 
 ```csharp
 menu.Add(Label("Hello"), () => Debug.Log("hello"));
@@ -90,9 +91,9 @@ A list that opens from an entry is still possible, for example when the menu gro
 
 - After using the menu, the window you were typing in may no longer be the active one. Click it once first. The reason: a menu needs a window that owns it, so the app makes a small invisible one, and that one becomes the active window while the menu is open.
 - The menu was only tested with the mouse, not with the keyboard.
-- Menu texts exist in Chinese and English only. Expressions beyond the seven agreed names are shown with the name stored in the model. The same goes for movements you add: they are shown with the name they were added under.
+- Menu texts exist in Chinese and English only. A movement you add is shown with the name it was added under. An expression a model brings along beyond the agreed names is shown with the name stored in the model.
 - Only one menu can be open at a time.
-- With many movements and expressions the list gets long. At the moment it has about twenty entries.
+- With many movements the list gets long. The sample characters have seventeen at the moment.
 
 ## 📂 Where the code is
 

@@ -37,7 +37,7 @@ flowchart TD
 
 **5 · Bring her to life.** Models are saved with their arms straight out to the sides. A model has a skeleton of **bones** inside, and moving a bone moves the body around it. Every VRM model has the same standard set of bones, so the app can turn both upper-arm bones down by 80 degrees, and bend elbows and fingers a little, without knowing anything else about the model. Why her arms hang exactly this way is described under [Movements](movements.md#the-relaxed-way-of-standing). That is where every frame starts. On top of it she puts her fists on her hips, see [Hands on her hips](movements.md#hands-on-her-hips).
 
-In the same step the app gives the model a component called `Character`. From this moment she breathes and blinks, and her expression can be changed. See [Movements](movements.md) and [Expressions](expressions.md).
+In the same step the app gives the model a component called `Character`. From this moment she breathes and blinks, and she can be asked to play a movement, each with a face of its own. See [Movements](movements.md) and [Expressions](expressions.md).
 
 <img src="../assets/compare-arms.png" alt="Left: sample character A with her arms straight out to the sides, cut off by the edges of the window. Right: the same character with her arms lowered" width="80%">
 

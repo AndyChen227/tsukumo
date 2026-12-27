@@ -25,7 +25,7 @@ One day she will chat, tease, remind you and cheer you on, and **you will be abl
 | :-: | --- | --- |
 | ✅ | 🪟 Standing on the desktop | See-through window, always on top, draggable, clicks beside the body reach the app behind. Tested on two screens with different scaling |
 | ✅ | 🎭 Sample characters | Two characters are included and load when the app starts. Switching while it runs is not built yet |
-| ✅ | 💃 Movements and expressions | She breathes, blinks, stands like a person and knows eleven movements. Seven expressions change her face and her body together. A right-click on her opens a menu |
+| ✅ | 💃 Movements and expressions | She breathes, blinks, stands like a person and knows seventeen movements, and in each of them her face and her body change together. A right-click on her opens a menu |
 | ⏳ | 💬 Chat and speaking up by herself | Not built yet |
 | ⏳ | ⏰ Reminders and homework list | Planned |
 

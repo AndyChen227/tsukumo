@@ -229,11 +229,11 @@ def face(x, y, look, r=26, smile=None):
 
 
 def faces(lang):
-    t = {"en": ["One name, two kinds of faces", "The rest of the app", "only says a name", "Kind 1: the shape changes", "the face slides between stored shapes",
+    t = {"en": ["One name, two kinds of faces", "A movement only says", "a name and how much", "Kind 1: the shape changes", "the face slides between stored shapes",
                 "Kind 2: another picture is picked", "the face shows one square of a sheet of drawn faces"],
-         "zh": ["一个名字，两种脸", "程序的其他部分", "只说一个名字", "第一种：改变形状", "脸在模型里存好的几种形状之间滑动",
+         "zh": ["一个名字，两种脸", "动作只说", "一个名字和“多少”", "第一种：改变形状", "脸在模型里存好的几种形状之间滑动",
                 "第二种：换一张图", "脸上显示的是一整张“表情贴纸”里的一格"]}[lang]
-    b = rect(40, 126, 210, 62, "#fff", 12, BLUE, 3) + text(145, 165, 'Show("happy")', 21, BLUE, bold=True)
+    b = rect(40, 126, 210, 62, "#fff", 12, BLUE, 3) + text(145, 165, '"happy", 0.6', 21, BLUE, bold=True)
     b += label(145, 222, t[1], t[2])
     b += arrow(256, 140, 318, 96, BLUE, 5) + arrow(256, 174, 318, 244, BLUE, 5)
     for y in (26, 178):
@@ -255,13 +255,13 @@ def faces(lang):
 def timeline(lang):
     t = {"en": ["The stretch: no two parts start or stop at the same moment",
                 ["A small dip first", "Arms go up", "Shoulders lift", "Back stretches", "Head tilts back", "Fingers spread", "Heels lift", "Eyes are shut",
-                 "Leaning left and right", "Breathing out", "Arms swing out"], "s"],
+                 "A content little smile", "Leaning left and right", "Breathing out", "Arms swing out"], "s"],
          "zh": ["伸懒腰：没有两个部位同时开始，也没有两个同时停下",
-                ["先微微一沉", "手臂举起", "肩膀抬高", "后背伸展", "头向后仰", "手指张开", "踮起脚跟", "闭着眼睛", "向左右两边歪", "呼出一口气", "手臂晃两下"], " 秒"]}[lang]
+                ["先微微一沉", "手臂举起", "肩膀抬高", "后背伸展", "头向后仰", "手指张开", "踮起脚跟", "闭着眼睛", "嘴角带着笑", "向左右两边歪", "呼出一口气", "手臂晃两下"], " 秒"]}[lang]
     x0, per, top, step, high = 232, 114.0, 46, 28, 20
     at = lambda sec: x0 + sec * per
     rows = [[(0, 0.3, 0.3, 0.8)], [(0.3, 1.8, 3.9, 5.2)], [(0.6, 1.9, 3.8, 4.7)], [(0.7, 2.1, 3.9, 4.9)], [(0.9, 2.3, 4.1, 5.1)], [(0.9, 1.9, 4.1, 5.0)],
-            [(1.1, 2.2, 3.7, 4.5)], [(0.6, 1.0, 4.9, 5.2)], "lean", [(4.5, 5.1, 5.1, 6.3)], "swing"]
+            [(1.1, 2.2, 3.7, 4.5)], [(0.6, 1.0, 4.9, 5.3)], "smile", "lean", [(4.5, 5.1, 5.1, 6.3)], "swing"]
     b = ""
     for sec in range(7):
         b += line(at(sec), top - 8, at(sec), top + len(rows) * step, LINE, 1.5, 'stroke-dasharray="4 6"') + text(at(sec), top + len(rows) * step + 22, f"{sec}{t[2]}", 15, SOFT)
@@ -272,6 +272,9 @@ def timeline(lang):
         if shape == "lean":      # one full wave: to one side, then to the other
             pts = [(1.9 + k * 2.2 / 40, math.sin(k / 40 * 2 * math.pi)) for k in range(41)]
             b += path("M" + " L".join(f"{at(s):.1f} {base - high / 2 - v * high / 2:.1f}" for s, v in pts), ORANGE, 3)
+        elif shape == "smile":   # a hint of it while she stretches, clearer when she opens her eyes
+            pts = [(0.6, 0), (1.2, 0.5), (4.6, 0.5), (5.2, 1), (6.3, 0)]
+            b += f'<polygon points="{" ".join(f"{at(s):.1f},{base - v * high:.1f}" for s, v in pts)}" fill="{BLUE}" fill-opacity="0.75"/>'
         elif shape == "swing":   # a swing that dies away
             pts = [(5.2 + k / 40, math.exp(-3 * k / 40) * math.sin(9 * k / 40)) for k in range(45)]
             b += path("M" + " L".join(f"{at(s):.1f} {base - high / 2 - v * high / 2:.1f}" for s, v in pts), ORANGE, 3)
@@ -313,33 +316,26 @@ def legs(lang):
 
 
 def menu(lang):
-    t = {"en": ["A right-click on her body opens one list of everything she can do", ["Wave", "Nod", "Bow"], ["Neutral", "Happy", "Angry"], "Quit",
-                "Movements", ["She does the one you", "click once, right away"],
-                "Expressions", ["Face and body change", "together and stay that way.", "The tick marks the current one"], "Right-click"],
-         "zh": ["在她身上点右键，会打开一个列表，里面是她会做的所有事", ["招手", "点头", "鞠躬"], ["平静", "开心", "生气"], "退出",
-                "动作", ["点哪个，她就", "马上做一次"],
-                "表情", ["脸和身体一起变，", "并且一直保持。", "打勾的是现在的那一种"], "点右键"]}[lang]
+    t = {"en": ["A right-click on her body opens one list of everything she can do", ["Wave", "Nod", "Bow"], ["Happy", "Angry", "Sad"], "Quit",
+                "Every entry is a movement", ["Click one and she plays it", "once, from beginning to end,", "with her face and her body.", "Then she stands as before."], "Right-click"],
+         "zh": ["在她身上点右键，会打开一个列表，里面是她会做的所有事", ["招手", "点头", "鞠躬"], ["开心", "生气", "难过"], "退出",
+                "每一项都是一个动作", ["点哪个，她就把它", "从头到尾做一遍，", "脸和身体一起。", "做完回到平时的样子。"], "点右键"]}[lang]
     b = rect(24, 24, 952, 392, "#DCE9FD", 12) + path("M24 376 H976 V404 a12 12 0 0 1 -12 12 H36 a12 12 0 0 1 -12 -12 z", "none", 0, "#46536E")
-    b += spirit(150, 376, 1.7) + text(150, 228, t[8], 17, ORANGE, bold=True)
-    b += rect(201, 56, 200, 280, INK, 8, extra='opacity="0.12"') + rect(198, 52, 200, 280, "#fff", 8, LINE, 2)
-    rows = t[1] + ["⋯", None] + t[2] + ["⋯", None, t[3]]
-    y = 82
+    b += spirit(150, 376, 1.7) + text(150, 228, t[6], 17, ORANGE, bold=True)
+    b += rect(201, 62, 200, 268, INK, 8, extra='opacity="0.12"') + rect(198, 58, 200, 268, "#fff", 8, LINE, 2)
+    rows = t[1] + ["⋯"] + t[2] + ["⋯", None, t[3]]
+    y = 88
     for row in rows:
         if row is None:
             b += line(210, y - 14, 386, y - 14, LINE, 2)
             y += 12
             continue
-        b += text(238, y, row, 18, SOFT if row == "⋯" else INK, "start")
-        if row == t[2][0]:
-            b += path(f"M214 {y - 7} l5 6 l9 -11", INK, 2.5)
+        b += text(222, y, row, 18, SOFT if row == "⋯" else INK, "start")
         y += 26
     b += circle(190, 267, 15, "none", ORANGE, 3) + pointer(190, 267)
-    b += line(414, 68, 414, 166, GREEN, 3) + text(436, 108, t[4], 19, GREEN, "start", True)
+    b += line(414, 72, 414, 276, GREEN, 3) + text(436, 126, t[4], 19, GREEN, "start", True)
     for i, row in enumerate(t[5]):
-        b += text(436, 132 + i * 22, row, 16, SOFT, "start")
-    b += line(414, 184, 414, 282, BLUE, 3) + text(436, 212, t[6], 19, BLUE, "start", True)
-    for i, row in enumerate(t[7]):
-        b += text(436, 236 + i * 22, row, 16, SOFT, "start")
+        b += text(436, 154 + i * 24, row, 16, SOFT, "start")
     save("menu", lang, 1000, 440, t[0], b)
 
 

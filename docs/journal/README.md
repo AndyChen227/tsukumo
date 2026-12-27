@@ -24,7 +24,7 @@ flowchart TD
 | 2 | [🎨 A character in Unity](02-character-in-unity.md) | Dec 26, 2026 | My character, full body, with outline and cartoon shading |
 | 3 | [🪟 Onto the desktop](03-onto-the-desktop.md) | Dec 26, 2026 | She stands on the desktop: see-through, on top, draggable, clicks beside her pass through |
 | 4 | [🎭 Public repository and sample characters](04-public-repo-and-samples.md) | Dec 26, 2026 | A tidy public repository in which anyone can build the app and see a character |
-| 5 | [💃 Movements and expressions](05-movements-and-expressions.md) | Dec 26 to 27, 2026 | She blinks, breathes and stretches, and her expression can be changed, face and body together. A right-click on her opens a menu |
+| 5 | [💃 Movements and expressions](05-movements-and-expressions.md) | Dec 26 to 27, 2026 | She blinks, breathes and stretches, and knows seventeen movements in which face and body change together. A right-click on her opens a menu |
 | 6 | 💬 Typed chat | next | |
 
 ## ✍️ Every chapter has the same five parts

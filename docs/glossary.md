@@ -63,14 +63,14 @@ Words for the planned parts have a group of their own: [🌱 The platform and AI
 
 | Word | Meaning | More |
 | --- | --- | --- |
-| **Movement** | In this project: a movement of the body with a beginning and an end that code works out, such as a wave or the stretch | [Movements](features/movements.md) |
-| **Posture** | In this project: a way of standing that lasts as long as an expression, such as fists on the hips while she is calm, or a hanging head while she is sad | [Expressions](features/expressions.md) |
+| **Movement** | In this project: something she plays from beginning to end and that code works out, with her body and her face together, such as a wave, the stretch or being happy for a moment | [Movements](features/movements.md) |
+| **Posture** | In this project: the way she stands between two movements. At the moment that is fists on her hips | [Movements](features/movements.md) |
 | **Forward kinematics** (FK) | Posing a body by saying how far each bone turns | [Movements](features/movements.md) |
 | **Inverse kinematics** (IK) | Posing a limb by saying where its end has to be. The app works out how the joint in between bends | [Movements](features/movements.md) |
 | **Frame rate** | How many frames are drawn per second. The higher, the more continuous a movement looks | [Movements](features/movements.md) |
 | **Easing** | Starting slowly and stopping slowly, instead of moving at one steady speed | [Movements](features/movements.md) |
 | **Perlin noise** | A number that drifts smoothly and never repeats. Used to imitate the small swaying of someone standing | [Movements](features/movements.md) |
-| **Expression** | A face with a name, such as `happy` | [Expressions](features/expressions.md) |
+| **Expression** | A face with a name, such as `happy`. Every movement says which one is on her face at each moment, and how much of it | [Expressions](features/expressions.md) |
 | **Blend shape** | A "reshaped face" stored in a model. It can be mixed with the ordinary face in any proportion | [Expressions](features/expressions.md) |
 | **Texture** | A picture that is laid onto the surface of a model | [Expressions](features/expressions.md) |
 | **Texture coordinates**, **UV** | Which spot of the texture belongs to each point of the model's surface | [Expressions](features/expressions.md) |
