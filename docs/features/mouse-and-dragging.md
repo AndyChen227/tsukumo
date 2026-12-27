@@ -19,7 +19,7 @@ The app has to know, at any moment, whether the mouse is on her body. It keeps a
 
 <img src="../assets/compare-silhouette.png" alt="Left: sample character A in the app window. Right: the same shape as a white silhouette on black" width="70%">
 
-<sub>Left: what you see. Right: what the app looks at, saved from the running app and enlarged. White means "body".</sub>
+<sub>Left: what you see. Right: what the app looks at, saved from the running app and enlarged. White means "body". The pale shapes at the left edge belong to the test background behind her.</sub>
 
 The silhouette is made from the picture that was just drawn. It stores only alpha, which is the "how solid" value of every pixel. It is half as wide and half as tall as the window, 158 × 264 on my screen, because that is precise enough for a mouse.
 
