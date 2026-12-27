@@ -17,7 +17,7 @@ namespace Tsukumo.Characters
         [Tooltip("Name of a folder inside characters/.")]
         public string characterId = "sample-a";
         [Tooltip("Degrees the arms are lowered from the model's T-pose.")]
-        [Range(0f, 90f)] public float armsDown = 72f;
+        [Range(0f, 90f)] public float armsDown = 80f;
         [Tooltip("Listed here so that builds include it; models refer to it by name.")]
         [SerializeField] Shader characterShader;
 

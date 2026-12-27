@@ -13,7 +13,10 @@ namespace Tsukumo.Desktop
         // A name that is missing here is shown as it is.
         static readonly Dictionary<string, string> Chinese = new Dictionary<string, string>
         {
-            ["Expression"] = "表情", ["Quit"] = "退出", [Character.Stretch] = "伸懒腰",
+            ["Movement"] = "动作", ["Expression"] = "表情", ["Quit"] = "退出",
+            [Movements.Wave] = "招手", [Movements.Nod] = "点头", [Movements.Shake] = "摇头", [Movements.Bow] = "鞠躬",
+            [Movements.Hop] = "跳一下", [Movements.Stretch] = "伸懒腰", [Movements.LookAround] = "东张西望",
+            [Movements.Tiptoe] = "踮踮脚", [Movements.Neck] = "活动脖子", [Movements.Sway] = "背着手晃一晃", [Movements.Yawn] = "打哈欠",
             [Expressions.Neutral] = "平静", [Expressions.Happy] = "开心", [Expressions.Angry] = "生气",
             [Expressions.Sad] = "难过", [Expressions.Surprised] = "惊讶", [Expressions.Relaxed] = "放松",
             [Expressions.Wink] = "眨单眼",
@@ -30,8 +33,10 @@ namespace Tsukumo.Desktop
             var menu = new NativeMenu();
             if (character != null)
             {
+                var moves = new NativeMenu();
                 foreach (string name in character.MovementNames)
-                    menu.Add(Label(name), () => character.Play(name));
+                    moves.Add(Label(name), () => character.Play(name));
+                menu.Add(Label("Movement"), moves);
                 var faces = new NativeMenu();
                 foreach (string name in character.ExpressionNames)
                     faces.Add(Label(name), () => character.Show(name), name == character.Expression);

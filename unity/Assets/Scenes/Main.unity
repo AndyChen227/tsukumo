@@ -241,7 +241,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterId: sample-a
-  armsDown: 72
+  armsDown: 80
   characterShader: {fileID: 4800000, guid: 0781c64b7f2a1604ea6aa7e252080372, type: 3}
 --- !u!114 &637853001
 MonoBehaviour:
