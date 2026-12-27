@@ -8,6 +8,8 @@
 
 [🪟 窗口和桌面](#-窗口和桌面) · [🎨 画面和颜色](#-画面和颜色) · [🧍 3D 角色](#-3d-角色) · [🧰 Unity](#-unity) · [🌳 Git 和 GitHub](#-git-和-github) · [🧪 项目是怎么推进的](#-项目是怎么推进的)
 
+计划中的部分用到的词，单独放在一组：[🌱 平台和 AI](#-平台和-ai)
+
 ## 🪟 窗口和桌面
 
 | 词 | 意思 | 详细说明 |
@@ -92,6 +94,26 @@
 | **MIT 许可证** | 一种很短的代码许可证：怎么用都行，但要保留声明 | |
 | **CC0** | 作者声明放弃对作品的全部权利。示例角色**不是** CC0 | [`NOTICE.md`](../characters/NOTICE.md) |
 | **开源** | 程序的源文件是公开的，别人可以按许可证再次使用 | |
+
+## 🌱 平台和 AI
+
+这些词来自[平台构想](platform/README.zh.md)，说的是还没做的部分。
+
+| 词 | 意思 | 详细说明 |
+| --- | --- | --- |
+| **平台** | 自己只做最基本的部分，让别人能在上面加东西。手机系统就是一个平台 | [平台构想](platform/README.zh.md) |
+| **核心**（core） | 程序里一直不用换的那部分，把角色和功能接起来 | [平台构想](platform/README.zh.md) |
+| **技能**（skill） | 一段写给她看的大白话，告诉她一个新功能该怎么做 | [加功能](platform/skills.zh.md) |
+| **积木** | 核心提供的五种基本本事：定时、记事本、说话和表情、提问、收消息 | [加功能](platform/skills.zh.md) |
+| **AI 模型** | 能看懂并写出人话的程序，通常运行在 AI 公司的电脑上 | [AI 模型和钥匙](platform/ai-models.zh.md) |
+| **API** | 给程序走的门。一个程序通过它使用另一家的服务 | [AI 模型和钥匙](platform/ai-models.zh.md) |
+| **key**（API key） | 开那扇门的钥匙，一长串字母和数字，要像密码一样保管 | [AI 模型和钥匙](platform/ai-models.zh.md) |
+| **动作重定向**（retargeting） | 让同一个动作用在身材不同的角色身上 | [新角色清单](platform/new-character.zh.md) |
+| **再分发**（redistribution） | 把别人的文件再发给其他人 | [新角色清单](platform/new-character.zh.md) |
+| **本地信箱** | 她在你电脑里收消息的地方，别的程序和硬件都可以往里发 | [接硬件](platform/hardware.zh.md) |
+| **STM32** | 一种很小的电脑芯片，可以读传感器 | [接硬件](platform/hardware.zh.md) |
+| **固件**（firmware） | 装在芯片里的程序 | [接硬件](platform/hardware.zh.md) |
+| **创意工坊**（workshop） | 分享和下载别人作品的地方 | [创意工坊](platform/workshop.zh.md) |
 
 ## 🧪 项目是怎么推进的
 

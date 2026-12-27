@@ -8,6 +8,8 @@ Every special word used in these pages, in plain language. The words are grouped
 
 [🪟 Windows](#-windows-and-the-desktop) · [🎨 Pictures](#-pictures-and-colour) · [🧍 3D characters](#-3d-characters) · [🧰 Unity](#-unity) · [🌳 Git and GitHub](#-git-and-github) · [🧪 How the project is run](#-how-the-project-is-run)
 
+Words for the planned parts have a group of their own: [🌱 The platform and AI](#-the-platform-and-ai)
+
 ## 🪟 Windows and the desktop
 
 | Word | Meaning | More |
@@ -92,6 +94,26 @@ Every special word used in these pages, in plain language. The words are grouped
 | **MIT License** | A short license for code: use it for anything, keep the notice | |
 | **CC0** | A statement by which authors give up all rights to a work. The sample characters are **not** CC0 | [`NOTICE.md`](../characters/NOTICE.md) |
 | **Open source** | A program whose source files are public and may be reused under a license | |
+
+## 🌱 The platform and AI
+
+These words come from [the platform idea](platform/README.md) and describe parts that are not built yet.
+
+| Word | Meaning | More |
+| --- | --- | --- |
+| **Platform** | Something that does only the basics and lets others add to it. A phone's system is a platform | [The platform idea](platform/README.md) |
+| **Core** | The part of the program that stays the same and connects characters with skills | [The platform idea](platform/README.md) |
+| **Skill** | A few plain sentences that tell her how to do one new thing | [Adding a skill](platform/skills.md) |
+| **Building block** | One of the core's five basic abilities: timer, notebook, speaking, asking, messages | [Adding a skill](platform/skills.md) |
+| **AI model** | A program that understands and writes human language. It usually runs on an AI company's computers | [AI models and keys](platform/ai-models.md) |
+| **API** | The door for programs. Through it, one program uses the service of another | [AI models and keys](platform/ai-models.md) |
+| **Key** (API key) | What opens that door: a long row of letters and digits, to be guarded like a password | [AI models and keys](platform/ai-models.md) |
+| **Retargeting** | Using one movement for characters with different bodies | [Checklist for a new character](platform/new-character.md) |
+| **Redistribution** | Passing someone else's file on to other people | [Checklist for a new character](platform/new-character.md) |
+| **Local mailbox** | The place on your PC where she receives messages from other programs and hardware | [Connecting hardware](platform/hardware.md) |
+| **STM32** | A family of very small computer chips that can read sensors | [Connecting hardware](platform/hardware.md) |
+| **Firmware** | The program inside a chip | [Connecting hardware](platform/hardware.md) |
+| **Workshop** | A place to share your work and download that of others | [Workshops](platform/workshop.md) |
 
 ## 🧪 How the project is run
 

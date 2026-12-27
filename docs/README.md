@@ -16,6 +16,7 @@ flowchart TD
     p6["📖 6 · Glossary"] -.- p2
     p6 -.- p3
     p6 -.- p4
+    p1 --> p7["🌱 7 · Platform idea<br>what comes later"]
 ```
 
 | | Page | The question it answers |
@@ -26,6 +27,7 @@ flowchart TD
 | ⚙️ | [4 · Features, one by one](features/README.md) | What does each feature do, how does it work, and where is its code? |
 | 🎭 | [5 · Character folders](character-format.md) | How is a character stored, and how do I add my own? |
 | 📖 | [6 · Glossary](glossary.md) | What does this word mean? |
+| 🌱 | [7 · The platform idea](platform/README.md) | How will others add skills, characters and hardware? |
 
 ## 🧭 Where to start
 
@@ -35,6 +37,7 @@ flowchart TD
 | want the story of how it was made | The [journal](journal/README.md), from step 1 |
 | want to understand the code | [How the parts fit together](architecture.md), then the [features](features/README.md) |
 | want to try it or add a character | [The program](../unity/README.md) and [character folders](character-format.md) |
+| want to know what it will become | [The platform idea](platform/README.md) |
 | meet a word you do not know | The [glossary](glossary.md) |
 
 ## ✍️ How these pages stay true
@@ -49,7 +52,7 @@ flowchart TD
 | Kind | Made with | Where |
 | --- | --- | --- |
 | Flow charts and structure diagrams | [Mermaid](https://mermaid.js.org/), written as text inside the pages. GitHub draws them | In each page |
-| Drawings with the little spirit | [`assets/draw.py`](assets/draw.py), a small Python script | [`assets/`](assets) |
+| Drawings with the little spirit | [`assets/draw.py`](assets/draw.py) and [`assets/draw_platform.py`](assets/draw_platform.py), two small Python scripts | [`assets/`](assets) |
 | Screenshots and comparisons | The app itself | [`assets/`](assets) |
 
 `draw.py` also counts the boxes in the [plan](plan.md) for the progress picture. After ticking a box in both languages, run `python docs/assets/draw.py`.

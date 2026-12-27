@@ -78,6 +78,8 @@ flowchart LR
 
 ## ➕ 加一个自己的角色
 
+> 🧾 还没找好素材？先看[新角色清单](platform/new-character.zh.md)：需要准备什么、去哪里找、怎么看使用许可。
+
 | | 步骤 | 说明 |
 | :-: | --- | --- |
 | 1 | 准备一个 VRM 格式的模型 | [VRoid Studio](https://vroid.com/en/studio) 是免费工具，可以导出这种格式。如果模型是别人的作品，先看清它的使用条款 |

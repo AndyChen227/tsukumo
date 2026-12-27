@@ -7,7 +7,7 @@
 # 👻 Tsukumo
 
 **A little spirit living in your PC. She stands on your desktop, on top of your other windows.**<br>
-One day she will chat, tease, remind you and cheer you on. I am building her one tested step at a time.
+One day she will chat, tease, remind you and cheer you on, and **you will be able to teach her new things in plain words**. I am building her one tested step at a time.
 
 <img src="docs/assets/desktop.png" alt="Two screenshots of the app: sample character A and sample character C standing in front of a plain test background, with no window frame around them" width="85%">
 
@@ -19,7 +19,7 @@ One day she will chat, tease, remind you and cheer you on. I am building her one
 
 ## 🚦 Where it stands
 
-<img src="docs/assets/progress.en.svg" alt="Progress road with five stops, counted from the project plan" width="100%">
+<img src="docs/assets/progress.en.svg" alt="Progress road with seven stops, counted from the project plan" width="100%">
 
 | | Part | Today |
 | :-: | --- | --- |
@@ -28,6 +28,16 @@ One day she will chat, tease, remind you and cheer you on. I am building her one
 | ⏳ | 💃 Movements and expressions | Not built yet |
 | ⏳ | 💬 Chat and speaking up by herself | Not built yet |
 | ⏳ | ⏰ Reminders and homework list | Planned |
+
+## 🌱 What she should become: a desktop companion anyone can extend in plain words
+
+<img src="docs/assets/platform.en.svg" alt="The plan: three kinds of things can be added to her. A look is one folder, a skill is a few plain sentences, hardware sends messages" width="100%">
+
+Everyone wants something different from a desktop companion: a student wants a homework list, someone else must take medicine on time, another person keeps accounts. So I build only her and a few examples. You add the rest, without programming.
+
+> 🚧 This is the plan. What works today is ticked in the table above. Adding your own character folder is already possible.
+
+→ [The whole platform idea](docs/platform/README.md), told mostly in pictures
 
 ## 🧭 The whole idea in one picture
 
@@ -45,9 +55,11 @@ flowchart LR
     subgraph later["⏳ Planned, in this order"]
         direction TB
         p1["💃 She moves and blinks"]:::plan --> p2["💬 I type, she answers"]:::plan
-        p2 --> p3["⏰ Reminders and<br>a homework list"]:::plan
-        p3 --> p4["🤫 She knows when to speak"]:::plan
-        p4 --> p5["🥤 Hardware,<br>for example a coaster"]:::plan
+        p2 --> p3["🧰 Skills in plain words:<br>reminders, homework,<br>accounts"]:::plan
+        p3 --> p4["🗣️ Tell her once,<br>and she learns a skill"]:::plan
+        p4 --> p5["🤫 She knows when to speak"]:::plan
+        p5 --> p6["🥤 Hardware,<br>for example a coaster"]:::plan
+        p6 --> p7["🎁 Ready to download<br>🛍️ Workshops"]:::plan
     end
     today -- "next" --> later
     classDef done fill:#d3f9d8,stroke:#2f9e44,color:#1b1b1b
@@ -70,12 +82,13 @@ The docs are written so that someone with only a first idea of computer science 
 
 | | Page | What you will find |
 | :-: | --- | --- |
-| 🗺️ | [1 · Project plan](docs/plan.md) | What she should become, the five stages, and why they come in this order |
+| 🗺️ | [1 · Project plan](docs/plan.md) | What she should become, the seven stages, and why they come in this order |
 | 🧩 | [2 · How the parts fit together](docs/architecture.md) | The parts of the program and how they cooperate, in diagrams |
 | 📓 | [3 · Journal](docs/journal/README.md) | Each finished step: goal, what was done, problems, solutions, what I learned |
 | ⚙️ | [4 · Features, one by one](docs/features/README.md) | What each feature does, how it works, and where its code is |
 | 🎭 | [5 · Character folders](docs/character-format.md) | How a character is stored, and how to add your own |
 | 📖 | [6 · Glossary](docs/glossary.md) | Every special word, in plain language |
+| 🌱 | [7 · The platform idea](docs/platform/README.md) | How you will add skills in plain words, characters and hardware, and the workshops |
 
 ## 🗂️ What is in this repository
 
