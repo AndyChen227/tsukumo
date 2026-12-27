@@ -8,17 +8,26 @@ A Unity project for Windows. Unity is a free tool for making 3D apps and games.
 
 | | Folder | What is inside |
 | :-: | --- | --- |
-| 🪟 | [`Assets/Tsukumo/`](Assets/Tsukumo) | My code: the desktop window and the build menu. [What each file does](../docs/how-it-works.md#-where-the-code-is) |
-| 🎬 | `Assets/Scenes/` | An almost empty starting scene: camera and light |
+| 🪟 | [`Assets/Tsukumo/`](Assets/Tsukumo) | The project's own code: the desktop window, loading characters and the build menu. [What each file does](../docs/how-it-works.md#-where-the-code-is) |
+| 🎬 | `Assets/Scenes/` | The starting scene: a camera that loads a character, and a light |
 | ⚙️ | `Assets/Settings/`, `ProjectSettings/`, `Packages/` | Settings and package lists managed by Unity |
 
-## ▶️ Try it
+## 🚀 Try it
 
-The scene has no character yet, so for now you add a model by hand.
+You need Windows, [Git](https://git-scm.com/) and Unity **2021.3.45f2**, installed with Unity Hub.
 
-1. Install Unity **2021.3.45f2** with Unity Hub, then open this `unity` folder.
-2. Open `Assets/Scenes/Main.unity` and drag in a 3D model (`.glb` or `.fbx`) of your own.
-3. Point the camera at the model and add the **Desktop Companion** component to the camera.
-4. Choose **Tsukumo → Build desktop app from open scene**, then start the app from the folder that opens.
+1. Open this `unity` folder in Unity Hub. The first time takes a while, because Unity downloads the packages.
+2. Open `Assets/Scenes/Main.unity`. Press ▶ to see sample character A inside Unity.
+3. Choose **Tsukumo → Build desktop app from open scene**, then start `Tsukumo.exe` in the folder that opens.
 
-The see-through window works only in the built app, not inside the Unity editor. To close the app, end `Tsukumo` in Task Manager.
+To start with the other character, run this in that folder:
+
+```powershell
+.\Tsukumo.exe -character sample-c
+```
+
+`sample-c` is the name of a folder in `characters`, next to the app. The see-through window works only in the built app, not inside Unity. To close the app, end `Tsukumo` in Task Manager.
+
+## 🧩 Made by others
+
+Character files are read by [UniVRM](https://github.com/vrm-c/UniVRM) (MIT License). Unity downloads version 0.127.2, because later ones from 0.128.0 need Unity 2022.3.

@@ -37,6 +37,7 @@
 | [`Desktop/DesktopCompanion.cs`](../unity/Assets/Tsukumo/Desktop/DesktopCompanion.cs) | 主要行为：大小、位置、剪影、拖动。建议从靠近结尾的 `Update()` 读起 |
 | [`Desktop/NativeWindow.cs`](../unity/Assets/Tsukumo/Desktop/NativeWindow.cs) | 所有和 Windows 打交道的调用 |
 | [`Desktop/Shaders/DesktopPresent.shader`](../unity/Assets/Tsukumo/Desktop/Shaders/DesktopPresent.shader) | 缩小大图取平均、修正边缘颜色、生成剪影 |
+| [`Characters/CharacterLoader.cs`](../unity/Assets/Tsukumo/Characters/CharacterLoader.cs) | 读取角色文件夹，并让相机对准角色 |
 | [`Editor/DesktopBuilder.cs`](../unity/Assets/Tsukumo/Editor/DesktopBuilder.cs) | 打包成 Windows 程序的菜单 |
 
 透明窗口是桌面角色软件的常见做法，不是这个项目发明的。

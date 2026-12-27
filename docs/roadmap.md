@@ -14,7 +14,7 @@ First she stands on the desktop. Then she moves, talks and remembers to remind y
 
 - [x] Unity project set up.
 - [x] Transparent window: always on top, draggable, clicks beside the body pass through.
-- [ ] Load and show the sample characters.
+- [x] Load and show the sample characters.
 - [ ] Movements and facial expressions.
 - [ ] Typed chat.
 - [ ] She starts a conversation by herself.

@@ -13,4 +13,4 @@
 
 > ⚠️ 模型版权属于 pixiv Inc.，**不**适用本仓库的 MIT 许可证。再次使用前请先看[声明](NOTICE.md)。
 
-> 🚧 程序现在还不会读取这些文件夹。计划中的格式见[角色文件夹](../docs/character-format.zh.md)。
+程序启动时会读取 `sample-a`。[怎么换另一个角色启动](../unity/README.zh.md#-试一试) · [角色文件夹怎么组成](../docs/character-format.zh.md)

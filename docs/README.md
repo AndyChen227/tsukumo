@@ -7,7 +7,7 @@
 | | Page | What you will find |
 | :-: | --- | --- |
 | 🪟 | [How the transparent window works](how-it-works.md) | How a normal Windows window becomes a character standing on the desktop |
-| 🎭 | [Character folders](character-format.md) | The planned layout for characters, lines and outfits |
+| 🎭 | [Character folders](character-format.md) | How characters, lines and outfits are laid out |
 | 🗺️ | [Roadmap](roadmap.md) | What is done and what comes next |
 
 The drawings are in `assets/`. They are made by `assets/draw.py`, which also counts the boxes in the roadmap. After ticking a box in both languages, run `python docs/assets/draw.py`.

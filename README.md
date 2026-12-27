@@ -9,13 +9,13 @@
 **A little spirit living in your PC. She stands on your desktop, on top of your other windows.**<br>
 One day she will chat, tease, remind you and cheer you on. I am building her one tested step at a time.
 
-<img src="docs/assets/hero.en.svg" alt="Illustration: a small spirit standing on the taskbar of a computer screen, saying: Hmph. Still working?" width="85%">
+<img src="docs/assets/desktop.png" alt="Two screenshots of the app: sample character A and sample character C standing in front of a plain test background, with no window frame around them" width="85%">
 
 [📘 Docs](docs/README.md) &nbsp;·&nbsp; [💻 Program](unity/README.md) &nbsp;·&nbsp; [🎭 Characters](characters/README.md) &nbsp;·&nbsp; [🗺️ Roadmap](docs/roadmap.md)
 
 </div>
 
-<sub>The name comes from *tsukumogami* (付喪神): in Japanese folklore, old objects that wake up with a spirit of their own. The picture is an illustration, not a screenshot.</sub>
+<sub>The name comes from *tsukumogami* (付喪神): in Japanese folklore, old objects that wake up with a spirit of their own. The pictures are real screenshots of the app in front of a plain test background. The two sample characters were made by pixiv's VRoid Project.</sub>
 
 ## 🚦 Where it stands
 
@@ -24,7 +24,7 @@ One day she will chat, tease, remind you and cheer you on. I am building her one
 | | Part | Today |
 | :-: | --- | --- |
 | ✅ | 🪟 Standing on the desktop | See-through window, always on top, draggable, clicks beside the body reach the app behind. Tested on two screens with different scaling |
-| 🔨 | 🎭 Sample characters | Files are included; the program does not load them by itself yet |
+| ✅ | 🎭 Sample characters | Two characters are included and load when the app starts. Switching while it runs is not built yet |
 | ⏳ | 💃 Movements and expressions | Not built yet |
 | ⏳ | 💬 Chat and speaking up by herself | Not built yet |
 | ⏳ | ⏰ Reminders and homework list | Planned |

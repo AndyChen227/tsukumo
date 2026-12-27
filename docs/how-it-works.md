@@ -37,6 +37,7 @@ In [`unity/Assets/Tsukumo/`](../unity/Assets/Tsukumo):
 | [`Desktop/DesktopCompanion.cs`](../unity/Assets/Tsukumo/Desktop/DesktopCompanion.cs) | The behaviour: size, position, silhouette, dragging. Start reading at `Update()` near the end |
 | [`Desktop/NativeWindow.cs`](../unity/Assets/Tsukumo/Desktop/NativeWindow.cs) | Every call to Windows |
 | [`Desktop/Shaders/DesktopPresent.shader`](../unity/Assets/Tsukumo/Desktop/Shaders/DesktopPresent.shader) | Averages the large picture, fixes the edge colours, makes the silhouette |
+| [`Characters/CharacterLoader.cs`](../unity/Assets/Tsukumo/Characters/CharacterLoader.cs) | Loads a character folder and points the camera at the character |
 | [`Editor/DesktopBuilder.cs`](../unity/Assets/Tsukumo/Editor/DesktopBuilder.cs) | The menu item that builds the Windows app |
 
 Transparent windows are a common technique for desktop characters; this project did not invent them.

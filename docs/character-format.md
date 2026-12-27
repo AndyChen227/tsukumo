@@ -4,7 +4,7 @@
 
 # 🎭 Character folders
 
-> 🚧 This is the planned layout. The program does not read these folders yet.
+> 🚧 Today the program reads `name`, `defaultOutfit` and the outfit's `model.vrm`. Personality, tone and `lines.json` are for the chat, which is not built yet.
 
 One folder is one character. You choose the names and the number of outfits; there are no fixed categories.
 
@@ -40,4 +40,4 @@ characters/
 }
 ```
 
-The field names may change while loading is being built. New character folders are ignored by git until someone adds them on purpose, so a model you may not share is not uploaded by accident.
+The field names for the chat may still change. Models are in the VRM format, which [VRoid Studio](https://vroid.com/en/studio) can export. New character folders are ignored by git until someone adds them on purpose, so a model you may not share is not uploaded by accident.

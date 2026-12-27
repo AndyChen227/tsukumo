@@ -83,19 +83,6 @@ def pointer(x, y):
 
 # ---------------------------------------------------------------- the pictures
 
-def hero(lang):
-    t = {"en": ["A small spirit standing on a computer desktop", "Hmph. Still working?", "It is not like I was waiting."],
-         "zh": ["站在电脑桌面上的小精灵", "哼，还在忙啊？", "我可没有在等你。"]}[lang]
-    b = rect(150, 20, 700, 330, INK, 18) + rect(164, 34, 672, 302, "#DCE9FD", 8)
-    b += rect(204, 66, 330, 210, "#fff", 8, LINE, 2) + rect(204, 66, 330, 28, LINE, 8) + "".join(circle(222 + 18 * i, 80, 5, c) for i, c in enumerate((RED, ORANGE, GREEN)))
-    b += "".join(line(228, 122 + 26 * i, 228 + w, 122 + 26 * i, "#DDE5F1", 9) for i, w in enumerate((250, 200, 270, 160, 230)))
-    b += rect(164, 306, 672, 30, "#46536E", 0) + "".join(rect(420 + 30 * i, 312, 18, 18, c, 4) for i, c in enumerate((BLUE, GREEN, ORANGE, STEEL)))
-    b += spirit(730, 306, 1.55)
-    b += rect(556, 74, 262, 76, "#fff", 16, INK, 2.5) + f'<path d="M716 149 l10 18 l14 -18" fill="#fff" stroke="{INK}" stroke-width="2.5"/>' + rect(714, 144, 28, 5, "#fff", 0)
-    b += text(687, 106, t[1], 17, INK, bold=True) + text(687, 132, t[2], 16, SOFT)
-    save("hero", lang, 1000, 370, t[0], b)
-
-
 def window(lang):
     t = {"en": ["From an ordinary window to a character on the desktop", "1. Ordinary window", "2. No frame", "3. See-through", "4. Clicks pass through", "beside the body"],
          "zh": ["从普通窗口到桌面上的角色", "1. 普通窗口", "2. 去掉边框", "3. 背景透明", "4. 点击穿透", "点身体以外的地方"]}[lang]
@@ -166,6 +153,6 @@ def folder_icons():
 
 if __name__ == "__main__":
     for language in ("en", "zh"):
-        for picture in (hero, window, progress):
+        for picture in (window, progress):
             picture(language)
     folder_icons()
