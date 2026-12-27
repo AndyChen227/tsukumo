@@ -1,7 +1,7 @@
 """Draws the illustrations in this folder, in English and in Chinese.
 
 Run from anywhere:  python docs/assets/draw.py
-The progress picture counts the [x] and [ ] boxes in docs/roadmap.md, so run this
+The progress picture counts the [x] and [ ] boxes in docs/plan.md, so run this
 again after ticking a box there. Needs only the Python standard library.
 """
 import math
@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROADMAP = HERE.parent / "roadmap.md"
+PLAN = HERE.parent / "plan.md"
 
 INK, SOFT, LINE, PANEL = "#1F2A44", "#5B6780", "#C9D3E3", "#F6F9FE"
 BLUE, GREEN, ORANGE, RED, STEEL = "#2F80ED", "#27AE60", "#F2994A", "#E5484D", "#AEB9CB"
@@ -104,9 +104,9 @@ def window(lang):
 
 
 def read_progress():
-    """Return [[done, total], ...] for each stage heading in the roadmap."""
+    """Return [[done, total], ...] for each stage heading in the plan."""
     stages = []
-    for row in ROADMAP.read_text(encoding="utf-8").splitlines():
+    for row in PLAN.read_text(encoding="utf-8").splitlines():
         if re.match(r"## .*Stage \d", row):
             stages.append([0, 0])
         elif stages and re.match(r"- \[[ x]\]", row):
@@ -119,7 +119,7 @@ def progress(lang):
     names = {"en": ["On the desktop", "Everyday help", "When to speak", "Real things", "Release"],
              "zh": ["站上桌面", "日常帮手", "何时开口", "连接实物", "开源发布"]}[lang]
     stages = read_progress()
-    assert len(stages) == len(names), "roadmap stages changed: update the names in draw.py"
+    assert len(stages) == len(names), "the stages in plan.md changed: update the names in draw.py"
     here = next((i for i, (d, n) in enumerate(stages) if d < n), len(stages) - 1)
     done, total = map(sum, zip(*stages))
     b = rect(40, 138, 920, 34, "#46536E", 17) + line(64, 155, 936, 155, "#fff", 3, 'stroke-dasharray="16 14" opacity="0.55"')
@@ -141,6 +141,74 @@ def progress(lang):
     save("progress", lang, 1000, 264, say, b)
 
 
+def stand(lang):
+    t = {"en": ["Where she stands when the app starts", "Main screen", "Taskbar", "The window is invisible", "and a little larger than she is",
+                "Her feet touch", "the top of the taskbar", "40 pixels"],
+         "zh": ["程序启动时她站在哪里", "主屏幕", "任务栏", "窗口是看不见的", "比她本人大一圈", "她的脚踩在", "任务栏的上沿", "40 像素"]}[lang]
+    b = rect(60, 28, 880, 250, "#DCE9FD", 12)
+    b += path("M60 236 H940 V266 a12 12 0 0 1 -12 12 H72 a12 12 0 0 1 -12 -12 z", "none", 0, "#46536E")
+    b += rect(60, 28, 880, 250, "none", 12, INK, 3)
+    b += rect(104, 64, 300, 136, "#fff", 6, LINE, 2)
+    b += "".join(line(124, 92 + 24 * k, 124 + w, 92 + 24 * k, "#DDE5F1", 8) for k, w in enumerate((220, 160, 240, 130)))
+    b += text(84, 54, t[1], 16, SOFT, "start") + text(84, 263, t[2], 16, "#fff", "start")
+    b += rect(748, 126, 104, 122, "none", 4, BLUE, 2.5, 'stroke-dasharray="8 6"')
+    b += spirit(800, 236, 1.1) + line(760, 236, 840, 236, GREEN, 4)
+    b += line(839, 196, 938, 196, ORANGE, 3) + line(839, 186, 839, 206, ORANGE, 3) + line(938, 186, 938, 206, ORANGE, 3)
+    b += text(896, 180, t[7], 16, ORANGE, bold=True)
+    b += label(700, 122, t[3], t[4], "end", BLUE) + line(708, 124, 744, 136, BLUE, 2)
+    b += label(700, 200, t[5], t[6], "end", GREEN) + line(708, 212, 756, 233, GREEN, 2)
+    save("stand", lang, 1000, 306, t[0], b)
+
+
+def sampling(lang):
+    t = {"en": ["Drawing bigger and averaging makes the edge smooth", "One sample per pixel", "hard steps",
+                "Three times larger", "9 samples per pixel", "Averaged", "soft edge", "{k} of 9 are hair: {p}% solid"],
+         "zh": ["画大再取平均，边缘就平滑了", "每个像素采样一次", "边缘是硬台阶", "放大三倍来画", "每个像素 9 个采样点",
+                "取平均", "边缘变柔和", "9 个里有 {k} 个是头发：{p}% 的“实”"]}[lang]
+    sky, hair, n, size, top = (0xDC, 0xE9, 0xFD), (0x46, 0x53, 0x6E), 5, 220, 34
+    inside = lambda u, v: (u - 0.30) ** 2 + (v - 1.10) ** 2 < 0.82 ** 2   # u, v from 0 to 1
+    fine = [[inside((x + 0.5) / (3 * n), (y + 0.5) / (3 * n)) for x in range(3 * n)] for y in range(3 * n)]
+    count = [[sum(fine[3 * y + j][3 * x + i] for i in range(3) for j in range(3)) for x in range(n)] for y in range(n)]
+    shade = lambda k: "#" + "".join(f"{round(a + (c - a) * k / 9):02X}" for a, c in zip(sky, hair))
+    def grid(x0, cells, values):
+        step = size / cells
+        g = "".join(rect(f"{x0 + x * step:.1f}", f"{top + y * step:.1f}", f"{step:.1f}", f"{step:.1f}", shade(values(x, y)), 0, "#fff", 1)
+                    for y in range(cells) for x in range(cells))
+        return g + rect(x0, top, size, size, "none", 0, INK, 2)
+    hx, hy = next((x, y) for y in range(n) for x in range(n) if count[y][x] == 4)
+    mark = lambda x0: rect(x0 + hx * size / n, top + hy * size / n, size / n, size / n, "none", 0, ORANGE, 4)
+    xs = (70, 390, 710)
+    b = grid(xs[0], n, lambda x, y: 9 * fine[3 * y + 1][3 * x + 1])
+    b += grid(xs[1], 3 * n, lambda x, y: 9 * fine[y][x]) + mark(xs[1])
+    b += grid(xs[2], n, lambda x, y: count[y][x]) + mark(xs[2])
+    b += line(340, top, 340, top + size, LINE, 2, 'stroke-dasharray="6 8"') + arrow(626, top + size / 2, 694, top + size / 2, BLUE)
+    b += cross(xs[0] + 14, top + size + 30, 0.8) + tick(xs[2] + 14, top + size + 30, 0.8)
+    for x0, i, pad in ((xs[0], 1, 34), (xs[1], 3, 0), (xs[2], 5, 34)):
+        b += text(x0 + pad, top + size + 36, t[i], 19, INK, "start", True) + text(x0 + pad, top + size + 60, t[i + 1], 16, SOFT, "start")
+    k = count[hy][hx]
+    b += rect(xs[1], top + size + 82, 16, 16, "none", 0, ORANGE, 3)
+    b += text(xs[1] + 26, top + size + 96, t[7].format(k=k, p=round(k / 9 * 100)), 16, ORANGE, "start", True)
+    save("sampling", lang, 1000, 376, t[0], b)
+
+
+def camera(lang):
+    t = {"en": ["How the camera frames a character of any height", "Top", "head bone + 0.32 m", "Camera", "at half that height, view angle 20°",
+                "Distance: about 3 × top"],
+         "zh": ["不管角色多高，相机都这样取景", "顶端", "头部骨骼高度 + 0.32 米", "相机", "放在一半高度，视角 20°", "距离：大约是顶端高度的 3 倍"]}[lang]
+    ground, feet, tall = 236, 340, 160
+    eye, cam = ground - tall / 2, feet + 3 * tall
+    b = line(210, ground, 940, ground, STEEL, 4)
+    b += path(f"M{cam} {eye} L{feet} {ground - tall * 1.03:.1f} L{feet} {ground + tall * 0.03:.1f} z", BLUE, 2, "#DCE9FD", 'stroke-dasharray="8 6" fill-opacity="0.6"')
+    b += spirit(feet, ground, tall / 78)
+    b += rect(cam, eye - 14, 50, 28, INK, 5) + f'<polygon points="{cam + 2},{eye} {cam - 16},{eye - 12} {cam - 16},{eye + 12}" fill="{INK}"/>'
+    b += line(250, ground, 250, ground - tall, GREEN, 3) + line(240, ground - tall, 260, ground - tall, GREEN, 3) + line(240, ground, 260, ground, GREEN, 3)
+    b += label(234, ground - tall / 2 - 8, t[1], t[2], "end", GREEN)
+    b += label(cam + 10, eye - 50, t[3], t[4], "middle", INK)
+    b += line(feet, ground + 26, cam, ground + 26, ORANGE, 3) + line(feet, ground + 16, feet, ground + 36, ORANGE, 3) + line(cam, ground + 16, cam, ground + 36, ORANGE, 3)
+    b += text((feet + cam) / 2, ground + 54, t[5], 17, ORANGE, bold=True)
+    save("camera", lang, 1000, 306, t[0], b)
+
+
 def folder_icons():
     def card(name, title, color, inner):
         b = path("M30 52 q0 -14 14 -14 h52 l16 18 h84 q14 0 14 14 v84 q0 14 -14 14 h-152 q-14 0 -14 -14 z", color, 0, color)
@@ -153,6 +221,6 @@ def folder_icons():
 
 if __name__ == "__main__":
     for language in ("en", "zh"):
-        for picture in (window, progress):
+        for picture in (window, progress, stand, sampling, camera):
             picture(language)
     folder_icons()
