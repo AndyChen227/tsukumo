@@ -47,8 +47,8 @@ namespace Tsukumo.Editor
             PlayerSettings.preserveFramebufferAlpha = true;
             PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
             PlayerSettings.defaultIsNativeResolution = false;
-            PlayerSettings.defaultScreenWidth = 460;
-            PlayerSettings.defaultScreenHeight = 766;
+            PlayerSettings.defaultScreenWidth = 317;
+            PlayerSettings.defaultScreenHeight = 529;
             PlayerSettings.resizableWindow = false;
             PlayerSettings.allowFullscreenSwitch = false;
             PlayerSettings.runInBackground = true;

@@ -13,7 +13,7 @@ namespace Tsukumo.Desktop
     public sealed class DesktopCompanion : MonoBehaviour
     {
         [Tooltip("Window height as a share of the main screen's height.")]
-        [Range(0.1f, 1f)] public float heightOnScreen = 0.55f;
+        [Range(0.1f, 1f)] public float heightOnScreen = 0.38f;
         [Tooltip("Window width divided by its height.")]
         [Range(0.2f, 2f)] public float aspect = 0.6f;
         [Tooltip("Gap in pixels between the body and the right screen edge at start.")]
