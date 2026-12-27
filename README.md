@@ -34,6 +34,7 @@ One day she will chat, tease, remind you and cheer you on. I am building her one
 Green boxes work today. Dashed boxes are planned. [The plan](docs/plan.md) explains the order.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart LR
     subgraph today["✅ Works today"]
         direction TB
@@ -44,9 +45,9 @@ flowchart LR
     subgraph later["⏳ Planned, in this order"]
         direction TB
         p1["💃 She moves and blinks"]:::plan --> p2["💬 I type, she answers"]:::plan
-        p2 --> p3["⏰ Reminders and a homework list"]:::plan
+        p2 --> p3["⏰ Reminders and<br>a homework list"]:::plan
         p3 --> p4["🤫 She knows when to speak"]:::plan
-        p4 --> p5["🥤 Hardware, for example a coaster"]:::plan
+        p4 --> p5["🥤 Hardware,<br>for example a coaster"]:::plan
     end
     today -- "next" --> later
     classDef done fill:#d3f9d8,stroke:#2f9e44,color:#1b1b1b

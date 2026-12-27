@@ -21,6 +21,7 @@
 ## 🗺️ 各部分的关系图
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TB
     folder[("📁 characters/sample-a/<br>character.json + model.vrm")]
     subgraph scene["🎬 Unity 里叫 Main 的场景"]
@@ -59,6 +60,7 @@ flowchart TB
 一**帧**就是一张画好的画面。程序每秒画 30 帧，鼠标在角色身上时每秒 60 帧。每一帧都走两条路：一条通向屏幕，另一条小一点，用来告诉程序她的身体在哪里。
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     model["3D 角色<br>和灯光"] --> big["大图<br>宽和高都是 3 倍<br>有颜色和 alpha"]
     big --> avg["着色器把 3 x 3 个<br>像素平均成一个"]
@@ -126,6 +128,7 @@ sequenceDiagram
 ## 🔒 哪些公开，哪些只留在本地
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart LR
     subgraph pub["🌍 在 GitHub 上"]
         code["程序代码"]
@@ -150,6 +153,7 @@ flowchart LR
 虚线框是[项目规划](plan.zh.md)里的计划，具体形式以后可能会变。
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TB
     subgraph today["✅ 现在已有"]
         loading["读取角色"]

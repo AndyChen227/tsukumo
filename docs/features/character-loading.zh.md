@@ -16,6 +16,7 @@
 ## 🧠 原理
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     a["1 · 读哪个角色<br>看启动参数，没有就用默认的"] --> b["2 · 读 characters/角色名/character.json<br>得到名字和默认衣服"]
     b --> c["3 · 读 outfits/衣服名/model.vrm<br>先不显示"]

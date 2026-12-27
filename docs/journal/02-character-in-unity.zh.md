@@ -21,6 +21,7 @@
 ## 🔨 做法
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     file["模型文件<br>.glb"] --> reader["读取文件的插件<br>glTFast"]
     reader --> plain["她站进场景<br>素颜，手臂张开"]

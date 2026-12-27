@@ -7,7 +7,8 @@
 These pages explain what Tsukumo is, how it was made step by step, and how each feature works. They are written for a reader who knows only a little about computer science. Every special word is explained where it first appears, and again in the glossary.
 
 ```mermaid
-flowchart LR
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
     p1["🗺️ 1 · Plan"] --> p2["🧩 2 · Structure"]
     p2 --> p3["📓 3 · Journal"]
     p3 --> p4["⚙️ 4 · Features"]

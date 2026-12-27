@@ -26,6 +26,7 @@ Every feature has its own page, and every page has the same three parts:
 How they connect:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     build["📦 Building the app"] --> start(["The app starts"])
     start --> load["🎭 Loading a character"]

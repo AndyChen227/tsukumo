@@ -25,6 +25,7 @@ So the plan is simple to say: hand DWM a picture in which only the character is 
 ### The journey of one pixel
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     wipe["The camera wipes<br>the picture clean,<br>every pixel alpha 0"] --> draw["The character is drawn,<br>her pixels get alpha 1"]
     draw --> avg["The shader averages,<br>edge pixels end up<br>in between"]

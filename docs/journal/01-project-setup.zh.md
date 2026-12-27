@@ -24,13 +24,14 @@
 4. **核实**：把准备上传的文件列出来逐个看过，一共 37 个，全是空项目的设置。然后把项目关掉再打开一次，没有报错。
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart LR
     subgraph pc["💻 我电脑上的项目文件夹"]
         direction TB
         a["unity/ · 程序"]
         b["characters/ · 示例角色"]
         c["unity/Assets/_Local/<br>我自己的角色"]
-        d["characters/ · 其他任何文件夹"]
+        d["characters/<br>其他任何文件夹"]
     end
     gate{".gitignore<br>git 可以保存它吗"}
     a --> gate

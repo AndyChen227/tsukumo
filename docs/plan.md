@@ -15,6 +15,7 @@ An AI companion that lives on my Windows desktop. Most AI assistants sit inside 
 The idea has three layers. Each layer needs the one below it, so they are built from the bottom up.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart BT
     L1["Layer 1 · The core<br>She is on the screen.<br>I type, she answers."]
     L2["Layer 2 · She feels alive<br>She moves and blinks by herself,<br>talks to herself, speaks first."]
@@ -90,6 +91,7 @@ Highlight 2. A reminder by the clock does not know whether I really drank. A sma
 ## 🧭 Why in this order
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     setup["Unity project"]:::done --> desk["On the desktop"]:::done
     desk --> samples["Sample characters"]:::done
@@ -121,6 +123,7 @@ Green is done, yellow is next. An arrow means "has to exist first".
 I work with Claude, an AI assistant. To keep the direction in my hands, every step goes around the same loop.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     say["1 · I describe<br>what I want"] --> plan["2 · Claude proposes how,<br>and how we will know<br>it is finished"]
     plan --> ok{"3 · Do I agree?"}

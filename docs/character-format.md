@@ -27,6 +27,7 @@ You choose the outfit names and how many there are. There are no fixed categorie
 ## 🔍 Who reads what
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart LR
     subgraph folder["📁 characters/my-character/"]
         cj["character.json<br>name, defaultOutfit"]
@@ -93,7 +94,8 @@ To add an outfit, make another folder in `outfits/` with its own `model.vrm`. Fo
 Git ignores every folder in `characters/` except the two samples. A character you add is therefore **not** uploaded when you push, even if you forget about it.
 
 ```mermaid
-flowchart LR
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
     new["A new folder in characters/"] --> q{"Listed as an exception<br>in .gitignore?"}
     q -- "no, the default" --> stay["🔒 Stays on your PC"]
     q -- "yes, added on purpose" --> up["🌍 Goes to GitHub"]

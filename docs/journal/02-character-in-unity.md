@@ -21,6 +21,7 @@ See the character inside Unity, from head to toe, drawn like an anime character 
 ## 🔨 What was done
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     file["Model file<br>.glb"] --> reader["File reader<br>glTFast package"]
     reader --> plain["She stands in the scene<br>plain look, arms spread"]

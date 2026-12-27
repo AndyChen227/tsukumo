@@ -30,6 +30,7 @@
 **帧**是动画里的一张画面。程序每秒画 30 帧，鼠标在她身上时每秒画 60 帧。
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     a["问 Windows<br>鼠标在哪"] --> b{"在窗口<br>范围内吗"}
     b -- "不在" --> off["不在她身上"]
@@ -48,6 +49,7 @@ flowchart TD
 ### 拖动
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart LR
     idle(["站着"]) -- "在她身上按下鼠标" --> drag(["被拖着"])
     drag -- "松开鼠标" --> idle

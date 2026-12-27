@@ -26,6 +26,7 @@
 它们之间的关系：
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     build["📦 打包成程序"] --> start(["程序启动"])
     start --> load["🎭 读取角色"]

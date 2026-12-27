@@ -29,7 +29,8 @@ Both percentages are settings of `DesktopCompanion`: `heightOnScreen` and `aspec
 The window is a rectangle with empty space around the character. If the rectangle were placed on the taskbar, her feet would float a little above it.
 
 ```mermaid
-flowchart LR
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
     a["Put the window in the<br>bottom right corner"] --> b["Wait for the<br>first silhouette"]
     b --> c["Find the lowest and the<br>right-most body pixel"]
     c --> d["Shift the window so that<br>these two touch the lines"]
@@ -46,8 +47,9 @@ Windows keeps a list of which window is in front of which. A window can be marke
 ### A guard that runs in every frame
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart LR
-    q{"Is the window where it should be,<br>as large as it should be,<br>and still marked topmost?"}
+    q{"Is the window<br>where it should be,<br>as large as it should be,<br>and still marked topmost?"}
     q -- "yes" --> n["Do nothing"]
     q -- "no" --> p["Put it back"]
 ```

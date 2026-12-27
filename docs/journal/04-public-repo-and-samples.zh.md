@@ -56,6 +56,7 @@
 有两个插件都说“`.glb` 文件由我来读”：一个是第 2 步加的 glTFast，一个是新加的 UniVRM。而我自己的模型正是 `.glb` 文件。
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     glb[".glb 模型文件"] --> q{"谁来读它"}
     q -- "之前" --> a["glTFast"]
@@ -70,6 +71,7 @@ UniVRM 正好为这种情况提供了两个官方开关。它们写在项目设�
 这个问题之所以能被发现，是因为加了新东西之后，把旧东西又测了一遍：
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     old["改动之前<br>打包的程序"] --> s1["截图"]
     new["改动之后<br>打包的程序"] --> s2["截图"]

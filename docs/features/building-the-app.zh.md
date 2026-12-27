@@ -15,7 +15,8 @@
 仓库里放的是**源文件**：文本形式的代码、场景、设置。电脑没法直接运行这些东西。**打包**（build）就是把代码翻译好，再把所有东西装成 Windows 能运行的文件。
 
 ```mermaid
-flowchart LR
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
     subgraph src["📁 仓库里"]
         code["代码"]
         scene["场景"]

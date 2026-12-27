@@ -56,6 +56,7 @@ Until this step the repository on GitHub was empty. People who may look at it sh
 Two packages both said "I read `.glb` files": glTFast from step 2, and the new UniVRM. My own model is a `.glb` file.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     glb["A .glb model file"] --> q{"Who reads it?"}
     q -- "before" --> a["glTFast"]
@@ -70,6 +71,7 @@ UniVRM has two official switches for exactly this. They are set in the project s
 The problem was only found because the old thing was tested again after the new thing was added:
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     old["App built<br>before the change"] --> s1["Screenshot"]
     new["App built<br>after the change"] --> s2["Screenshot"]

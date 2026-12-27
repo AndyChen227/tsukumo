@@ -30,6 +30,7 @@ The picture lives in the graphics card's memory, and the code that reads the mou
 A **frame** is one picture of the animation. The app draws 30 of them per second, and 60 while the mouse is on her.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     a["Ask Windows where<br>the mouse is"] --> b{"Inside the<br>window?"}
     b -- "no" --> off["Not on her"]
@@ -48,8 +49,9 @@ The number 40 of 255 is about 16%. The very faint pixels at the soft edge of her
 ### Dragging
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart LR
-    idle(["Standing"]) -- "button goes down on her body" --> drag(["Being dragged"])
+    idle(["Standing"]) -- "button goes down<br>on her body" --> drag(["Being dragged"])
     drag -- "button released" --> idle
     drag -- "every frame: window =<br>mouse − grab point" --> drag
 ```

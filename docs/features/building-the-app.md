@@ -15,7 +15,8 @@ In Unity, one menu item turns the project into an app: **Tsukumo → Build deskt
 The repository holds **source files**: code as text, scenes, settings. A computer cannot start those. **Building** translates the code and packs everything into files that Windows can run.
 
 ```mermaid
-flowchart LR
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
     subgraph src["📁 In the repository"]
         code["Code"]
         scene["Scene"]

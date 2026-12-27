@@ -27,6 +27,7 @@ characters/
 ## 🔍 谁来读哪一部分
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart LR
     subgraph folder["📁 characters/my-character/"]
         cj["character.json<br>name、defaultOutfit"]
@@ -93,7 +94,8 @@ flowchart LR
 除了两个示例角色，`characters/` 里的所有文件夹都会被 git 忽略。所以你加的角色在上传时**不会**被带上，哪怕你把这件事忘了。
 
 ```mermaid
-flowchart LR
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
     new["characters/ 里的新文件夹"] --> q{"在 .gitignore 里<br>被列为例外了吗"}
     q -- "没有，默认如此" --> stay["🔒 留在你的电脑里"]
     q -- "有，是特意加的" --> up["🌍 上传到 GitHub"]

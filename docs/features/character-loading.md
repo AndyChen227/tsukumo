@@ -16,6 +16,7 @@ When the app starts, it reads one character folder and shows that character: arm
 ## 🧠 How it works
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     a["1 · Which character?<br>the start argument, otherwise the default"] --> b["2 · Read characters/ID/character.json<br>name and default outfit"]
     b --> c["3 · Load outfits/OUTFIT/model.vrm<br>hidden for now"]

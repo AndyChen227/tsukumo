@@ -7,11 +7,12 @@
 How the project was made, one step at a time, including what went wrong.
 
 ```mermaid
-flowchart LR
-    s1["1 · Project<br>set up"]:::done --> s2["2 · A character<br>in Unity"]:::done
-    s2 --> s3["3 · Onto the<br>desktop"]:::done
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+    s1["1 · Project set up"]:::done --> s2["2 · A character in Unity"]:::done
+    s2 --> s3["3 · Onto the desktop"]:::done
     s3 --> s4["4 · Public repository,<br>sample characters"]:::done
-    s4 --> s5["5 · Movements and<br>expressions"]:::next
+    s4 --> s5["5 · Movements and expressions"]:::next
     classDef done fill:#d3f9d8,stroke:#2f9e44,color:#1b1b1b
     classDef next fill:#fff3bf,stroke:#f08c00,color:#1b1b1b
 ```

@@ -25,6 +25,7 @@
 ### 一个像素的旅程
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     wipe["相机先把画面清空<br>每个像素 alpha 都是 0"] --> draw["画上角色<br>她身上的像素 alpha 是 1"]
     draw --> avg["着色器取平均<br>边缘的像素落在 0 和 1 之间"]

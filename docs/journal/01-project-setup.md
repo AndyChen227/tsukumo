@@ -24,13 +24,14 @@ An empty Unity project, like the foundation of a house. Nothing to look at yet.
 4. **Verified.** The files that would be uploaded were listed and read: 37 files, all of them settings of an empty project. The project was closed and opened again, without errors.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart LR
     subgraph pc["💻 The project folder on my PC"]
         direction TB
         a["unity/ · the program"]
         b["characters/ · samples"]
         c["unity/Assets/_Local/<br>my own character"]
-        d["characters/ · any other folder"]
+        d["characters/<br>any other folder"]
     end
     gate{".gitignore<br>May git save this?"}
     a --> gate

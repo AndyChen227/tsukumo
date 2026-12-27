@@ -7,8 +7,9 @@
 这个项目是怎么一步一步做出来的，包括中间出过的问题。
 
 ```mermaid
-flowchart LR
-    s1["1 · 建好项目"]:::done --> s2["2 · 角色出现在<br>Unity 里"]:::done
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
+flowchart TD
+    s1["1 · 建好项目"]:::done --> s2["2 · 角色出现在 Unity 里"]:::done
     s2 --> s3["3 · 站上桌面"]:::done
     s3 --> s4["4 · 公开仓库<br>和示例角色"]:::done
     s4 --> s5["5 · 动作和表情"]:::next

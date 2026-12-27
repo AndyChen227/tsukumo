@@ -34,6 +34,7 @@
 绿色的框是现在已经有的，虚线框是计划中的。为什么是这个顺序，见[项目规划](docs/plan.zh.md)。
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart LR
     subgraph today["✅ 现在已经有的"]
         direction TB

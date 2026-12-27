@@ -15,6 +15,7 @@ Tsukumo 要做成什么样，分几个阶段做，以及为什么这样排顺序
 这个想法分三层。每一层都要靠下面那层才能成立，所以从下往上做。
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart BT
     L1["第 1 层 · 核心<br>她出现在屏幕上<br>我打字，她回答"]
     L2["第 2 层 · 像活的<br>自己会动、会眨眼<br>会自言自语、会主动开口"]
@@ -90,6 +91,7 @@ flowchart BT
 ## 🧭 为什么是这个顺序
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     setup["Unity 项目"]:::done --> desk["站上桌面"]:::done
     desk --> samples["示例角色"]:::done
@@ -121,6 +123,7 @@ flowchart TD
 我和 AI 助手 Claude 一起做这个项目。为了让方向一直由我来定，每一步都走同一个循环。
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     say["1 · 我说清楚<br>想要什么"] --> plan["2 · Claude 提出做法<br>以及怎样算做完"]
     plan --> ok{"3 · 我同意吗"}

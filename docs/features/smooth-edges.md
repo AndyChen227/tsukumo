@@ -52,6 +52,7 @@ There is one more detail. The numbers a screen stores are not proportional to th
 So for every pixel the shader takes these steps. A **shader** is a small program that runs on the graphics card, once for every pixel.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     s1["Average<br>9 samples"] --> s2["Divide the colour<br>by alpha to get<br>the real colour"]
     s2 --> s3["Convert to the<br>screen's scale"]

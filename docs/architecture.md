@@ -21,6 +21,7 @@ The program is a team of three. Most of the work is done by ready-made software.
 ## 🗺️ Map of the parts
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TB
     folder[("📁 characters/sample-a/<br>character.json + model.vrm")]
     subgraph scene["🎬 The scene called Main, inside Unity"]
@@ -59,6 +60,7 @@ Some words in this map:
 A **frame** is one finished picture. The app makes 30 of them per second, or 60 while the mouse is on the character. Every frame travels along two paths: one to the screen, and a smaller one that tells the program where the body is.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     model["3D character<br>and light"] --> big["Big picture<br>3 times wider and taller,<br>colour and alpha"]
     big --> avg["Shader averages<br>3 x 3 pixels into one"]
@@ -126,16 +128,17 @@ Two pieces made by others are used as they are: [UniVRM](https://github.com/vrm-
 ## 🔒 What is public and what is private
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart LR
     subgraph pub["🌍 On GitHub"]
         code["Program code"]
-        samples["Two sample characters"]
+        samples["Two sample<br>characters"]
         docs["These docs"]
     end
     subgraph priv["🔒 Only on my PC"]
         mine["My own character<br>and her renderer"]
         builds["Built apps"]
-        keys["Keys and passwords"]
+        keys["Keys and<br>passwords"]
     end
     code -. "must work without" .-> mine
 ```
@@ -150,6 +153,7 @@ Two rules in [`.gitignore`](../.gitignore), the list of files that git must leav
 The dashed boxes are plans from the [project plan](plan.md). Their shape may still change.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TB
     subgraph today["✅ Exists today"]
         loading["Character loading"]
@@ -157,9 +161,9 @@ flowchart TB
     end
     subgraph later["⏳ Planned, not built"]
         motion["Movements and expressions"]
-        bubble["Speech bubble and typed chat"]
+        bubble["Speech bubble<br>and typed chat"]
         idle["Speaking by herself"]
-        remind["Reminders and homework list"]
+        remind["Reminders and<br>homework list"]
         judge["Knowing when to speak"]
         hw["Hardware link"]
     end
