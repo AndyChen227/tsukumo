@@ -9,12 +9,23 @@ namespace Tsukumo.Characters
     {
         public static void AddTo(Character character)
         {
+            character.Embody(Expressions.Neutral, null, new HandsOnHipsPosture());
             character.Embody(Expressions.Happy, new CheerMovement(), new HappyPosture());
             character.Embody(Expressions.Angry, new StompMovement(), new AngryPosture());
             character.Embody(Expressions.Sad, new SighMovement(), new SadPosture());
             character.Embody(Expressions.Surprised, new StartleMovement(), new SurprisedPosture());
             character.Embody(Expressions.Relaxed, new DeepBreathMovement(), new RelaxedPosture());
             character.Embody(Expressions.Wink, null, new WinkPosture());
+        }
+    }
+
+    // Neutral, the way she stands most of the day: both fists on her hips.
+    public sealed class HandsOnHipsPosture : Posture
+    {
+        public override void Pose(CharacterBones bones, float time)
+        {
+            Poses.HandOnHip(bones, true, 1f);
+            Poses.HandOnHip(bones, false, 1f);
         }
     }
 
@@ -55,7 +66,7 @@ namespace Tsukumo.Characters
         }
     }
 
-    // Angry: stamps her foot, then stands with her fists on her hips.
+    // Angry: stamps her foot, then leans towards you with her fists on her hips.
     public sealed class StompMovement : Movement
     {
         public override float Seconds => 1.6f;
@@ -79,12 +90,16 @@ namespace Tsukumo.Characters
     {
         public override void Pose(CharacterBones bones, float time)
         {
-            Poses.HandOnHip(bones, true, 1f);
-            Poses.HandOnHip(bones, false, 1f);
-            bones.Turn(HumanBodyBones.Spine, 3f, 0f, 0f);
-            bones.Turn(HumanBodyBones.Chest, 2f, 0f, 0f);
-            bones.Turn(HumanBodyBones.Head, 3f, 0f, 0f);
-            bones.TurnBoth(HumanBodyBones.LeftShoulder, 0f, 0f, -3f);
+            // Her hands stay on her hips, but she leans forward, pulls her elbows
+            // back and her shoulders up.
+            Poses.HandOnHip(bones, true, 1f, 1f);
+            Poses.HandOnHip(bones, false, 1f, 1f);
+            bones.MoveHips(0f, 0f, -0.025f);
+            bones.Turn(HumanBodyBones.Spine, 6f, 0f, 0f);
+            bones.Turn(HumanBodyBones.Chest, 5f, 0f, 0f);
+            bones.Turn(HumanBodyBones.Neck, -3f, 0f, 0f);
+            bones.Turn(HumanBodyBones.Head, 2f, 0f, 0f);
+            bones.TurnBoth(HumanBodyBones.LeftShoulder, 0f, 0f, -5f);
             // Taps her foot twice, every few seconds.
             float beat = Mathf.Repeat(time, 2.6f);
             bones.Foot(true, 0f, 0.02f * (Bump(beat, 1.6f, 1.68f, 1.8f) + Bump(beat, 1.9f, 1.98f, 2.1f)), 0f);
@@ -130,6 +145,7 @@ namespace Tsukumo.Characters
     public sealed class StartleMovement : Movement
     {
         public override float Seconds => 1.5f;
+        public override float ArmsJoin => 0.25f; // a fright is quick
 
         public override void Pose(CharacterBones bones, float time)
         {
@@ -194,11 +210,12 @@ namespace Tsukumo.Characters
         }
     }
 
-    // Wink: two fingers beside the open eye, head tilted towards them.
+    // Wink: two fingers beside the open eye, head tilted towards them, the other hand on her hip.
     public sealed class WinkPosture : Posture
     {
         public override void Pose(CharacterBones bones, float time)
         {
+            Poses.HandOnHip(bones, true, 1f);
             bones.Hand(false, HumanBodyBones.Head, new Vector3(0.17f, -0.04f, 0.08f), new Vector3(0.5f, -1f, 0.2f), 1f);
             bones.Turn(HumanBodyBones.RightHand, 0f, 25f, 0f); // fingers straight up
             bones.Fingers(false, 0f, 0f, 4f, 4f);

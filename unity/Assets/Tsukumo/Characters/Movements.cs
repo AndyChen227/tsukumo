@@ -92,9 +92,10 @@ namespace Tsukumo.Characters
             bones.Turn(HumanBodyBones.Chest, 10f * bow, 0f, 0f);
             bones.Turn(HumanBodyBones.Neck, 3f * head, 0f, 0f);
             bones.Turn(HumanBodyBones.Head, 5f * head, 0f, 0f);
-            // The arms keep hanging straight down while the body leans.
+            // The arms keep hanging straight down while the body leans, hands loose.
             bones.Arm(true, 30f * bow, -2f * bow, 25f * bow, 6f * bow);
             bones.Arm(false, 30f * bow, -2f * bow, 25f * bow, 6f * bow);
+            bones.Fingers(1f);
         }
 
         public override float EyesClosed(float time) => Ease(time, 0.5f, 0.8f) * (1f - Ease(time, 1.6f, 1.9f));
@@ -129,6 +130,7 @@ namespace Tsukumo.Characters
     {
         public override float Seconds => 6.4f;
         public override float ByHerself => 1f;
+        public override float ArmsJoin => 1f; // hands that rest on her hips rise straight from there
 
         public override void Pose(CharacterBones bones, float time)
         {
@@ -199,8 +201,9 @@ namespace Tsukumo.Characters
             bones.Turn(HumanBodyBones.Chest, -2f * up, 0f, 0f);
             bones.Turn(HumanBodyBones.Head, -3f * late, 0f, 0f);
             bones.TurnBoth(HumanBodyBones.LeftShoulder, 0f, 0f, -3f * up);
-            for (int side = 0; side < 2; side++)
-                bones.Arm(side == 0, -10f * late, 3f * late, 0f, -6f * late);
+            // Arms that hang go back a little; hands that rest somewhere stay there.
+            bones.TurnBoth(HumanBodyBones.LeftUpperArm, 10f * late, 0f, -3f * late);
+            bones.TurnBoth(HumanBodyBones.LeftLowerArm, 0f, -6f * late, 0f);
         }
     }
 

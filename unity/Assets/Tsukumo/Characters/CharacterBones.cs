@@ -64,6 +64,7 @@ namespace Tsukumo.Characters
         readonly List<Bone> bones = new List<Bone>();
         readonly Dictionary<HumanBodyBones, int> numbers = new Dictionary<HumanBodyBones, int>();
         readonly HashSet<int> solved = new HashSet<int>(); // leg bones: Apply places them, turns do not
+        readonly HashSet<int> armParts = new HashSet<int>(); // upper arms, forearms, hands and fingers
         readonly Limb[] legs = new Limb[2], arms = new Limb[2];
         readonly Vector3[] ankles = new Vector3[2];
         readonly Transform root;
@@ -83,6 +84,8 @@ namespace Tsukumo.Characters
                 Transform t = find(id);
                 if (t == null) continue;
                 numbers[id] = bones.Count;
+                if (id >= HumanBodyBones.LeftUpperArm && id <= HumanBodyBones.RightHand || id >= HumanBodyBones.LeftThumbProximal && id <= HumanBodyBones.RightLittleDistal)
+                    armParts.Add(bones.Count);
                 bones.Add(new Bone { transform = t, local = t.localRotation, rest = Quaternion.Inverse(root.rotation) * t.rotation });
             }
             hips = Get(HumanBodyBones.Hips);
@@ -202,10 +205,16 @@ namespace Tsukumo.Characters
         // 30% of them: this is how a movement fades in and out.
         public void Mark() => pose.CopyTo(marked);
 
-        public void Blend(float weight)
+        public void Blend(float weight) => Blend(weight, weight);
+
+        // The same with a weight of their own for arms, hands and fingers, so
+        // that they can join a movement later than the rest of the body.
+        public void Blend(float weight, float arms)
         {
             weight = Mathf.Clamp01(weight);
-            for (int i = 0; i < pose.turns.Length; i++) pose.turns[i] = Quaternion.Slerp(marked.turns[i], pose.turns[i], weight);
+            arms = Mathf.Clamp01(arms);
+            for (int i = 0; i < pose.turns.Length; i++)
+                pose.turns[i] = Quaternion.Slerp(marked.turns[i], pose.turns[i], armParts.Contains(i) ? arms : weight);
             pose.hips = Vector3.Lerp(marked.hips, pose.hips, weight);
             pose.tiptoe = Mathf.Lerp(marked.tiptoe, pose.tiptoe, weight);
             for (int side = 0; side < 2; side++)
@@ -214,26 +223,26 @@ namespace Tsukumo.Characters
 
                 Reach before = marked.hands[side], now = pose.hands[side];
                 if (now.Same(before)) continue;
-                pose.leaving[side].weight *= 1f - weight;
+                pose.leaving[side].weight *= 1f - arms;
                 if (now.weight <= 0f)
                 {
                     // The hand was let go: it leaves its place bit by bit.
                     now = before;
-                    now.weight *= 1f - weight;
+                    now.weight *= 1f - arms;
                 }
                 else if (before.weight > 0f && before.near == now.near)
                 {
-                    now.offset = Vector3.Lerp(before.offset, now.offset, weight);
-                    now.elbow = Vector3.Lerp(before.elbow, now.elbow, weight);
-                    now.weight = Mathf.Lerp(before.weight, now.weight, weight);
+                    now.offset = Vector3.Lerp(before.offset, now.offset, arms);
+                    now.elbow = Vector3.Lerp(before.elbow, now.elbow, arms);
+                    now.weight = Mathf.Lerp(before.weight, now.weight, arms);
                 }
                 else
                 {
                     // A new place, measured from another bone: the hand travels from the old one.
-                    now.weight *= weight;
+                    now.weight *= arms;
                     if (before.weight > 0f)
                     {
-                        before.weight *= 1f - weight;
+                        before.weight *= 1f - arms;
                         pose.leaving[side] = before;
                     }
                 }

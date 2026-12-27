@@ -38,10 +38,16 @@ namespace Tsukumo.Characters
         // How often she does this by herself while she stands around. 0: only
         // when asked. A movement with 2 comes twice as often as one with 1.
         public virtual float ByHerself => 0f;
+
+        // Seconds her arms take to join in, a little longer than the rest of her
+        // body. Hands that rested somewhere, on her hips for example, go straight
+        // to where the movement wants them in that time. A jolt needs less, a
+        // slow movement can take more.
+        public virtual float ArmsJoin => 0.45f;
     }
 
-    // A way of standing that lasts as long as an expression does: drooping
-    // while she is sad, hands behind her back while she is relaxed. To add one,
+    // A way of standing that lasts as long as an expression does: hands on her
+    // hips most of the day, drooping while she is sad. To add one,
     // write a class like those in Emotions.cs and hand it to Character.Embody.
     public abstract class Posture : Motion
     {

@@ -13,6 +13,7 @@ namespace Tsukumo.Characters
     public sealed class Character : MonoBehaviour
     {
         const float FaceSeconds = 0.12f, PostureSeconds = 0.6f, FadeIn = 0.25f, FadeOut = 0.35f, CutSeconds = 0.3f;
+        const float ArmsOut = 0.6f; // arms leave a movement more slowly than the rest of the body
 
         [Tooltip("Seconds between two blinks, shortest and longest.")]
         public Vector2 blinkPause = new Vector2(2f, 6f);
@@ -50,6 +51,8 @@ namespace Tsukumo.Characters
             this.loose = loose;
             Movements.AddTo(this);
             Emotions.AddTo(this);
+            StandLike(Expression);
+            postureWeight = 1f; // she is already standing that way when she appears
             randomStart = Random.Range(0f, 1000f); // so that she does not start every day the same way
             blinkAt = Time.time + Random.Range(blinkPause.x, blinkPause.y);
             idleAt = Time.time + Random.Range(idlePause.x, idlePause.y);
@@ -64,12 +67,7 @@ namespace Tsukumo.Characters
             if (!ExpressionNames.Contains(expression)) return false;
             Expression = expression;
             showUntil = seconds > 0f ? Time.time + seconds : float.PositiveInfinity;
-            postures.TryGetValue(expression, out Posture next);
-            if (next != posture)
-            {
-                lastPosture = posture; lastWeight = postureWeight; lastSince = postureSince;
-                posture = next; postureWeight = 0f; postureSince = Time.time;
-            }
+            StandLike(expression);
             if (gestures.TryGetValue(expression, out Movement gesture)) Begin(gesture);
             return true;
         }
@@ -87,11 +85,22 @@ namespace Tsukumo.Characters
         public void AddMovement(string name, Movement added) => movements[name] = added;
 
         // What her body does for an expression: a movement when it begins, and a
-        // way of standing while it lasts. Either may be null.
+        // way of standing while it lasts. Either may be null. The way she stands
+        // for "neutral" is the way she stands most of the day.
         public void Embody(string expression, Movement gesture, Posture standing)
         {
             if (gesture != null) gestures[expression] = gesture; else gestures.Remove(expression);
             if (standing != null) postures[expression] = standing; else postures.Remove(expression);
+            if (expression == Expression) StandLike(expression);
+        }
+
+        // Changes softly to the way of standing that belongs to an expression.
+        void StandLike(string expression)
+        {
+            postures.TryGetValue(expression, out Posture next);
+            if (next == posture) return;
+            lastPosture = posture; lastWeight = postureWeight; lastSince = postureSince;
+            posture = next; postureWeight = 0f; postureSince = Time.time;
         }
 
         void Begin(Movement next)
@@ -125,11 +134,14 @@ namespace Tsukumo.Characters
                 now.time += step;
                 if (now.cut >= 0f) now.cut += step;
                 if (now.time >= movement.Seconds || now.cut >= CutSeconds) { playing.RemoveAt(i--); continue; }
-                float weight = Gently(now.time / FadeIn) * Gently((movement.Seconds - now.time) / FadeOut)
-                    * (now.cut < 0f ? 1f : Gently(1f - now.cut / CutSeconds));
+                float cut = now.cut < 0f ? 1f : Gently(1f - now.cut / CutSeconds);
+                float weight = Gently(now.time / FadeIn) * Gently((movement.Seconds - now.time) / FadeOut) * cut;
+                // Hands that rest somewhere, on her hips for example, take a moment
+                // longer. So they go straight to where the movement wants them.
+                float arms = Gently(now.time / movement.ArmsJoin) * Gently((movement.Seconds - now.time) / ArmsOut) * cut;
                 bones.Mark();
                 movement.Pose(bones, now.time);
-                bones.Blend(weight);
+                bones.Blend(weight, arms);
                 eyesClosed = Mathf.Max(eyesClosed, movement.EyesClosed(now.time) * weight);
                 if (movement.Face != null && now.cut < 0f && now.time < movement.Seconds - FadeOut) wanted = movement.Face;
             }

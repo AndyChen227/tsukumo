@@ -13,10 +13,10 @@ namespace Tsukumo.Characters
                 bones.Hand(side == 0, HumanBodyBones.Hips, new Vector3(0.04f, -0.08f, -0.12f), new Vector3(0.6f, -0.3f, -0.8f), weight);
         }
 
-        // A fist on the hip, elbow out to the side.
-        public static void HandOnHip(CharacterBones bones, bool left, float weight)
+        // A fist on the hip, elbow out to the side. back: how far the elbow is pulled to the back.
+        public static void HandOnHip(CharacterBones bones, bool left, float weight, float back = 0.6f)
         {
-            bones.Hand(left, HumanBodyBones.Hips, new Vector3(0.15f, 0.1f, 0.02f), new Vector3(1f, -0.1f, -0.6f), weight);
+            bones.Hand(left, HumanBodyBones.Hips, new Vector3(0.15f, 0.1f, 0.02f), new Vector3(1f, -0.1f, -back), weight);
             float curl = Mathf.Lerp(1f, 4f, weight);
             bones.Fingers(left, curl, curl, curl, curl);
         }
