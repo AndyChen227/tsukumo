@@ -15,7 +15,7 @@
 | 谁 | 它是什么 | 在这里负责什么 |
 | --- | --- | --- |
 | 🎮 **Unity** | 用来做 3D 程序和游戏的现成工具，也叫“引擎” | 每秒把 3D 角色画很多次，读取模型文件，并把项目变成可以双击打开的程序 |
-| 🧵 **我们自己的代码** | 15 个文件，共 2017 行，用 C# 语言写 | 选择并读取角色，让她动起来、换表情，把窗口变成透明的，决定鼠标做什么 |
+| 🧵 **我们自己的代码** | 15 个文件，共 2021 行，用 C# 语言写 | 选择并读取角色，让她动起来、换表情，把窗口变成透明的，决定鼠标做什么 |
 | 🪟 **Windows** | 操作系统 | 管理窗口，把它和后面的内容叠在一起，并告诉我们鼠标在哪里 |
 
 ## 🗺️ 各部分的关系图
@@ -140,7 +140,7 @@ sequenceDiagram
 | [`Characters/VrmFace.cs`](../unity/Assets/Tsukumo/Characters/VrmFace.cs) | 38 | VRM 模型的脸 | [表情](features/expressions.zh.md) |
 | [`Desktop/DesktopCompanion.cs`](../unity/Assets/Tsukumo/Desktop/DesktopCompanion.cs) | 216 | 总指挥：大小、位置、两张画面、鼠标 | [鼠标和拖动](features/mouse-and-dragging.zh.md)、[她站在哪里](features/position-and-screens.zh.md) |
 | [`Desktop/NativeWindow.cs`](../unity/Assets/Tsukumo/Desktop/NativeWindow.cs) | 138 | 窗口和鼠标方面向 Windows 提的所有请求 | [透明窗口](features/transparent-window.zh.md) |
-| [`Desktop/CharacterMenu.cs`](../unity/Assets/Tsukumo/Desktop/CharacterMenu.cs) | 61 | 决定右键菜单里有什么 | [右键菜单](features/right-click-menu.zh.md) |
+| [`Desktop/CharacterMenu.cs`](../unity/Assets/Tsukumo/Desktop/CharacterMenu.cs) | 65 | 决定右键菜单里有什么 | [右键菜单](features/right-click-menu.zh.md) |
 | [`Desktop/NativeMenu.cs`](../unity/Assets/Tsukumo/Desktop/NativeMenu.cs) | 103 | 显示一个 Windows 的菜单，不让她卡住 | [右键菜单](features/right-click-menu.zh.md) |
 | [`Desktop/Shaders/DesktopPresent.shader`](../unity/Assets/Tsukumo/Desktop/Shaders/DesktopPresent.shader) | 67 | 把大图取平均，处理边缘的颜色，生成剪影 | [平滑的边缘](features/smooth-edges.zh.md) |
 | [`Editor/DesktopBuilder.cs`](../unity/Assets/Tsukumo/Editor/DesktopBuilder.cs) | 78 | 把项目打包成程序的菜单。它只在 Unity 里运行，不会进入打包好的程序 | [打包成程序](features/building-the-app.zh.md) |

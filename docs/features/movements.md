@@ -12,7 +12,7 @@ She is not a picture stuck onto the desktop. As long as the app runs, she keeps 
 - **Blinking**: every 2 to 6 seconds, and now and then twice in a row.
 - **Standing like a person**: both fists rest on her hips. She rests on one leg for a while and then changes to the other.
 - **Finding something to do**: every 8 to 20 seconds she does a small movement by herself, such as looking around, rocking on her toes or yawning.
-- **Eleven movements to pick from**: under "Movement" in the [right-click menu](right-click-menu.md) she does any of them right away.
+- **Eleven movements to pick from**: in the [right-click menu](right-click-menu.md) she does any of them right away.
 - **Her body follows her expression**: when angry she stamps her foot and leans towards you, when sad her head hangs and her hands leave her hips. See [Expressions](expressions.md).
 - **Hair and skirt** swing after the body.
 

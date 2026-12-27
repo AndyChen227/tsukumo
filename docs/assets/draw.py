@@ -313,25 +313,34 @@ def legs(lang):
 
 
 def menu(lang):
-    t = {"en": ["A right-click on her body opens a menu", ["Movement"], "Expression", "Quit", ["Neutral", "Happy", "Angry", "Sad", "Surprised", "Relaxed", "Wink"],
-                "Opens a list of every", "movement she knows", "Every expression this", "character has; the tick", "marks the current one", "Right-click"],
-         "zh": ["在她身上点右键，会打开一个菜单", ["动作"], "表情", "退出", ["平静", "开心", "生气", "难过", "惊讶", "放松", "眨单眼"],
-                "打开一个子菜单，", "列出她会的每一个动作", "这个角色有的每一种", "表情；打勾的是", "现在的那一种", "点右键"]}[lang]
-    b = rect(24, 24, 952, 332, "#DCE9FD", 12) + path("M24 316 H976 V344 a12 12 0 0 1 -12 12 H36 a12 12 0 0 1 -12 -12 z", "none", 0, "#46536E")
-    b += spirit(150, 316, 1.7) + text(150, 168, t[10], 17, ORANGE, bold=True)
-    box = lambda x, y, w, h: rect(x + 3, y + 4, w, h, INK, 8, extra='opacity="0.12"') + rect(x, y, w, h, "#fff", 8, LINE, 2)
-    b += box(198, 77, 190, 128)
-    b += text(234, 107, t[1][0], 18, INK, "start") + path("M364 94 l7 7 l-7 7", INK, 2.5)
-    b += rect(204, 119, 178, 34, "#DCE9FD", 5) + text(234, 142, t[2], 18, INK, "start") + path("M364 129 l7 7 l-7 7", INK, 2.5)
-    b += line(210, 163, 376, 163, LINE, 2) + text(234, 189, t[3], 18, INK, "start")
-    b += box(386, 113, 180, 7 * 26 + 14)
-    for i, name in enumerate(t[4]):
-        b += text(426, 141 + i * 26, name, 18, INK, "start")
-    b += path("M402 134 l5 6 l9 -11", INK, 2.5)
-    b += circle(190, 207, 15, "none", ORANGE, 3) + pointer(190, 207)
-    b += label(640, 62, t[5], t[6], "start", GREEN) + line(632, 70, 316, 100, GREEN, 2)
-    b += text(640, 200, t[7], 19, BLUE, "start", True) + text(640, 224, t[8], 19, BLUE, "start", True) + text(640, 248, t[9], 19, BLUE, "start", True) + line(632, 220, 574, 220, BLUE, 2)
-    save("menu", lang, 1000, 380, t[0], b)
+    t = {"en": ["A right-click on her body opens one list of everything she can do", ["Wave", "Nod", "Bow"], ["Neutral", "Happy", "Angry"], "Quit",
+                "Movements", ["She does the one you", "click once, right away"],
+                "Expressions", ["Face and body change", "together and stay that way.", "The tick marks the current one"], "Right-click"],
+         "zh": ["在她身上点右键，会打开一个列表，里面是她会做的所有事", ["招手", "点头", "鞠躬"], ["平静", "开心", "生气"], "退出",
+                "动作", ["点哪个，她就", "马上做一次"],
+                "表情", ["脸和身体一起变，", "并且一直保持。", "打勾的是现在的那一种"], "点右键"]}[lang]
+    b = rect(24, 24, 952, 392, "#DCE9FD", 12) + path("M24 376 H976 V404 a12 12 0 0 1 -12 12 H36 a12 12 0 0 1 -12 -12 z", "none", 0, "#46536E")
+    b += spirit(150, 376, 1.7) + text(150, 228, t[8], 17, ORANGE, bold=True)
+    b += rect(201, 56, 200, 280, INK, 8, extra='opacity="0.12"') + rect(198, 52, 200, 280, "#fff", 8, LINE, 2)
+    rows = t[1] + ["⋯", None] + t[2] + ["⋯", None, t[3]]
+    y = 82
+    for row in rows:
+        if row is None:
+            b += line(210, y - 14, 386, y - 14, LINE, 2)
+            y += 12
+            continue
+        b += text(238, y, row, 18, SOFT if row == "⋯" else INK, "start")
+        if row == t[2][0]:
+            b += path(f"M214 {y - 7} l5 6 l9 -11", INK, 2.5)
+        y += 26
+    b += circle(190, 267, 15, "none", ORANGE, 3) + pointer(190, 267)
+    b += line(414, 68, 414, 166, GREEN, 3) + text(436, 108, t[4], 19, GREEN, "start", True)
+    for i, row in enumerate(t[5]):
+        b += text(436, 132 + i * 22, row, 16, SOFT, "start")
+    b += line(414, 184, 414, 282, BLUE, 3) + text(436, 212, t[6], 19, BLUE, "start", True)
+    for i, row in enumerate(t[7]):
+        b += text(436, 236 + i * 22, row, 16, SOFT, "start")
+    save("menu", lang, 1000, 440, t[0], b)
 
 
 def folder_icons():

@@ -8,7 +8,7 @@
 
 | 🧑 我决定和检查的 | 🤖 Claude 做的 |
 | --- | --- |
-| 怎样算做完。要求把底层写好、留出接口，方便别人以后往上加东西。看了第一版后提出两点：角色还是偏大，动作卡、不自然。定了缩到四分之三。看了第二版后又提出三点：手臂的姿势很奇怪，动作要更自然、更多，表情不能只有脸在变，身体要一起动。看了第三版后再提出两点：手垂着还是不太自然，改成双手叉腰；我自己的角色腹部的衣服鼓起一块。在自己的桌面上验收 | 查看三个模型里各有什么，写骨骼、动作、表情和菜单的代码，用连续截图检查每个动作，实测帧率找出“卡”的原因。第三版把摆姿势的底层重写了一遍，把站姿改自然，给每个表情配上身体，把动作加到十一个。第四版把平时的站法改成双手叉腰，让手臂用单独的、更慢的比重加入动作，查出并收平了我的角色衣服上鼓起的那一块 |
+| 怎样算做完。要求把底层写好、留出接口，方便别人以后往上加东西。看了第一版后提出两点：角色还是偏大，动作卡、不自然。定了缩到四分之三。看了第二版后又提出三点：手臂的姿势很奇怪，动作要更自然、更多，表情不能只有脸在变，身体要一起动。看了第三版后再提出两点：手垂着还是不太自然，改成双手叉腰；我自己的角色腹部的衣服鼓起一块。看了第四版后提出：菜单里的两个列表合成一个。在自己的桌面上验收 | 查看三个模型里各有什么，写骨骼、动作、表情和菜单的代码，用连续截图检查每个动作，实测帧率找出“卡”的原因。第三版把摆姿势的底层重写了一遍，把站姿改自然，给每个表情配上身体，把动作加到十一个。第四版把平时的站法改成双手叉腰，让手臂用单独的、更慢的比重加入动作，查出并收平了我的角色衣服上鼓起的那一块。之后把菜单里的动作和表情合成了一个列表 |
 
 ## 🎯 目标
 
@@ -44,6 +44,7 @@
 14. **第三版放到我的桌面上**。我再提了两点：手垂着还是不太自然，能不能换成双手叉腰；还有我自己的角色，腹部的衣服鼓起一块。
 15. **第四版：双手叉腰**。她平时的站法变成了一种和表情的站法一样的东西，所以换表情时会自动交接，也可以用同样的办法换掉。“生气”原来就是叉腰，所以给它另配了站法。手臂另外有了一个更慢的比重，因为现在每个动作都是从“手叉在腰上”开始的。见[双手叉腰](../features/movements.zh.md#双手叉腰)。
 16. **腹部鼓起的那一块**查出来是模型本身带的，和动作无关。只给我的角色做了修正，见问题 18。
+17. **第四版放到我的桌面上**。站姿没问题了。还剩一点：菜单里“动作”和“表情”分成两个列表，我觉得别扭，因为这两样其实区别不大。于是合成了一个列表。
 
 <img src="../assets/compare-standing.zh.png" alt="示例角色 A 的三张正面图。左：手臂笔直地向两边撑开。中：手臂贴着身体自然下垂，手肘微弯。右：双手握拳叉在腰上" width="85%">
 
@@ -75,6 +76,7 @@
 | 16 | **手垂着还是不自然**（我提的） | 现在双手握拳叉在腰上。它没有写进“每一帧开始的姿势”里，而是“平静”（`neutral`）这个表情的站法。所以别的表情会自己接替它，别人也可以用一行代码把它换掉 |
 | 17 | **手叉到腰上之后，动作的开头不对了**：每个动作里的手臂都是从“自然下垂”开始写的。伸懒腰时，手先从腰上掉下来，再往上举。“生气”原来就是叉腰，现在看起来和平时站着一样 | 手臂有了单独的比重，加入得更慢：0.45 秒，其他部位是 0.25 秒；每个动作还可以自己定这个时间。伸懒腰用整整 1 秒，手从腰上直接举起来。“生气”改成身体前倾、手肘往后收。生气的前两稿看了截图之后都没用：握拳僵直地垂着手，又像问题 10 里的两根棍子；抱胸时，示例角色 A 的手会从袖子里戳出来 |
 | 18 | **我自己的角色腹部的衣服鼓起一块**（我提的）：拍了特写，她一动不动时那一块也在，所以不是动作造成的。模型本身在下摆上方做了一圈卷起来的褶子，上面还画着深色的折痕线 | 程序读进这一个角色时，给她换上一份修平了的表面：把腰到下摆之间的褶子拉平，折痕线改成周围布料的颜色。模型文件本身没有改。这段代码和我的私人角色放在一起，不在仓库里 |
+| 19 | **菜单分成两个列表很别扭**（我提的）：现在换表情时身体也会动，做动作时脸也可能变，每次还要先在“动作”和“表情”里选一个，和我看到的对不上 | 合成一个列表。动作排在前面；一条线下面是表情，表情会一直保持到换下一个，现在的那个前面打勾。见[为什么是一个列表](../features/right-click-menu.zh.md#为什么是一个列表) |
 
 ### 问题 6 的详细经过
 
@@ -123,6 +125,7 @@ Claude 往程序里临时加了一小段只用来测量的代码，记下每两�
 - 🧱 有些问题靠调数字解决不了。前两版一直在调角度，第三版把底层换掉之后，后面的站姿、表情和动作写起来都很快。
 - 👀 一个姿势要从正面和侧面都看，每个模型都看。正面看着没问题的手，从侧面看可能已经伸进了身体里。
 - 🔍 看着不对的时候，先查清它是从哪来的。腹部鼓起的那一块看起来像是动作的毛病，其实在模型里。让她一动不动地站着拍一张特写，一下就分清了。
+- 🗂️ 代码里怎么分，不等于菜单里也要怎么分。代码里 `Movement` 和 `Posture` 仍然是两样东西，屏幕上它们在一个列表里，因为从外面看它们差不多是一回事。
 - 🧩 默认的东西，最好和其他东西用同一种零件拼出来。“叉腰”就是一种普通的站法，所以换表情、十一个动作、留给别人的接口都照常能用，新加的只有手臂那个更慢的比重。
 
 ## 📂 在哪里可以看到
@@ -130,4 +133,4 @@ Claude 往程序里临时加了一小段只用来测量的代码，记下每两�
 - [`unity/Assets/Tsukumo/Characters/`](../../unity/Assets/Tsukumo/Characters)：`Character.cs`、`CharacterBones.cs`、`Movement.cs`、`Movements.cs`、`Emotions.cs`、`Poses.cs`、`LooseBones.cs`、`IFace.cs`、`VrmFace.cs`
 - [`unity/Assets/Tsukumo/Desktop/`](../../unity/Assets/Tsukumo/Desktop)：`CharacterMenu.cs`、`NativeMenu.cs`，以及 `DesktopCompanion.cs` 里的 `headroom` 和 `frameRate`
 - 功能详解：[动作](../features/movements.zh.md)、[表情](../features/expressions.zh.md)、[右键菜单](../features/right-click-menu.zh.md)
-- 提交记录：`Add movements, expressions and a right-click menu`、`Describe movements, expressions and the menu`、`Stand naturally, and show expressions with the whole body`、`Describe the natural stance, body expressions and the new movements`、`Rest both hands on her hips while she stands`、`Describe the hands on her hips and the slower arms`
+- 提交记录：`Add movements, expressions and a right-click menu`、`Describe movements, expressions and the menu`、`Stand naturally, and show expressions with the whole body`、`Describe the natural stance, body expressions and the new movements`、`Rest both hands on her hips while she stands`、`Describe the hands on her hips and the slower arms`、`Put movements and expressions into one list in the menu`、`Describe the one list in the right-click menu`

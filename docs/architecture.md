@@ -15,7 +15,7 @@ The program is a team of three. Most of the work is done by ready-made software.
 | Worker | What it is | Its job here |
 | --- | --- | --- |
 | 🎮 **Unity** | A ready-made program for making 3D apps and games, called an engine | Draws the 3D character many times per second, reads model files, and turns the project into an app you can double-click |
-| 🧵 **Our own code** | 15 files, 2017 lines, written in the language C# | Chooses and loads the character. Makes her move and change her face. Turns the window into a see-through one. Decides what the mouse does |
+| 🧵 **Our own code** | 15 files, 2021 lines, written in the language C# | Chooses and loads the character. Makes her move and change her face. Turns the window into a see-through one. Decides what the mouse does |
 | 🪟 **Windows** | The operating system | Owns the window, blends it with whatever is behind it, and reports where the mouse is |
 
 ## 🗺️ Map of the parts
@@ -140,7 +140,7 @@ All of our own code is in [`unity/Assets/Tsukumo/`](../unity/Assets/Tsukumo).
 | [`Characters/VrmFace.cs`](../unity/Assets/Tsukumo/Characters/VrmFace.cs) | 38 | Faces of VRM models | [Expressions](features/expressions.md) |
 | [`Desktop/DesktopCompanion.cs`](../unity/Assets/Tsukumo/Desktop/DesktopCompanion.cs) | 216 | The conductor: size, position, the two pictures, the mouse | [Mouse and dragging](features/mouse-and-dragging.md), [Where she stands](features/position-and-screens.md) |
 | [`Desktop/NativeWindow.cs`](../unity/Assets/Tsukumo/Desktop/NativeWindow.cs) | 138 | Every request to Windows about the window and the mouse | [Transparent window](features/transparent-window.md) |
-| [`Desktop/CharacterMenu.cs`](../unity/Assets/Tsukumo/Desktop/CharacterMenu.cs) | 61 | Decides what is in the right-click menu | [Right-click menu](features/right-click-menu.md) |
+| [`Desktop/CharacterMenu.cs`](../unity/Assets/Tsukumo/Desktop/CharacterMenu.cs) | 65 | Decides what is in the right-click menu | [Right-click menu](features/right-click-menu.md) |
 | [`Desktop/NativeMenu.cs`](../unity/Assets/Tsukumo/Desktop/NativeMenu.cs) | 103 | Shows a Windows menu without freezing her | [Right-click menu](features/right-click-menu.md) |
 | [`Desktop/Shaders/DesktopPresent.shader`](../unity/Assets/Tsukumo/Desktop/Shaders/DesktopPresent.shader) | 67 | Averages the big picture, prepares edge colours, makes the silhouette | [Smooth edges](features/smooth-edges.md) |
 | [`Editor/DesktopBuilder.cs`](../unity/Assets/Tsukumo/Editor/DesktopBuilder.cs) | 78 | The menu item that turns the project into an app. It runs only inside Unity, never in the finished app | [Building the app](features/building-the-app.md) |
