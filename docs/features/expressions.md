@@ -13,19 +13,19 @@ character.Show("happy");        // happy until the next change
 character.Show("surprised", 3); // surprised for 3 seconds, then calm again by herself
 ```
 
-<img src="../assets/expressions.en.png" alt="Seven full-body pictures of sample character A: neutral, standing at ease; happy, both fists raised; angry, fists on her hips; sad, head hanging; surprised, one hand over her mouth; relaxed, hands behind her back; wink, two fingers held up beside her face" width="100%">
+<img src="../assets/expressions.en.png" alt="Seven full-body pictures of sample character A: neutral, both fists on her hips; happy, both fists raised; angry, stamping her right foot with her fists on her hips; sad, head and arms hanging; surprised, one hand over her mouth; relaxed, hands behind her back; wink, two fingers held up beside her face and the other fist on her hip" width="100%">
 
 <sub>The seven expressions of sample character A, saved from the running app.</sub>
 
 | Name in the code | Face | At the moment it changes | How she stands afterwards |
 | --- | --- | --- | --- |
-| `neutral` | Calm, her ordinary face | | At ease |
-| `happy` | Happy | Raises both fists and jumps twice | Sways lightly from side to side |
-| `angry` | Angry | Stamps her right foot and turns her face away with a huff | Fists on her hips. Every few seconds she taps a foot twice |
-| `sad` | Sad | A long sigh | Head hanging, shoulders slumped forward |
+| `neutral` | Calm, her ordinary face | | Both fists on her hips. This is how she stands most of the day |
+| `happy` | Happy | Raises both fists and jumps twice | Arms loose at her sides, swaying lightly from side to side |
+| `angry` | Angry | Stamps her right foot and turns her face away with a huff | Leans towards you with her fists on her hips, elbows pulled back and shoulders up. Every few seconds she taps a foot twice |
+| `sad` | Sad | A long sigh | Head hanging, shoulders slumped forward, arms hanging down |
 | `surprised` | Surprised | Starts back with both hands up | One hand over her mouth |
 | `relaxed` | Relaxed | One deep breath | Hands behind her back, weight on one leg |
-| `wink` | One eye closed | | Head tilted, two fingers held up beside the open eye |
+| `wink` | One eye closed | | Head tilted, two fingers held up beside the open eye, the other fist on her hip |
 
 For now you switch them by hand in the [right-click menu](right-click-menu.md). Later, when she chats and speaks up by herself, she will change her face in the same way.
 
@@ -83,15 +83,17 @@ When only the face changed, she looked as if she wore a mask: an angry face on a
 | | What it is | How long | Its name in code |
 | --- | --- | --- | --- |
 | The movement at that moment | Done once when the expression appears, such as stamping a foot | 1.5 to 2.6 seconds | `Movement`, the same thing as on the [Movements](movements.md) page |
-| The way of standing afterwards | Kept for as long as the expression lasts, such as fists on the hips | As long as the expression | `Posture` |
+| The way of standing afterwards | Kept for as long as the expression lasts, such as a hanging head | As long as the expression | `Posture` |
 
-<img src="../assets/angry.png" alt="Five moments of sample character A turning angry: hands still down; right foot lifted while both fists go to the hips; the foot stamps down; eyes shut and the face turned away; facing forward again with fists on the hips" width="80%">
+<img src="../assets/angry.png" alt="Five moments of sample character A turning angry, seen from an angle: standing upright with her fists on her hips; right foot lifted; the foot stamps down and she bends forward; the face turned away; leaning forward with her elbows pulled back" width="80%">
 
-<sub>Sample character A going from neutral to angry. The numbers are seconds since the start. Stamping the foot and putting the fists on the hips happen at the same time.</sub>
+<sub>Sample character A going from neutral to angry, seen from an angle. The numbers are seconds since the start. Her fists never leave her hips. What changes is everything around them: the stamp, the lean forward, the elbows going back.</sub>
 
 <img src="../assets/surprised.png" alt="Five moments of sample character A turning surprised: mouth open; both hands thrown up beside the face; hands coming down; the right hand going to the mouth; the right hand over the mouth" width="80%">
 
 <sub>Sample character A going from neutral to surprised. First the fright, and only when that is over does the hand go to her mouth.</sub>
+
+`neutral` has a posture too: [hands on her hips](movements.md#hands-on-her-hips). So "calm" is not the absence of a posture. It is one posture among the others, and it can be replaced like the others.
 
 How these two are mixed with breathing, blinking and other movements is described under [How movements join](movements.md#how-movements-join). Three postures (angry, sad, wink) are marked as "does not go with fidgeting". In those she does not start looking around or rocking on her toes by herself.
 
@@ -164,11 +166,18 @@ character.Embody("happy", new ShrugMovement(), new ProudPosture());
 
 Either of the two may be left out by writing `null`. In a posture, `time` counts the seconds since the posture began, which is enough for small changes such as "tap a foot every few seconds". If the posture does not go with fidgeting, add the line `public override bool Restless => false;`.
 
+The way she stands most of the day is the posture of `neutral`, and it is changed in the same way. Both lines below were tried in the real app too:
+
+```csharp
+character.Embody("neutral", null, new ProudPosture());   // one fist on the hip from now on
+character.Embody("neutral", null, null);                 // no posture: her arms hang
+```
+
 ## ⚠️ Limits
 
 - Only one expression at a time. "Angry" and "surprised" cannot be mixed.
 - The body movements belong to the seven agreed names. For any other expression a model brings along, only the face changes, unless `Embody` gives it a body.
-- The wink has no movement for the moment it begins, only a posture.
+- The wink and `neutral` have no movement for the moment they begin, only a posture.
 - The mouth does not move for speech yet, because she cannot speak yet.
 - Not every model has every expression. When asked for one it lacks, `Show` answers "no" and the face stays as it is.
 - The sample characters' wink uses the model's "left eye shut" shape.
@@ -187,6 +196,6 @@ Either of the two may be left out by writing `null`. In a posture, `time` counts
 | | `StandAs` | Mixes a posture into the pose by its weight |
 | | `ExpressionNames` | The expressions this character has |
 | [`Emotions.cs`](../../unity/Assets/Tsukumo/Characters/Emotions.cs) | `Emotions.AddTo` | Which body each of the seven agreed expressions gets |
-| | `CheerMovement` to `WinkPosture` | Those movements and postures themselves |
+| | `HandsOnHipsPosture` to `WinkPosture` | Those movements and postures themselves |
 | [`Movement.cs`](../../unity/Assets/Tsukumo/Characters/Movement.cs) | `Posture` | What all postures have in common |
 | [`CharacterLoader.cs`](../../unity/Assets/Tsukumo/Characters/CharacterLoader.cs) | `BringToLife` | Gives a loaded model its kind of face |

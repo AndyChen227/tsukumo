@@ -64,7 +64,7 @@ Words for the planned parts have a group of their own: [🌱 The platform and AI
 | Word | Meaning | More |
 | --- | --- | --- |
 | **Movement** | In this project: a movement of the body with a beginning and an end that code works out, such as a wave or the stretch | [Movements](features/movements.md) |
-| **Posture** | In this project: a way of standing that lasts as long as an expression, such as fists on the hips while she is angry | [Expressions](features/expressions.md) |
+| **Posture** | In this project: a way of standing that lasts as long as an expression, such as fists on the hips while she is calm, or a hanging head while she is sad | [Expressions](features/expressions.md) |
 | **Forward kinematics** (FK) | Posing a body by saying how far each bone turns | [Movements](features/movements.md) |
 | **Inverse kinematics** (IK) | Posing a limb by saying where its end has to be. The app works out how the joint in between bends | [Movements](features/movements.md) |
 | **Frame rate** | How many frames are drawn per second. The higher, the more continuous a movement looks | [Movements](features/movements.md) |

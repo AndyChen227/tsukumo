@@ -15,7 +15,7 @@
 | 谁 | 它是什么 | 在这里负责什么 |
 | --- | --- | --- |
 | 🎮 **Unity** | 用来做 3D 程序和游戏的现成工具，也叫“引擎” | 每秒把 3D 角色画很多次，读取模型文件，并把项目变成可以双击打开的程序 |
-| 🧵 **我们自己的代码** | 15 个文件，共 1970 行，用 C# 语言写 | 选择并读取角色，让她动起来、换表情，把窗口变成透明的，决定鼠标做什么 |
+| 🧵 **我们自己的代码** | 15 个文件，共 2017 行，用 C# 语言写 | 选择并读取角色，让她动起来、换表情，把窗口变成透明的，决定鼠标做什么 |
 | 🪟 **Windows** | 操作系统 | 管理窗口，把它和后面的内容叠在一起，并告诉我们鼠标在哪里 |
 
 ## 🗺️ 各部分的关系图
@@ -129,11 +129,11 @@ sequenceDiagram
 | 文件 | 行数 | 作用 | 在哪一页讲 |
 | --- | :-: | --- | --- |
 | [`Characters/CharacterLoader.cs`](../unity/Assets/Tsukumo/Characters/CharacterLoader.cs) | 84 | 读取角色文件夹，载入模型，让相机对准她，让她活起来 | [读取角色](features/character-loading.zh.md) |
-| [`Characters/Character.cs`](../unity/Assets/Tsukumo/Characters/Character.cs) | 230 | 程序其他部分眼里的角色：换表情、做动作。呼吸、眨眼、换重心和自己找事做由它自己来 | [动作](features/movements.zh.md)、[表情](features/expressions.zh.md) |
-| [`Characters/CharacterBones.cs`](../unity/Assets/Tsukumo/Characters/CharacterBones.cs) | 377 | 用同一种方式给任何人形模型摆姿势：骨头按角度转，脚踩稳、膝盖自己弯，手可以放到指定的地方 | [动作](features/movements.zh.md) |
-| [`Characters/Movement.cs`](../unity/Assets/Tsukumo/Characters/Movement.cs) | 55 | 所有动作（`Movement`）和所有站法（`Posture`）的共同样子 | [动作](features/movements.zh.md) |
-| [`Characters/Movements.cs`](../unity/Assets/Tsukumo/Characters/Movements.cs) | 265 | 她会的十一个动作 | [动作](features/movements.zh.md) |
-| [`Characters/Emotions.cs`](../unity/Assets/Tsukumo/Characters/Emotions.cs) | 213 | 每个表情配的身体：那一刻的动作和之后的站法 | [表情](features/expressions.zh.md) |
+| [`Characters/Character.cs`](../unity/Assets/Tsukumo/Characters/Character.cs) | 242 | 程序其他部分眼里的角色：换表情、做动作。呼吸、眨眼、换重心和自己找事做由它自己来 | [动作](features/movements.zh.md)、[表情](features/expressions.zh.md) |
+| [`Characters/CharacterBones.cs`](../unity/Assets/Tsukumo/Characters/CharacterBones.cs) | 386 | 用同一种方式给任何人形模型摆姿势：骨头按角度转，脚踩稳、膝盖自己弯，手可以放到指定的地方 | [动作](features/movements.zh.md) |
+| [`Characters/Movement.cs`](../unity/Assets/Tsukumo/Characters/Movement.cs) | 61 | 所有动作（`Movement`）和所有站法（`Posture`）的共同样子 | [动作](features/movements.zh.md) |
+| [`Characters/Movements.cs`](../unity/Assets/Tsukumo/Characters/Movements.cs) | 268 | 她会的十一个动作 | [动作](features/movements.zh.md) |
+| [`Characters/Emotions.cs`](../unity/Assets/Tsukumo/Characters/Emotions.cs) | 230 | 每个表情配的身体：那一刻的动作和之后的站法 | [表情](features/expressions.zh.md) |
 | [`Characters/Poses.cs`](../unity/Assets/Tsukumo/Characters/Poses.cs) | 31 | 好几个动作共用的手的摆法，比如叉腰、背手 | [动作](features/movements.zh.md) |
 | [`Characters/LooseBones.cs`](../unity/Assets/Tsukumo/Characters/LooseBones.cs) | 56 | 让头发和裙摆跟着身体晃 | [动作](features/movements.zh.md) |
 | [`Characters/IFace.cs`](../unity/Assets/Tsukumo/Characters/IFace.cs) | 25 | 表情的接口，和约定好的表情名字 | [表情](features/expressions.zh.md) |

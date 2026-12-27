@@ -15,7 +15,7 @@ The program is a team of three. Most of the work is done by ready-made software.
 | Worker | What it is | Its job here |
 | --- | --- | --- |
 | 🎮 **Unity** | A ready-made program for making 3D apps and games, called an engine | Draws the 3D character many times per second, reads model files, and turns the project into an app you can double-click |
-| 🧵 **Our own code** | 15 files, 1970 lines, written in the language C# | Chooses and loads the character. Makes her move and change her face. Turns the window into a see-through one. Decides what the mouse does |
+| 🧵 **Our own code** | 15 files, 2017 lines, written in the language C# | Chooses and loads the character. Makes her move and change her face. Turns the window into a see-through one. Decides what the mouse does |
 | 🪟 **Windows** | The operating system | Owns the window, blends it with whatever is behind it, and reports where the mouse is |
 
 ## 🗺️ Map of the parts
@@ -129,11 +129,11 @@ All of our own code is in [`unity/Assets/Tsukumo/`](../unity/Assets/Tsukumo).
 | File | Lines | Job | Explained in |
 | --- | :-: | --- | --- |
 | [`Characters/CharacterLoader.cs`](../unity/Assets/Tsukumo/Characters/CharacterLoader.cs) | 84 | Reads a character folder, loads the model, aims the camera, brings her to life | [Loading a character](features/character-loading.md) |
-| [`Characters/Character.cs`](../unity/Assets/Tsukumo/Characters/Character.cs) | 230 | The character as the rest of the app sees her: change her expression, let her move. Breathing, blinking, moving her weight and finding something to do happen by themselves | [Movements](features/movements.md), [Expressions](features/expressions.md) |
-| [`Characters/CharacterBones.cs`](../unity/Assets/Tsukumo/Characters/CharacterBones.cs) | 377 | Poses any human-shaped model in the same way: bones turn by angles, feet stay put while the knees bend by themselves, and a hand can be put at a given place | [Movements](features/movements.md) |
-| [`Characters/Movement.cs`](../unity/Assets/Tsukumo/Characters/Movement.cs) | 55 | What all movements (`Movement`) and all ways of standing (`Posture`) have in common | [Movements](features/movements.md) |
-| [`Characters/Movements.cs`](../unity/Assets/Tsukumo/Characters/Movements.cs) | 265 | The eleven movements she knows | [Movements](features/movements.md) |
-| [`Characters/Emotions.cs`](../unity/Assets/Tsukumo/Characters/Emotions.cs) | 213 | The body for each expression: a movement at that moment and a way of standing afterwards | [Expressions](features/expressions.md) |
+| [`Characters/Character.cs`](../unity/Assets/Tsukumo/Characters/Character.cs) | 242 | The character as the rest of the app sees her: change her expression, let her move. Breathing, blinking, moving her weight and finding something to do happen by themselves | [Movements](features/movements.md), [Expressions](features/expressions.md) |
+| [`Characters/CharacterBones.cs`](../unity/Assets/Tsukumo/Characters/CharacterBones.cs) | 386 | Poses any human-shaped model in the same way: bones turn by angles, feet stay put while the knees bend by themselves, and a hand can be put at a given place | [Movements](features/movements.md) |
+| [`Characters/Movement.cs`](../unity/Assets/Tsukumo/Characters/Movement.cs) | 61 | What all movements (`Movement`) and all ways of standing (`Posture`) have in common | [Movements](features/movements.md) |
+| [`Characters/Movements.cs`](../unity/Assets/Tsukumo/Characters/Movements.cs) | 268 | The eleven movements she knows | [Movements](features/movements.md) |
+| [`Characters/Emotions.cs`](../unity/Assets/Tsukumo/Characters/Emotions.cs) | 230 | The body for each expression: a movement at that moment and a way of standing afterwards | [Expressions](features/expressions.md) |
 | [`Characters/Poses.cs`](../unity/Assets/Tsukumo/Characters/Poses.cs) | 31 | Ways of holding the hands that several movements share, such as a fist on the hip or hands behind the back | [Movements](features/movements.md) |
 | [`Characters/LooseBones.cs`](../unity/Assets/Tsukumo/Characters/LooseBones.cs) | 56 | Lets hair and skirts swing after the body | [Movements](features/movements.md) |
 | [`Characters/IFace.cs`](../unity/Assets/Tsukumo/Characters/IFace.cs) | 25 | The interface for expressions, and the agreed names | [Expressions](features/expressions.md) |

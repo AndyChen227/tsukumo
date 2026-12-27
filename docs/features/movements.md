@@ -10,10 +10,10 @@ She is not a picture stuck onto the desktop. As long as the app runs, she keeps 
 
 - **Breathing**: her chest rises and falls once every 4 seconds.
 - **Blinking**: every 2 to 6 seconds, and now and then twice in a row.
-- **Standing like a person**: her arms hang beside her body, elbows and fingers a little bent. She rests on one leg for a while and then changes to the other.
+- **Standing like a person**: both fists rest on her hips. She rests on one leg for a while and then changes to the other.
 - **Finding something to do**: every 8 to 20 seconds she does a small movement by herself, such as looking around, rocking on her toes or yawning.
 - **Eleven movements to pick from**: under "Movement" in the [right-click menu](right-click-menu.md) she does any of them right away.
-- **Her body follows her expression**: when angry she stamps her foot and puts her fists on her hips, when sad her head hangs. See [Expressions](expressions.md).
+- **Her body follows her expression**: when angry she stamps her foot and leans towards you, when sad her head hangs and her hands leave her hips. See [Expressions](expressions.md).
 - **Hair and skirt** swing after the body.
 
 <img src="../assets/movements.en.png" alt="One moment from each of the eleven movements of sample character A: wave, nod, shake, bow, hop, stretch, look around, tiptoe, neck, sway, yawn" width="100%">
@@ -47,13 +47,13 @@ There are two ways to describe a pose, and this project uses both:
 
 ### The relaxed way of standing
 
-Every frame starts from the same pose: a person standing at ease.
+Every frame starts from the same pose: a person standing at ease, arms hanging.
 
-<img src="../assets/compare-standing.en.png" alt="Two front views of sample character A. Left: the arms stick out straight to both sides. Right: the arms hang beside the body, elbows a little bent, hands at the front of the thighs" width="70%">
+<img src="../assets/compare-standing.en.png" alt="Three front views of sample character A. Left: the arms stick out straight to both sides. Middle: the arms hang beside the body, elbows a little bent, hands at the front of the thighs. Right: both fists on the hips, elbows out to the sides" width="90%">
 
-<sub>Sample character A. Left: the first two versions of this step. Right: now.</sub>
+<sub>Sample character A. Left: the first two versions of this step. Middle: the relaxed way of standing, where every frame starts. Right: how she stands now, with her [hands on her hips](#hands-on-her-hips).</sub>
 
-The first two versions did only one thing: they turned both upper arms 72 degrees down from level. The arms were straight and stood 18 degrees away from the body each, as if she were holding two sticks. Nobody stands like that. The pose now follows a real person in four ways:
+The first two versions did only one thing: they turned both upper arms 72 degrees down from level. The arms were straight and stood 18 degrees away from the body each, as if she were holding two sticks. Nobody stands like that. The relaxed pose follows a real person in four ways:
 
 | What changed | Value |
 | --- | --- |
@@ -61,6 +61,22 @@ The first two versions did only one thing: they turned both upper arms 72 degree
 | Upper arms a little to the front | 4 degrees |
 | Upper arms turned inwards around themselves | 25 degrees. With that, a bent elbow brings the forearm forward and a little inwards, and the hand ends up at the front of the thigh |
 | Elbows and fingers bent | Elbows 22 degrees, every finger joint 16 degrees |
+
+### Hands on her hips
+
+Arms that only hang still looked a little lifeless on the desktop. So most of the day she stands like this: **both fists on her hips**, elbows out to the sides.
+
+This is not part of the pose above. It is a **posture**: a way of standing that belongs to an expression, the same kind of thing that makes her head hang while she is sad. See [Expressions](expressions.md#the-body-is-part-of-the-expression). Hands on the hips is simply the posture of the expression `neutral`. Three things follow from that:
+
+- When her expression changes, the hands leave the hips by themselves. While she is sad, her arms hang. When she is calm again, the fists go back.
+- A movement that says nothing about the arms leaves the fists where they are: when she looks around, rocks on her toes or rolls her neck, they stay on her hips. A movement that needs a hand takes it from the hip and puts it back afterwards: in the wave, the left fist stays on the hip while the right hand waves.
+- It can be changed with one line of code, see [Giving an expression a body](expressions.md#-giving-an-expression-a-body). This line takes the posture away, and her arms hang again:
+
+```csharp
+character.Embody("neutral", null, null);
+```
+
+The fists are not placed with angles. Each wrist is put at a place measured from the hip bone: 15 cm to the side, 10 cm up and 2 cm to the front. So when her weight goes from one leg to the other and the hips move and tilt, the fists go along. How that works is described under [Putting a hand somewhere](#putting-a-hand-somewhere).
 
 ### What happens in one frame
 
@@ -106,13 +122,13 @@ The most visible one **moves her weight**. Someone who stands for a while does n
 | Knee of the leg that carries nothing | Bends by itself. How far is worked out, see the next section |
 | Head turning left and right | 5 degrees |
 | Head nodding, head tilting | 2.5 degrees, 3.2 degrees |
-| Upper arms, elbows | 2 degrees, 3 degrees |
+| Upper arms, elbows, while the arms hang | 2 degrees, 3 degrees |
 
-Each part has a number of its own, and each number drifts at its own speed, so the parts do not move together.
+Each part has a number of its own, and each number drifts at its own speed, so the parts do not move together. Fists that rest on her hips go along with the hips.
 
-<img src="../assets/standing.en.png" alt="Two moments of sample character A standing, and a picture with both silhouettes laid over each other: the blue and the orange silhouette are clearly apart, the feet are in the same place" width="80%">
+<img src="../assets/standing.en.png" alt="Two moments of sample character A standing with her fists on her hips, and a picture with both silhouettes laid over each other: the blue and the orange silhouette are clearly apart, the feet are in the same place" width="80%">
 
-<sub>Sample character A standing, two moments about 8 seconds apart. In the middle both silhouettes are laid over each other: blue is the earlier one, orange the later one. The feet did not move. The body went from one leg to the other.</sub>
+<sub>Sample character A standing, two moments about 10 seconds apart. In the middle both silhouettes are laid over each other: blue is the earlier one, orange the later one. The feet did not move. The body went from one leg to the other.</sub>
 
 ### Feet stay put, knees bend by themselves
 
@@ -144,7 +160,7 @@ A few ways of holding the hands are kept in [`Poses.cs`](../../unity/Assets/Tsuk
 | Name | What it is | Used by |
 | --- | --- | --- |
 | `HandsBehindBack` | Both hands meet behind her, low on the back | The sway, the way she stands when relaxed |
-| `HandOnHip` | A fist on the hip, elbow out to the side | The way she stands when angry |
+| `HandOnHip` | A fist on the hip, elbow out to the side. How far the elbow is pulled back can be set | The way she stands most of the day, the way she stands when angry, the other hand in the wink |
 | `HandOverMouth` | A hand in front of her mouth, palm towards her face | The yawn, the way she stands when surprised |
 
 On its way from where it hangs to that place, the hand follows a line that bulges a little outwards, so it does not pass through the body.
@@ -156,6 +172,7 @@ A movement with a beginning and an end is a [`Movement`](../../unity/Assets/Tsuk
 Every movement is mixed in with a **weight** between 0 and 1:
 
 - During the first 0.25 seconds the weight rises from 0 to 1, and during the last 0.35 seconds it falls back to 0. So a movement can start from any way of standing, and it ends smoothly in whatever way she stands at that moment.
+- Arms, hands and fingers have a weight of their own, and it is slower: 0.45 seconds to join and 0.6 seconds to leave. Her hands usually rest somewhere, on her hips for example, while a movement describes its arms starting from hanging down. If the arms joined as fast as the rest of the body, the fists would first drop from the hips and only then go where the movement wants them. With the slower weight they go there in one line. A movement can set its own time: the stretch takes a full second, so the hands rise straight from the hips, and the fright takes only 0.25 seconds.
 - When another movement arrives while she is doing one, the old one makes way within 0.3 seconds, without a jump.
 - The postures of expressions are mixed in the same way. When the expression changes, one posture hands over to the next within 0.6 seconds.
 
@@ -187,7 +204,7 @@ In two cases she does not start anything by herself: while she is doing another 
 
 The longest of the eleven is the stretch, at 6.4 seconds. It serves here to show how a movement is designed:
 
-<img src="../assets/stretch.png" alt="Ten moments of sample character A stretching: standing, hands rising in front, hands above the head on tiptoe, leaning to both sides, arms falling in a wide arc, standing again" width="100%">
+<img src="../assets/stretch.png" alt="Ten moments of sample character A stretching: fists on her hips, hands rising in front, hands above the head on tiptoe, leaning to both sides, arms falling in a wide arc, fists on her hips again" width="100%">
 
 <sub>Sample character A stretching once, saved from the running app every little while. The numbers are seconds since the start.</sub>
 
@@ -199,7 +216,7 @@ Three more details make it look like a person:
 
 - **Easing**: every part starts slowly, is fastest in the middle and stops slowly, instead of moving at one speed.
 - **A small move the other way first**: before the hands go up, the body dips a little.
-- **Something left over after the stop**: when the arms are down again, they do not freeze. They swing twice, less each time.
+- **Something left over after the stop**: when the arms are down again, they do not freeze. They swing a little, less each time, before the fists go back to her hips.
 
 On tiptoe the heels lift by 22 degrees. Each foot turns around its toes and the whole body rises with the heels, so the toes stay where they are.
 
@@ -227,10 +244,10 @@ These numbers were measured on my PC with sample character A, 6 seconds each tim
 | | Pictures per second | Time between two (median) | Longest time between two | Share of one processor thread |
 | --- | :-: | :-: | :-: | :-: |
 | Before: limit 30 | 30.0 | 33.3 ms | 33.6 ms | 16% |
-| Now: limit 60, standing | 60.0 | 16.7 ms | 17.2 ms | 29% |
-| Now: limit 60, stretching | 60.0 | 16.7 ms | 16.9 ms | 33% |
+| Now: limit 60, standing | 60.0 | 16.7 ms | 17.2 ms | 33% |
+| Now: limit 60, stretching | 60.0 | 16.7 ms | 17.2 ms | 31% |
 
-My PC's processor has 22 **threads**, which can be thought of as 22 workbenches that work at the same time. The app uses 29% of one of them, about 1.3% of the whole machine. Working out legs and hands "the other way round" added some arithmetic to every frame, but no difference shows in these numbers.
+My PC's processor has 22 **threads**, which can be thought of as 22 workbenches that work at the same time. The app uses about a third of one of them, about 1.5% of the whole machine. This share moves by a few points from one measurement to the next, because other programs run on the PC at the same time: a second measurement gave 36% and 34%. Working out legs and hands "the other way round" adds some arithmetic to every frame, but too little to stand out from that.
 
 ## 🔌 Adding a movement of your own
 
@@ -264,19 +281,20 @@ character.AddMovement("shrug", new ShrugMovement());
 character.Play("shrug");
 ```
 
-<img src="../assets/shrug.png" alt="Six moments of sample character A running the code above: standing, shoulders up with both hands spread to the sides, down again, standing" width="100%">
+<img src="../assets/shrug.png" alt="Six moments of sample character A running the code above: fists on her hips, shoulders up with both hands spread to the sides, down again, fists back on her hips" width="100%">
 
-<sub>What these few lines look like on sample character A. Fading in and out, breathing and the swing of her hair did not have to be written.</sub>
+<sub>What these few lines look like on sample character A. Fading in and out, taking her hands off her hips and putting them back, breathing and the swing of her hair did not have to be written.</sub>
 
 Here `character` is the `Character` component on the model. `FindObjectOfType<Character>()` finds it. Once added, the movement also shows up in the [right-click menu](right-click-menu.md) by itself.
 
-A movement can say three more things. None of them is required:
+A movement can say four more things. None of them is required:
 
 | What you write | Meaning |
 | --- | --- |
 | `EyesClosed(time)` | How far the eyes are shut at this moment: 0 is open, 1 is shut |
 | `Face` | The expression on her face while it plays, such as `Expressions.Happy` |
 | `ByHerself` | The points for doing it by herself. 0 means only when asked |
+| `ArmsJoin` | How many seconds her arms take to join in. 0.45 unless you say otherwise, see [How movements join](#how-movements-join) |
 
 What `CharacterBones` offers:
 
@@ -284,7 +302,7 @@ What `CharacterBones` offers:
 | --- | --- |
 | `Turn(bone, x, y, z)` | Turn one bone by this many more degrees. x bows forward, y turns to her right, z tilts to her left |
 | `TurnBoth(left bone, x, y, z)` | The same on both sides, mirrored |
-| `Arm(left or right, raise, spread, twist, elbow)` | Place one arm, counted from hanging down. A raise of 90 points it forward, 180 above the head |
+| `Arm(left or right, raise, spread, twist, elbow)` | Place one arm, counted from hanging down. A raise of 90 points it forward, 180 above the head. A hand that rested somewhere lets go |
 | `Hand(left or right, near which bone, offset, elbow direction, weight)` | Put the wrist this far from that bone, and the arm follows. A weight of 0 does nothing, 1 puts it fully there |
 | `Fingers(curl)` | 1 is a relaxed hand, 0 a flat one, 4 a fist. Fingers can also be set one by one |
 | `MoveHips(right, up, forward)` | Move the hips, in metres. The feet stay where they are and the knees bend by themselves |
@@ -322,12 +340,13 @@ To give an **expression** a body movement of your own, see [Expressions](express
 | [`CharacterBones.cs`](../../unity/Assets/Tsukumo/Characters/CharacterBones.cs) | `Stand` | The relaxed way of standing |
 | | `Turn`, `Arm`, `Fingers` | Pose bones with angles |
 | | `MoveHips`, `Foot`, `Jump`, `Tiptoe`, `Hand` | Say where the end is, and the joints are worked out |
-| | `Mark`, `Blend` | Mix a movement in by its weight |
+| | `Mark`, `Blend` | Mix a movement in by its weight, with a weight of their own for the arms |
 | | `Apply`, `Bend`, `ReachOut` | Work out knees and elbows and write the result to the model |
 | [`Movement.cs`](../../unity/Assets/Tsukumo/Characters/Movement.cs) | `Movement`, `Posture` | What all movements, and all postures, have in common |
 | | `Ease`, `Bump`, `Swing` | The helpers for timing |
 | [`Movements.cs`](../../unity/Assets/Tsukumo/Characters/Movements.cs) | `WaveMovement` to `YawnMovement` | The eleven movements |
 | [`Poses.cs`](../../unity/Assets/Tsukumo/Characters/Poses.cs) | `Poses` | Ways of holding the hands that several movements share |
+| [`Emotions.cs`](../../unity/Assets/Tsukumo/Characters/Emotions.cs) | `HandsOnHipsPosture` | The way she stands most of the day |
 | [`LooseBones.cs`](../../unity/Assets/Tsukumo/Characters/LooseBones.cs) | `Update` | Hair and skirts that swing |
 | [`CharacterLoader.cs`](../../unity/Assets/Tsukumo/Characters/CharacterLoader.cs) | `BringToLife`, `armsDown` | Gives a freshly loaded model all of this |
 | [`DesktopCompanion.cs`](../../unity/Assets/Tsukumo/Desktop/DesktopCompanion.cs) | `frameRate` | How many pictures per second |

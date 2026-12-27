@@ -35,7 +35,7 @@ flowchart TD
 
 <img src="../assets/camera.en.svg" alt="Side view. A character on the left, a camera on the right at half her height. Dashed lines from the camera reach just above her head and just below her feet" width="100%">
 
-**5 · Bring her to life.** Models are saved with their arms straight out to the sides. A model has a skeleton of **bones** inside, and moving a bone moves the body around it. Every VRM model has the same standard set of bones, so the app can turn both upper-arm bones down by 80 degrees, and bend elbows and fingers a little, without knowing anything else about the model. Why her arms hang exactly this way is described under [Movements](movements.md#the-relaxed-way-of-standing).
+**5 · Bring her to life.** Models are saved with their arms straight out to the sides. A model has a skeleton of **bones** inside, and moving a bone moves the body around it. Every VRM model has the same standard set of bones, so the app can turn both upper-arm bones down by 80 degrees, and bend elbows and fingers a little, without knowing anything else about the model. Why her arms hang exactly this way is described under [Movements](movements.md#the-relaxed-way-of-standing). That is where every frame starts. On top of it she puts her fists on her hips, see [Hands on her hips](movements.md#hands-on-her-hips).
 
 In the same step the app gives the model a component called `Character`. From this moment she breathes and blinks, and her expression can be changed. See [Movements](movements.md) and [Expressions](expressions.md).
 
