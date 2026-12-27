@@ -12,6 +12,7 @@
 
 ```text
 Name: Daily accounts
+Uses: timer, asking, notebook, speaking
 When: every evening at 9, or when I say "note this down"
 What to do: Ask me how much I spent today and on what,
             and write it into the account book.
@@ -21,6 +22,21 @@ What to do: Ask me how much I spent today and on what,
 Save this as a text file, put it into the `skills` folder, and she can keep your accounts. 📌
 
 This is only a sketch. The exact format is not decided yet. 💭
+
+## 📏 Three rules for these notes 📌
+
+A skill is like a small note written for her that says what she should do for you. Take "remind me to drink water" as an example:
+
+**1. It only says what to do, not how to say it.** The same note works for every character. The way of speaking comes from the character.
+
+| The note says | Who speaks | What she says |
+| --- | --- | --- |
+| Remind me to drink water every two hours | 😤 A proud one | "Hey, your water is cold. Not that I was worried!" |
+| Remind me to drink water every two hours | 😊 A gentle one | "Take a break and have some water." |
+
+**2. It says at the top what it uses.** A phone app asks "May I use the camera?" in the same way. This note would say "Uses: timer, speaking". When you download a note from someone else, one look tells you what it will do.
+
+**3. If she wrote it herself, she reads it to you first.** She asks: "I will call you every two hours, right?" It starts only after you say yes, so a misunderstanding does not turn into wrong reminders.
 
 ## 🪜 Three steps, pick the one that suits you 📌
 
@@ -112,13 +128,13 @@ You write no file at all, you only say it. She writes the text and puts it into 
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
     say["🙋 “Ask me every day at 9<br>what I spent”"] --> write["👻 She writes the text"]
-    write --> back["💭 She repeats it:<br>“Every evening at 9 I will ask you<br>and write it down. Right?”"]
+    write --> back["👻 She repeats it:<br>“Every evening at 9 I will ask you<br>and write it down. Right?”"]
     back --> ok{"Do you say yes?"}
     ok -- "no" --> say
     ok -- "yes" --> on["✅ The skill starts"]
 ```
 
-The step in the middle, repeating it and waiting for your yes, is still an idea and not finally decided. 💭
+The step in the middle, repeating it and waiting for your yes, is the [third rule above](#-three-rules-for-these-notes-). 📌
 
 ## 🎓 The three examples I will make 📌
 

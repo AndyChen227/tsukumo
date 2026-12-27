@@ -74,6 +74,7 @@ flowchart LR
 
 - Change the character, and reminders and accounts still work.
 - Add a skill, and every character has it.
+- A skill only says what to do, and the tone comes from the character. This is one of the [three rules for skills](skills.md#-three-rules-for-these-notes-).
 
 ## 🧭 What would you like to do?
 
@@ -109,7 +110,4 @@ Yellow is being built now, dashed is later. The list with tick boxes is in the [
 
 | Question | My thinking so far |
 | --- | --- |
-| Should every character say a reminder in the same way? | A skill only says what to do. The tone comes from the character, so a proud one and a gentle one say it differently |
-| How do I know what a downloaded skill will do? | Each skill states what it uses, for example "keeps time, takes notes" |
-| What if she writes a skill wrongly? | She first repeats it in plain words, and it starts only after I say yes |
 | Without an AI, who understands "every evening at 9"? | The time goes into a fixed field that the program can read by itself. Only the parts that need understanding go to the AI |

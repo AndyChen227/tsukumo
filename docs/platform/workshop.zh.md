@@ -57,7 +57,7 @@ flowchart TD
     rev --> pass{"没问题吗"}
     pass -- "有问题" --> back["退回去修改"]
     pass -- "没问题" --> list["✅ 上架"]
-    low --> show["💭 写明会用到什么<br>比如“会定时、会记东西”"]
+    low --> show["📌 写明会用到什么<br>比如“会定时、会记东西”"]
     show --> list
 ```
 
