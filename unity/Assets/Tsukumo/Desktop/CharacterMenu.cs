@@ -4,16 +4,18 @@ using UnityEngine;
 
 namespace Tsukumo.Desktop
 {
-    // Right-click on her body: a menu with everything she can do right now.
-    // It lists what the character offers, so new expressions and movements
-    // show up here without any change to this file.
+    // Right-click on her body: one list with everything she can do right now.
+    // First what she does once, then, below a line, the expressions, which
+    // stay until another one is chosen. It lists what the character offers,
+    // so new movements and expressions show up here without any change to
+    // this file.
     [RequireComponent(typeof(DesktopCompanion)), DisallowMultipleComponent]
     public sealed class CharacterMenu : MonoBehaviour
     {
         // A name that is missing here is shown as it is.
         static readonly Dictionary<string, string> Chinese = new Dictionary<string, string>
         {
-            ["Movement"] = "动作", ["Expression"] = "表情", ["Quit"] = "退出",
+            ["Quit"] = "退出",
             [Movements.Wave] = "招手", [Movements.Nod] = "点头", [Movements.Shake] = "摇头", [Movements.Bow] = "鞠躬",
             [Movements.Hop] = "跳一下", [Movements.Stretch] = "伸懒腰", [Movements.LookAround] = "东张西望",
             [Movements.Tiptoe] = "踮踮脚", [Movements.Neck] = "活动脖子", [Movements.Sway] = "背着手晃一晃", [Movements.Yawn] = "打哈欠",
@@ -33,14 +35,16 @@ namespace Tsukumo.Desktop
             var menu = new NativeMenu();
             if (character != null)
             {
-                var moves = new NativeMenu();
+                bool any = false;
                 foreach (string name in character.MovementNames)
-                    moves.Add(Label(name), () => character.Play(name));
-                menu.Add(Label("Movement"), moves);
-                var faces = new NativeMenu();
+                {
+                    menu.Add(Label(name), () => character.Play(name));
+                    any = true;
+                }
+                if (any) menu.AddLine();
+                // "neutral" is always among them. The one she has now gets a tick.
                 foreach (string name in character.ExpressionNames)
-                    faces.Add(Label(name), () => character.Show(name), name == character.Expression);
-                menu.Add(Label("Expression"), faces);
+                    menu.Add(Label(name), () => character.Show(name), name == character.Expression);
                 menu.AddLine();
             }
             menu.Add(Label("Quit"), Application.Quit);
