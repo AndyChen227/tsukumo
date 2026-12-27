@@ -280,16 +280,47 @@ def timeline(lang):
     save("timeline", lang, 1000, top + len(rows) * step + 40, t[0], b)
 
 
+def legs(lang):
+    t = {"en": ["The feet stay where they are, and the knees work out the rest", ["Standing", "Hips 12 cm lower", "Hips lower and further back"],
+                "Known", ["where each foot stands,", "where the hips are,", "how long thigh and shin are"], "Worked out", ["where the knee must be"], "same spot"],
+         "zh": ["脚留在原地，膝盖该在哪由程序算出来", ["站直", "胯低 12 厘米", "胯更低，还往后"],
+                "已知", ["脚踩在哪，", "胯在哪，", "大腿和小腿有多长"], "算出来的", ["膝盖必须在哪"], "同一个位置"]}[lang]
+    ground, thigh, shin = 250, 63.0, 60.0
+    b = line(40, ground, 660, ground, STEEL, 3)
+    for i, (x, back, down, lean) in enumerate([(130, 0, 0, 0), (350, 0, 18, 0), (570, 24, 26, 30)]):
+        ankle, hip = (x, ground - 12), (x - back, ground - 12 - 121.5 + down)
+        dx, dy = ankle[0] - hip[0], ankle[1] - hip[1]
+        far = math.hypot(dx, dy)
+        angle = math.acos((thigh ** 2 + far ** 2 - shin ** 2) / (2 * thigh * far)) + math.atan2(dx, dy)   # the knee bends to the front
+        knee = (hip[0] + thigh * math.sin(angle), hip[1] + thigh * math.cos(angle))
+        top = (hip[0] + 72 * math.sin(math.radians(lean)), hip[1] - 72 * math.cos(math.radians(lean)))
+        head = (top[0] + 22 * math.sin(math.radians(lean)), top[1] - 22 * math.cos(math.radians(lean)))
+        b += line(*hip, *top, INK, 7) + circle(*head, 14, "#fff", INK, 4)
+        b += line(*hip, *ankle, ORANGE, 2.5, 'stroke-dasharray="5 6"')
+        b += line(*hip, f"{knee[0]:.1f}", f"{knee[1]:.1f}", BLUE, 7) + line(f"{knee[0]:.1f}", f"{knee[1]:.1f}", *ankle, BLUE, 7)
+        b += rect(x - 11, ground - 13, 44, 13, INK, 6)
+        b += circle(*hip, 7, "#fff", INK, 3) + circle(*ankle, 6, "#fff", INK, 3) + circle(f"{knee[0]:.1f}", f"{knee[1]:.1f}", 8, ORANGE, "#fff", 2.5)
+        b += tick(x + 10, ground + 22, 0.7) + text(x + 10, ground + 62, t[1][i], 17, INK, bold=True)
+    b += text(x + 30, ground + 27, t[6], 15, GREEN, "start")
+    b += line(716, 74, 752, 74, ORANGE, 2.5, 'stroke-dasharray="5 6"') + text(766, 80, t[2], 19, INK, "start", True)
+    for i, row in enumerate(t[3]):
+        b += text(766, 106 + i * 24, row, 17, SOFT, "start")
+    b += circle(734, 204, 8, ORANGE, "#fff", 2.5) + text(766, 210, t[4], 19, INK, "start", True)
+    for i, row in enumerate(t[5]):
+        b += text(766, 236 + i * 24, row, 17, SOFT, "start")
+    save("legs", lang, 1000, 336, t[0], b)
+
+
 def menu(lang):
-    t = {"en": ["A right-click on her body opens a menu", ["Stretch"], "Expression", "Quit", ["Neutral", "Happy", "Angry", "Sad", "Surprised", "Relaxed", "Wink"],
-                "Every movement she knows", "is listed here by itself", "Every expression this", "character has; the tick", "marks the current one", "Right-click"],
-         "zh": ["在她身上点右键，会打开一个菜单", ["伸懒腰"], "表情", "退出", ["平静", "开心", "生气", "难过", "惊讶", "放松", "眨单眼"],
-                "她会的每一个动作", "都会自己出现在这里", "这个角色有的每一种", "表情；打勾的是", "现在的那一种", "点右键"]}[lang]
+    t = {"en": ["A right-click on her body opens a menu", ["Movement"], "Expression", "Quit", ["Neutral", "Happy", "Angry", "Sad", "Surprised", "Relaxed", "Wink"],
+                "Opens a list of every", "movement she knows", "Every expression this", "character has; the tick", "marks the current one", "Right-click"],
+         "zh": ["在她身上点右键，会打开一个菜单", ["动作"], "表情", "退出", ["平静", "开心", "生气", "难过", "惊讶", "放松", "眨单眼"],
+                "打开一个子菜单，", "列出她会的每一个动作", "这个角色有的每一种", "表情；打勾的是", "现在的那一种", "点右键"]}[lang]
     b = rect(24, 24, 952, 332, "#DCE9FD", 12) + path("M24 316 H976 V344 a12 12 0 0 1 -12 12 H36 a12 12 0 0 1 -12 -12 z", "none", 0, "#46536E")
     b += spirit(150, 316, 1.7) + text(150, 168, t[10], 17, ORANGE, bold=True)
     box = lambda x, y, w, h: rect(x + 3, y + 4, w, h, INK, 8, extra='opacity="0.12"') + rect(x, y, w, h, "#fff", 8, LINE, 2)
     b += box(198, 77, 190, 128)
-    b += text(234, 107, t[1][0], 18, INK, "start")
+    b += text(234, 107, t[1][0], 18, INK, "start") + path("M364 94 l7 7 l-7 7", INK, 2.5)
     b += rect(204, 119, 178, 34, "#DCE9FD", 5) + text(234, 142, t[2], 18, INK, "start") + path("M364 129 l7 7 l-7 7", INK, 2.5)
     b += line(210, 163, 376, 163, LINE, 2) + text(234, 189, t[3], 18, INK, "start")
     b += box(386, 113, 180, 7 * 26 + 14)
@@ -314,6 +345,6 @@ def folder_icons():
 
 if __name__ == "__main__":
     for language in ("en", "zh"):
-        for picture in (window, progress, stand, sampling, camera, faces, timeline, menu):
+        for picture in (window, progress, stand, sampling, camera, faces, timeline, legs, menu):
             picture(language)
     folder_icons()

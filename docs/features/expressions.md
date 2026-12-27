@@ -6,26 +6,30 @@
 
 ## 👀 What it does
 
-She can change her expression. The rest of the app only has to say a **name**:
+She can change her expression. An expression is more than a face: **her face, a movement at the moment it changes, and the way she stands afterwards** all change together. The rest of the app only has to say a **name**:
 
 ```csharp
 character.Show("happy");        // happy until the next change
 character.Show("surprised", 3); // surprised for 3 seconds, then calm again by herself
 ```
 
-<img src="../assets/expressions.en.png" alt="Seven close-ups of sample character A's face: neutral, happy, angry, sad, surprised, relaxed, wink" width="100%">
+<img src="../assets/expressions.en.png" alt="Seven full-body pictures of sample character A: neutral, standing at ease; happy, both fists raised; angry, fists on her hips; sad, head hanging; surprised, one hand over her mouth; relaxed, hands behind her back; wink, two fingers held up beside her face" width="100%">
 
 <sub>The seven expressions of sample character A, saved from the running app.</sub>
 
-| Name in the code | Meaning |
-| --- | --- |
-| `neutral` | Calm, her ordinary face |
-| `happy`, `angry`, `sad`, `surprised`, `relaxed` | What the words say |
-| `wink` | One eye closed |
+| Name in the code | Face | At the moment it changes | How she stands afterwards |
+| --- | --- | --- | --- |
+| `neutral` | Calm, her ordinary face | | At ease |
+| `happy` | Happy | Raises both fists and jumps twice | Sways lightly from side to side |
+| `angry` | Angry | Stamps her right foot and turns her face away with a huff | Fists on her hips. Every few seconds she taps a foot twice |
+| `sad` | Sad | A long sigh | Head hanging, shoulders slumped forward |
+| `surprised` | Surprised | Starts back with both hands up | One hand over her mouth |
+| `relaxed` | Relaxed | One deep breath | Hands behind her back, weight on one leg |
+| `wink` | One eye closed | | Head tilted, two fingers held up beside the open eye |
 
 For now you switch them by hand in the [right-click menu](right-click-menu.md). Later, when she chats and speaks up by herself, she will change her face in the same way.
 
-The change is not a hard cut: the old expression fades out over 0.12 seconds, then the new one fades in over 0.12 seconds. She keeps [blinking](movements.md) whatever her expression is.
+The change is not a hard cut: the old face fades out over 0.12 seconds, then the new one fades in over 0.12 seconds, and one way of standing hands over to the next within 0.6 seconds. She keeps [blinking and breathing](movements.md) whatever her expression is.
 
 ## 🧠 How it works
 
@@ -72,6 +76,27 @@ flowchart TD
 
 A picture cannot be shown "by half", so the second kind of face simply swaps squares at the halfway point.
 
+### The body is part of the expression
+
+When only the face changed, she looked as if she wore a mask: an angry face on a body that stood there as if nothing had happened. A real person's mood shows in the whole body. So every expression has two things for the body:
+
+| | What it is | How long | Its name in code |
+| --- | --- | --- | --- |
+| The movement at that moment | Done once when the expression appears, such as stamping a foot | 1.5 to 2.6 seconds | `Movement`, the same thing as on the [Movements](movements.md) page |
+| The way of standing afterwards | Kept for as long as the expression lasts, such as fists on the hips | As long as the expression | `Posture` |
+
+<img src="../assets/angry.png" alt="Five moments of sample character A turning angry: hands still down; right foot lifted while both fists go to the hips; the foot stamps down; eyes shut and the face turned away; facing forward again with fists on the hips" width="80%">
+
+<sub>Sample character A going from neutral to angry. The numbers are seconds since the start. Stamping the foot and putting the fists on the hips happen at the same time.</sub>
+
+<img src="../assets/surprised.png" alt="Five moments of sample character A turning surprised: mouth open; both hands thrown up beside the face; hands coming down; the right hand going to the mouth; the right hand over the mouth" width="80%">
+
+<sub>Sample character A going from neutral to surprised. First the fright, and only when that is over does the hand go to her mouth.</sub>
+
+How these two are mixed with breathing, blinking and other movements is described under [How movements join](movements.md#how-movements-join). Three postures (angry, sad, wink) are marked as "does not go with fidgeting". In those she does not start looking around or rocking on her toes by herself.
+
+Which expression gets which body is all written in one file, [`Emotions.cs`](../../unity/Assets/Tsukumo/Characters/Emotions.cs). This half has nothing to do with how the face is made, so models with either kind of face use the same set.
+
 ### Expressions and blinking do not fight
 
 Blinking is worked out on the [movement](movements.md) side and handed to the face as "how far the eyes are shut". Some expressions close the eyes already. The sample characters' happy face, for example, smiles with the eyes squeezed shut. A blink on top would push the eyelids too far, so `VrmFace` weakens the blink for those expressions.
@@ -108,11 +133,42 @@ Then, where the model is loaded, hand it to the character together with the bone
 model.AddComponent<Character>().Set(bones, new MyFace());
 ```
 
-Everything else, the fading, the blinking and the right-click menu, uses the new face right away.
+Everything else, the fading, the blinking, the body movements and the right-click menu, uses the new face right away.
+
+## 🔌 Giving an expression a body
+
+To replace the body movement of an expression, or to give a body to an expression beyond the seven that a model brings along, use `Embody`. The example below was tried in the real app. It replaces "happy" with a smug version: first a shrug, then standing with one fist on the hip.
+
+**1. Write a `Posture`** that says how she stands while the expression lasts:
+
+```csharp
+using Tsukumo.Characters;
+using UnityEngine;
+
+public sealed class ProudPosture : Posture
+{
+    public override void Pose(CharacterBones bones, float time)
+    {
+        Poses.HandOnHip(bones, true, 1f);                 // left fist on the hip
+        bones.Turn(HumanBodyBones.Chest, -4f, 0f, 0f);    // chest out
+        bones.Turn(HumanBodyBones.Head, -5f, 0f, 0f);     // chin up
+    }
+}
+```
+
+**2. Tell the character** which movement and which posture belong to the expression. `ShrugMovement` is the example from the [Movements](movements.md#-adding-a-movement-of-your-own) page:
+
+```csharp
+character.Embody("happy", new ShrugMovement(), new ProudPosture());
+```
+
+Either of the two may be left out by writing `null`. In a posture, `time` counts the seconds since the posture began, which is enough for small changes such as "tap a foot every few seconds". If the posture does not go with fidgeting, add the line `public override bool Restless => false;`.
 
 ## ⚠️ Limits
 
 - Only one expression at a time. "Angry" and "surprised" cannot be mixed.
+- The body movements belong to the seven agreed names. For any other expression a model brings along, only the face changes, unless `Embody` gives it a body.
+- The wink has no movement for the moment it begins, only a posture.
 - The mouth does not move for speech yet, because she cannot speak yet.
 - Not every model has every expression. When asked for one it lacks, `Show` answers "no" and the face stays as it is.
 - The sample characters' wink uses the model's "left eye shut" shape.
@@ -125,7 +181,12 @@ Everything else, the fading, the blinking and the right-click menu, uses the new
 | [`IFace.cs`](../../unity/Assets/Tsukumo/Characters/IFace.cs) | `IFace` | The two things every face must do |
 | | `Expressions` | The seven agreed names |
 | [`VrmFace.cs`](../../unity/Assets/Tsukumo/Characters/VrmFace.cs) | `VrmFace` | Faces of VRM models |
-| [`Character.cs`](../../unity/Assets/Tsukumo/Characters/Character.cs) | `Show` | Changes the expression |
-| | `UpdateFace` | Fade out, then fade in |
+| [`Character.cs`](../../unity/Assets/Tsukumo/Characters/Character.cs) | `Show` | Changes the expression: face, movement and posture together |
+| | `Embody` | Gives an expression a movement and a posture |
+| | `UpdateFace` | Fades the face out and in |
+| | `StandAs` | Mixes a posture into the pose by its weight |
 | | `ExpressionNames` | The expressions this character has |
+| [`Emotions.cs`](../../unity/Assets/Tsukumo/Characters/Emotions.cs) | `Emotions.AddTo` | Which body each of the seven agreed expressions gets |
+| | `CheerMovement` to `WinkPosture` | Those movements and postures themselves |
+| [`Movement.cs`](../../unity/Assets/Tsukumo/Characters/Movement.cs) | `Posture` | What all postures have in common |
 | [`CharacterLoader.cs`](../../unity/Assets/Tsukumo/Characters/CharacterLoader.cs) | `BringToLife` | Gives a loaded model its kind of face |

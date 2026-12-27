@@ -25,7 +25,7 @@ One day she will chat, tease, remind you and cheer you on. I am building her one
 | :-: | --- | --- |
 | ✅ | 🪟 Standing on the desktop | See-through window, always on top, draggable, clicks beside the body reach the app behind. Tested on two screens with different scaling |
 | ✅ | 🎭 Sample characters | Two characters are included and load when the app starts. Switching while it runs is not built yet |
-| ✅ | 💃 Movements and expressions | She breathes, blinks, shifts her weight and stretches, and has seven expressions. A right-click on her opens a menu |
+| ✅ | 💃 Movements and expressions | She breathes, blinks, stands like a person and knows eleven movements. Seven expressions change her face and her body together. A right-click on her opens a menu |
 | ⏳ | 💬 Chat and speaking up by herself | Not built yet |
 | ⏳ | ⏰ Reminders and homework list | Planned |
 
@@ -61,7 +61,7 @@ flowchart LR
 - 🖱️ **She only reacts where she is solid.** The program checks the picture under the mouse, so even a click between her legs goes to the app behind her. [How](docs/features/mouse-and-dragging.md)
 - 🪜 **Smooth edges without losing transparency.** The usual smoothing erases the see-through information, so the picture is drawn three times larger and averaged down. [How](docs/features/smooth-edges.md)
 - 🖥️ **Two screens, one size.** Windows resizes her when she moves to a screen with other scaling; the program puts her back. [How](docs/features/position-and-screens.md)
-- 💃 **Movements are worked out, not recorded.** Breathing, blinking and stretching are computed by code in every frame, so they work for any human-shaped model. [How](docs/features/movements.md)
+- 💃 **Movements are worked out, not recorded.** Breathing, blinking and every movement are computed by code in every frame, so they work for any human-shaped model. [How](docs/features/movements.md)
 - 🔌 **Made to be built on.** A new movement, or a model that makes expressions in another way, takes only one small piece of your own code. [Where](docs/architecture.md#-places-made-for-adding-things)
 
 → [Every feature explained](docs/features/README.md)

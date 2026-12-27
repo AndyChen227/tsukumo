@@ -8,11 +8,11 @@
 
 Click the right mouse button on her body and a menu opens:
 
-- **Stretch**: she stretches right away.
-- **Expression**: lists every expression this character has. The current one has a tick.
+- **Movement**: opens a list of every movement she knows, eleven at the moment. She does the one you click right away.
+- **Expression**: opens a list of every expression this character has. The current one has a tick. A click changes her face and her body together.
 - **Quit**: closes the app. Before this existed, the only way was the Task Manager.
 
-<img src="../assets/menu.en.svg" alt="Drawing: the little spirit stands on the taskbar, the mouse right-clicks on her, and a menu opens beside her with Stretch, Expression and Quit. Expression opens a list of seven expressions" width="100%">
+<img src="../assets/menu.en.svg" alt="Drawing: the little spirit stands on the taskbar, the mouse right-clicks on her, and a menu opens beside her with Movement, Expression and Quit. Movement and Expression each have a small arrow, and Expression has opened a list of seven expressions" width="100%">
 
 <sub>A drawing, not a screenshot. The menu itself is an ordinary Windows menu and looks like the other menus on your system.</sub>
 
@@ -54,8 +54,8 @@ sequenceDiagram
     Main->>Menu: show this menu
     Menu->>Win: open it, then wait
     Note over Main: she keeps breathing
-    You->>Win: click "Stretch"
-    Win-->>Menu: entry 1 chosen
+    You->>Win: click "Wave"
+    Win-->>Menu: which entry
     Menu-->>Main: leaves a note
     Main->>Main: next frame: do it
 ```
@@ -82,7 +82,7 @@ To show it in Chinese on a Chinese Windows, add a line such as `["Hello"] = "打
 
 - After using the menu, the window you were typing in may no longer be the active one. Click it once first. The reason: a menu needs a window that owns it, so the app makes a small invisible one, and that one becomes the active window while the menu is open.
 - The menu was only tested with the mouse, not with the keyboard.
-- Menu texts exist in Chinese and English only. Expressions beyond the seven agreed names are shown with the name stored in the model.
+- Menu texts exist in Chinese and English only. Expressions beyond the seven agreed names are shown with the name stored in the model. The same goes for movements you add: they are shown with the name they were added under.
 - Only one menu can be open at a time.
 
 ## 📂 Where the code is

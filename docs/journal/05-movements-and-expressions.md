@@ -4,11 +4,11 @@
 
 # 💃 Step 5 · Movements and expressions
 
-<sub>Dec 26, 2026 · [← Step 4](04-public-repo-and-samples.md) · Next: typed chat</sub>
+<sub>Dec 26 to 27, 2026 · [← Step 4](04-public-repo-and-samples.md) · Next: typed chat</sub>
 
 | 🧑 I decided and checked | 🤖 Claude did |
 | --- | --- |
-| What counts as done. Asked for clean groundwork with interfaces, so that others can build on it later. After seeing the first version, raised two points: she was still too big, and her movements were choppy and unnatural. Chose three quarters of the size. Accepted it on my own desktop | Looked at what the three models contain, wrote the code for bones, movements, expressions and the menu, checked every movement with series of screenshots, measured the frame rate to find the cause of the choppiness, and redid the movements |
+| What counts as done. Asked for clean groundwork with interfaces, so that others can build on it later. After seeing the first version, raised two points: she was still too big, and her movements were choppy and unnatural. Chose three quarters of the size. After seeing the second version, raised three more: her arms were held in a strange way, the movements should be more natural and there should be more of them, and an expression must not be a face only, the body has to take part. Accepted it on my own desktop | Looked at what the three models contain, wrote the code for bones, movements, expressions and the menu, checked every movement with series of screenshots, and measured the frame rate to find the cause of the choppiness. For the third version: rewrote the groundwork for posing, made her stand naturally, gave every expression a body, and brought the movements up to eleven |
 
 ## 🎯 Goal
 
@@ -37,10 +37,18 @@ I added one more wish: this project is open source, so the groundwork should be 
 7. **Right-click menu**: stretch, change expression, quit. See [Right-click menu](../features/right-click-menu.md).
 8. **The first version went onto my desktop.** After looking at it I raised two points: she is still a bit big, and the movements are stiff and look choppy, not continuous.
 9. **Second version**: three quarters of the size, the cause of the choppiness found and fixed, and the movements redone to look more natural.
+10. **The second version went onto my desktop.** I raised three more points: her arms stick out to both sides at an angle, which looks strange. The movements should be more natural, and there should be more of them. And a complete expression is the face and the limbs moving together, not the face alone.
+11. **Third version, groundwork first.** Changing a few numbers could not solve these three. The old `CharacterBones` could only "turn this bone by so many degrees". Legs leaned while staying straight, and a hand could not be put at a given place. In the new one the feet are fixed first and the app works out how the knees bend. A hand can be told "go in front of the mouth" and the arm follows. And every movement is mixed in by a weight, so it can start at any time and be taken over at any time.
+12. **Standing, bodies for the expressions, eleven movements.** On the new groundwork the relaxed way of standing was made to look like a person. Then six expressions each got "a movement at that moment" and "a way of standing afterwards". Last, the movements went from one to eleven. Every little while she also picks a small one by herself.
+13. **The right-click menu followed.** With more movements, the menu now has two lists, "Movement" and "Expression". The menu asks the character "what can you do" anyway, so this took only a few lines.
 
-<img src="../assets/stretch.png" alt="Nine moments of sample character A stretching" width="100%">
+<img src="../assets/compare-standing.en.png" alt="Two front views of sample character A. Left: the arms stick out straight to both sides. Right: the arms hang beside the body, elbows a little bent" width="60%">
 
-<sub>Sample character A stretching once, in the second version. The background is a plain test picture, not my desktop.</sub>
+<sub>How sample character A stands. Left: the second version. Right: the third. The background is a plain test picture, not my desktop.</sub>
+
+<img src="../assets/expressions.en.png" alt="Seven full-body pictures of sample character A: neutral, happy, angry, sad, surprised, relaxed, wink, each in a different pose" width="100%">
+
+<sub>The seven expressions of sample character A in the third version. In each of them the face and the body change together.</sub>
 
 ## 🧱 Problems, and 🔧 how they were solved
 
@@ -55,6 +63,12 @@ I added one more wish: this project is open source, so the groundwork should be 
 | 7 | **The movements were stiff** (my point): in the stretch every part started and stopped at the same moment, she hardly moved while standing, and my own character's hair and skirt were rigid | Every part of the stretch now has its own timing. She got small restless movements while standing. `LooseBones` was written for models without their own settings, so that hair and skirts swing |
 | 8 | **She was too big** (my point) | The window height went from 38% of the screen to 28.5%, which is three quarters of before |
 | 9 | **Not fully verified**: while testing the menu, an Esc key press sent by a program did not close it. After one change this was not tested again, because I was using the computer at that time and a simulated key press could have landed in the window I was working in | A mouse click outside the menu closes it, and that was tested. Keyboard use is listed under "Limits" on that page |
+| 10 | **Her arms looked like two sticks** (my point): the first two versions only turned the upper arms 72 degrees down from level. The arms were straight and stood 18 degrees away from the body each | Changed to follow a real person at ease: upper arms 10 degrees from the body, a little forward and turned inwards, elbows and fingers bent. See [The relaxed way of standing](../features/movements.md#the-relaxed-way-of-standing) |
+| 11 | **Only the face changed** (my point): an angry face on a body that stood there as if nothing had happened, like a mask | Every expression got two things: a movement done once when it appears, and a way of standing while it lasts. Angry is a stamp and fists on the hips, surprised is a fright and then a hand over the mouth. See [Expressions](../features/expressions.md#the-body-is-part-of-the-expression) |
+| 12 | **Too few movements** (my point): only the stretch, and that only every few minutes | Eleven now. She picks one of six of them by herself every 8 to 20 seconds |
+| 13 | **Legs leaned over stiffly when her weight moved**: the knees could not bend, so the second version moved the hips by only 1.6 cm, which hardly showed | The feet are now fixed first and the legs worked out from there. The hips can move 3 cm, and the knee of the leg that carries nothing relaxes by itself. The bow, the crouch, the hop and the stamp all rely on this. See [Feet stay put, knees bend by themselves](../features/movements.md#feet-stay-put-knees-bend-by-themselves) |
+| 14 | **The hand travelled like a zombie's**: on the way from hanging down to "over the mouth", the first draft blended the arm's angles step by step, and the hand first stuck straight out to the front | Now the **place** of the hand moves along a line and the arm is worked out again in every frame. The line bulges a little outwards, so the hand does not pass through the body |
+| 15 | **Several poses in the first draft were wrong**, all seen in the series of screenshots: angry had the arms sticking out again, surprised held the forearms level in front of her, the wink hand covered the eye, and in the hop the arms flew out like in a jumping jack | Fixed one by one: fists on the hips for angry, a fright followed by a hand over the mouth for surprised, the two-finger hand moved outwards and down, and only a small lift of the arms in the hop. After every change, sample characters A and C and my own character were looked at from the front and from the side |
 
 ### Problem 6 in detail
 
@@ -98,10 +112,14 @@ One more thing happened on the way: part of what I saw when I said "choppy" were
 - 🔌 An interface makes two completely different things look the same from outside. A third kind can be added later without touching anything else.
 - 🖥️ Size and feel have to be judged on the real desktop. A size that looked right in test screenshots was still too big there.
 - 🔁 A change that "should not alter the look", such as a taller window, still gets compared with the earlier screenshots.
+- 🧍 An expression belongs to the whole body. A face alone looks like a mask, however well it is made. Once the body takes part, even a simple movement looks like a mood of her own.
+- 🦵 For legs and hands, "say where the end should be" works much better than "say how far each joint turns". This is called inverse kinematics.
+- 🧱 Some problems cannot be solved by tuning numbers. The first two versions kept adjusting angles. Once the groundwork was replaced, standing, expressions and movements were all quick to write.
+- 👀 A pose has to be looked at from the front and from the side, on every model. A hand that looks fine from the front may already be inside the body when seen from the side.
 
 ## 📂 Where to look
 
-- [`unity/Assets/Tsukumo/Characters/`](../../unity/Assets/Tsukumo/Characters): `Character.cs`, `CharacterBones.cs`, `Movement.cs`, `LooseBones.cs`, `IFace.cs`, `VrmFace.cs`
+- [`unity/Assets/Tsukumo/Characters/`](../../unity/Assets/Tsukumo/Characters): `Character.cs`, `CharacterBones.cs`, `Movement.cs`, `Movements.cs`, `Emotions.cs`, `Poses.cs`, `LooseBones.cs`, `IFace.cs`, `VrmFace.cs`
 - [`unity/Assets/Tsukumo/Desktop/`](../../unity/Assets/Tsukumo/Desktop): `CharacterMenu.cs`, `NativeMenu.cs`, and `headroom` and `frameRate` in `DesktopCompanion.cs`
 - Features: [Movements](../features/movements.md), [Expressions](../features/expressions.md), [Right-click menu](../features/right-click-menu.md)
-- Commits: `Add movements, expressions and a right-click menu`, `Describe movements, expressions and the menu`
+- Commits: `Add movements, expressions and a right-click menu`, `Describe movements, expressions and the menu`, `Stand naturally, and show expressions with the whole body`, `Describe the natural stance, body expressions and the new movements`

@@ -35,13 +35,13 @@ flowchart TD
 
 <img src="../assets/camera.en.svg" alt="Side view. A character on the left, a camera on the right at half her height. Dashed lines from the camera reach just above her head and just below her feet" width="100%">
 
-**5 · Bring her to life.** Models are saved with their arms straight out to the sides. A model has a skeleton of **bones** inside, and moving a bone moves the body around it. Every VRM model has the same standard set of bones, so the app can turn both upper-arm bones down by 72 degrees, and bend elbows and fingers a little, without knowing anything else about the model.
+**5 · Bring her to life.** Models are saved with their arms straight out to the sides. A model has a skeleton of **bones** inside, and moving a bone moves the body around it. Every VRM model has the same standard set of bones, so the app can turn both upper-arm bones down by 80 degrees, and bend elbows and fingers a little, without knowing anything else about the model. Why her arms hang exactly this way is described under [Movements](movements.md#the-relaxed-way-of-standing).
 
 In the same step the app gives the model a component called `Character`. From this moment she breathes and blinks, and her expression can be changed. See [Movements](movements.md) and [Expressions](expressions.md).
 
 <img src="../assets/compare-arms.png" alt="Left: sample character A with her arms straight out to the sides, cut off by the edges of the window. Right: the same character with her arms lowered" width="80%">
 
-<sub>Left: lowering the arms switched off, on purpose, for this picture. Right: with the arms lowered. Both pictures were taken before movements were added, when the arms still hung down straight.</sub>
+<sub>Left: lowering the arms switched off, on purpose, for this picture. Right: with the arms lowered. Both pictures were taken before movements were added, when the arms were turned down by only 72 degrees and still hung straight.</sub>
 
 **6 · Show her.** Only now does the model become visible.
 

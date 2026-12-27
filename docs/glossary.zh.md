@@ -61,7 +61,10 @@
 
 | 词 | 意思 | 详细说明 |
 | --- | --- | --- |
-| **动作**（movement） | 在这个项目里，指用代码算出来的身体动作，比如伸懒腰 | [动作](features/movements.zh.md) |
+| **动作**（movement） | 在这个项目里，指用代码算出来的、有头有尾的身体动作，比如招手、伸懒腰 | [动作](features/movements.zh.md) |
+| **站法**（posture） | 在这个项目里，指和某个表情一样久的站立方式，比如生气时双手叉腰 | [表情](features/expressions.zh.md) |
+| **正向运动学**（forward kinematics，FK） | 摆姿势的一种办法：说每根骨头转多少度 | [动作](features/movements.zh.md) |
+| **反向运动学**（inverse kinematics，IK） | 摆姿势的另一种办法：说手或脚要在哪里，中间的关节怎么弯由程序去算 | [动作](features/movements.zh.md) |
 | **帧率**（frame rate） | 每秒画多少帧。越高，动作看起来越连贯 | [动作](features/movements.zh.md) |
 | **缓动**（easing） | 慢慢起步、慢慢停下，而不是匀速地动 | [动作](features/movements.zh.md) |
 | **柏林噪声**（Perlin noise） | 一种平滑地漂来漂去、从不重复的数。用来模仿人站着时的小晃动 | [动作](features/movements.zh.md) |

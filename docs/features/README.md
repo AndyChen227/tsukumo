@@ -21,7 +21,7 @@ Every feature has its own page, and every page has the same three parts:
 | 🖱️ | [Mouse and dragging](mouse-and-dragging.md) | She can be grabbed by the body. Clicks beside her reach the app behind |
 | 📍 | [Where she stands](position-and-screens.md) | Bottom right with her feet on the taskbar, always on top, the same size on every screen |
 | 🎭 | [Loading a character](character-loading.md) | The app reads a character folder when it starts |
-| 💃 | [Movements](movements.md) | She breathes, blinks, shifts her weight and stretches now and then |
+| 💃 | [Movements](movements.md) | She breathes, blinks, stands like a person, knows eleven movements and does small ones by herself |
 | 😊 | [Expressions](expressions.md) | One name changes her face, whatever kind of face the model has |
 | 📋 | [Right-click menu](right-click-menu.md) | A right-click on her: movements, expressions, quit |
 | 📦 | [Building the app](building-the-app.md) | One menu click turns the project into an app you can double-click |
