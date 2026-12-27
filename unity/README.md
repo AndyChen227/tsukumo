@@ -8,7 +8,7 @@ A Unity project for Windows. Unity is a free tool for making 3D apps and games.
 
 | | Folder | What is inside |
 | :-: | --- | --- |
-| 🪟 | [`Assets/Tsukumo/`](Assets/Tsukumo) | The project's own code: the desktop window, loading characters and the build menu. [What each file does](../docs/how-it-works.md#-where-the-code-is) |
+| 🪟 | [`Assets/Tsukumo/`](Assets/Tsukumo) | The project's own code: the desktop window, loading characters and the build menu. [What each file does](../docs/architecture.md#-the-files) |
 | 🎬 | `Assets/Scenes/` | The starting scene: a camera that loads a character, and a light |
 | ⚙️ | `Assets/Settings/`, `ProjectSettings/`, `Packages/` | Settings and package lists managed by Unity |
 

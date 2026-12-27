@@ -11,7 +11,7 @@
 
 <img src="docs/assets/desktop.png" alt="程序的两张截图：示例角色 A 和示例角色 C 站在纯色测试背景前面，周围没有窗口边框" width="85%">
 
-[📘 文档](docs/README.zh.md) &nbsp;·&nbsp; [💻 程序](unity/README.zh.md) &nbsp;·&nbsp; [🎭 角色](characters/README.zh.md) &nbsp;·&nbsp; [🗺️ 路线图](docs/roadmap.zh.md)
+[📘 文档](docs/README.zh.md) &nbsp;·&nbsp; [💻 程序](unity/README.zh.md) &nbsp;·&nbsp; [🎭 角色](characters/README.zh.md) &nbsp;·&nbsp; [🗺️ 规划](docs/plan.zh.md)
 
 </div>
 
@@ -19,7 +19,7 @@
 
 ## 🚦 现在做到哪了
 
-<img src="docs/assets/progress.zh.svg" alt="有五个站点的进度路线，进度由路线图统计" width="100%">
+<img src="docs/assets/progress.zh.svg" alt="有五个站点的进度路线，进度由项目规划统计" width="100%">
 
 | | 部分 | 目前情况 |
 | :-: | --- | --- |
@@ -29,22 +29,59 @@
 | ⏳ | 💬 聊天、主动开口 | 还没做 |
 | ⏳ | ⏰ 提醒和作业清单 | 计划中 |
 
+## 🧭 一张图看懂整个想法
+
+绿色的框是现在已经有的，虚线框是计划中的。为什么是这个顺序，见[项目规划](docs/plan.zh.md)。
+
+```mermaid
+flowchart LR
+    subgraph today["✅ 现在已经有的"]
+        direction TB
+        t1["📁 一个角色文件夹"]:::done --> t2["🎭 程序启动时<br>把她读出来"]:::done
+        t2 --> t3["🪟 透明的窗口<br>只显示她本人"]:::done
+        t3 --> t4["🖱️ 她始终在最上层<br>可以拖动"]:::done
+    end
+    subgraph later["⏳ 计划中，按这个顺序做"]
+        direction TB
+        p1["💃 她会动、会眨眼"]:::plan --> p2["💬 我打字，她回答"]:::plan
+        p2 --> p3["⏰ 提醒和作业清单"]:::plan
+        p3 --> p4["🤫 她知道什么时候该开口"]:::plan
+        p4 --> p5["🥤 硬件，比如一个杯垫"]:::plan
+    end
+    today -- "接下来" --> later
+    classDef done fill:#d3f9d8,stroke:#2f9e44,color:#1b1b1b
+    classDef plan fill:#ffffff,stroke:#868e96,color:#495057,stroke-dasharray: 5 4
+```
+
 ## 🪟 目前最有意思的部分
 
 <img src="docs/assets/window.zh.svg" alt="四步：普通窗口，去掉边框，背景透明，点身体以外的地方会点到后面的程序" width="100%">
 
-- 🖱️ **只有点到她身上才有反应**：程序会检查鼠标下面的画面，所以连两腿之间的空隙，点下去也会点到后面的程序。
-- 🪜 **边缘平滑，又不丢透明**：常用的平滑方法会抹掉透明信息，所以改成把画面放大到三倍来画，再缩小取平均。
-- 🖥️ **两块屏幕，一样大小**：她移到缩放不同的屏幕时，Windows 会改变她的大小，程序会把大小改回来。
+- 🖱️ **只有点到她身上才有反应**：程序会检查鼠标下面的画面，所以连两腿之间的空隙，点下去也会点到后面的程序。[原理](docs/features/mouse-and-dragging.zh.md)
+- 🪜 **边缘平滑，又不丢透明**：常用的平滑方法会抹掉透明信息，所以改成把画面放大到三倍来画，再缩小取平均。[原理](docs/features/smooth-edges.zh.md)
+- 🖥️ **两块屏幕，一样大小**：她移到缩放不同的屏幕时，Windows 会改变她的大小，程序会把大小改回来。[原理](docs/features/position-and-screens.zh.md)
 
-→ [一步一步看原理](docs/how-it-works.zh.md)
+→ [每个功能的详细说明](docs/features/README.zh.md)
+
+## 📚 完整的故事
+
+这些文档是按“只对计算机有初步了解的人也能看懂”来写的。
+
+| | 页面 | 内容 |
+| :-: | --- | --- |
+| 🗺️ | [1 · 项目规划](docs/plan.zh.md) | 她要做成什么样，分哪五个阶段，为什么是这个顺序 |
+| 🧩 | [2 · 整体结构](docs/architecture.zh.md) | 程序有哪些部分、它们怎么配合，用图来说明 |
+| 📓 | [3 · 制作日志](docs/journal/README.zh.md) | 每一个做完的步骤：目标、做法、遇到的问题、怎么解决的、学到了什么 |
+| ⚙️ | [4 · 功能详解](docs/features/README.zh.md) | 每个功能做什么、原理是什么、代码在哪 |
+| 🎭 | [5 · 角色文件夹](docs/character-format.zh.md) | 角色是怎么存放的，怎么加入自己的角色 |
+| 📖 | [6 · 名词表](docs/glossary.zh.md) | 所有专门的词，用大白话解释 |
 
 ## 🗂️ 仓库里有什么
 
 | <a href="docs/README.zh.md"><img src="docs/assets/folder-docs.svg" alt="docs" width="150"></a> | <a href="unity/README.zh.md"><img src="docs/assets/folder-unity.svg" alt="unity" width="150"></a> | <a href="characters/README.zh.md"><img src="docs/assets/folder-characters.svg" alt="characters" width="150"></a> |
 | :-: | :-: | :-: |
 | **[`docs/`](docs/README.zh.md)** | **[`unity/`](unity/README.zh.md)** | **[`characters/`](characters/README.zh.md)** |
-| 透明窗口的原理、角色文件夹的格式、路线图 | 程序本体，以及怎么打开 | 两个示例角色和它们的使用条款 |
+| 项目规划、制作日志、每个功能的说明、名词表 | 程序本体，以及怎么打开 | 两个示例角色和它们的使用条款 |
 
 ## 🤝 和 AI 一起做，由我来决定
 
@@ -53,6 +90,7 @@
 - 🎯 **她是什么样的**：一个嘴硬心软的伙伴，第一版只用文字，站在桌面上，而不是待在聊天窗口里。
 - 🧪 **什么时候算做完**：每一步我都在自己的电脑上试过，我验收后才开始下一步。
 - 👗 **角色怎么组织**：一个角色一个文件夹，衣服的名字随便起，没有固定分类。
+- 📓 **不藏着**：[制作日志](docs/journal/README.zh.md)里也写了每一步出过的问题。文档写完，一步才算做完。
 
 ---
 

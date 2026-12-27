@@ -8,7 +8,7 @@
 
 | | 文件夹 | 内容 |
 | :-: | --- | --- |
-| 🪟 | [`Assets/Tsukumo/`](Assets/Tsukumo) | 项目自己的代码：桌面窗口、读取角色和打包菜单。[每个文件的作用](../docs/how-it-works.zh.md#-代码在哪) |
+| 🪟 | [`Assets/Tsukumo/`](Assets/Tsukumo) | 项目自己的代码：桌面窗口、读取角色和打包菜单。[每个文件的作用](../docs/architecture.zh.md#-文件) |
 | 🎬 | `Assets/Scenes/` | 起始场景：一台会读取角色的相机，和一盏灯 |
 | ⚙️ | `Assets/Settings/`、`ProjectSettings/`、`Packages/` | 由 Unity 管理的设置和插件清单 |
 
