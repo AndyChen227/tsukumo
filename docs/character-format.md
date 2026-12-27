@@ -78,6 +78,8 @@ The app does not read this file yet.
 
 ## ➕ Add your own character
 
+> 🧾 Still looking for a model? Read the [checklist for a new character](platform/new-character.md) first: what you need, where to find it, and how to read its terms of use.
+
 | | Step | Details |
 | :-: | --- | --- |
 | 1 | Get a model in the VRM format | [VRoid Studio](https://vroid.com/en/studio) is a free tool that can export one. If the model is someone else's work, read its terms of use first |

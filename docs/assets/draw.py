@@ -116,15 +116,16 @@ def read_progress():
 
 
 def progress(lang):
-    names = {"en": ["On the desktop", "Everyday help", "When to speak", "Real things", "Release"],
-             "zh": ["站上桌面", "日常帮手", "何时开口", "连接实物", "开源发布"]}[lang]
+    names = {"en": ["Desktop", "Skills", "Just tell her", "When to speak", "Real things", "Release", "Workshops"],
+             "zh": ["站上桌面", "技能系统", "对她说", "何时开口", "连接实物", "开源发布", "创意工坊"]}[lang]
     stages = read_progress()
     assert len(stages) == len(names), "the stages in plan.md changed: update the names in draw.py"
     here = next((i for i, (d, n) in enumerate(stages) if d < n), len(stages) - 1)
     done, total = map(sum, zip(*stages))
+    step = 780 / (len(stages) - 1)
     b = rect(40, 138, 920, 34, "#46536E", 17) + line(64, 155, 936, 155, "#fff", 3, 'stroke-dasharray="16 14" opacity="0.55"')
     for i, (name, (d, n)) in enumerate(zip(names, stages)):
-        x, ring = 110 + i * 195, 2 * math.pi * 23
+        x, ring = 110 + i * step, 2 * math.pi * 23
         finished = d == n
         b += circle(x, 155, 31, PANEL) + circle(x, 155, 23, GREEN if finished else "#fff", GREEN if finished else LINE, 7)
         if finished:
@@ -135,9 +136,9 @@ def progress(lang):
             b += text(x, 162, i + 1, 20, INK if i == here else SOFT, bold=True)
         b += text(x, 214, name, 18, INK if i <= here else SOFT, bold=True)
         b += text(x, 240, f"{d} / {n}", 16, GREEN if finished else (ORANGE if d else SOFT), bold=bool(d))
-    b += spirit(110 + here * 195, 116, 1.0)
+    b += spirit(110 + here * step, 116, 1.0)
     say = {"en": f"She is here: {done} of {total} steps done", "zh": f"她走到这里了：{total} 步完成了 {done} 步"}[lang]
-    b += text(110 + here * 195 + 50, 80, say, 21, INK, "start", True)
+    b += text(110 + here * step + 50, 80, say, 21, INK, "start", True)
     save("progress", lang, 1000, 264, say, b)
 
 

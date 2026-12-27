@@ -6,7 +6,7 @@
 
 What Tsukumo should become, in which stages it is built, and why the stages come in this order.
 
-<img src="assets/progress.en.svg" alt="Progress road with five stops, counted from the boxes on this page" width="100%">
+<img src="assets/progress.en.svg" alt="Progress road with seven stops, counted from the boxes on this page" width="100%">
 
 ## 🎯 What I want to build
 
@@ -28,6 +28,8 @@ flowchart BT
 | 1 | She is on the screen and I can talk to her | Standing on the desktop, typed chat |
 | 2 | She does things when I am not talking to her | Blinking, stretching, talking to herself, starting a conversation |
 | 3 | Useful things built on top | A reminder to drink water, a homework list, a few words when I have been searching for a long time |
+
+**The third layer is built by everyone.** Each person wants different features, so I build only a few examples. The people who use her add the rest, in plain words and without programming. This is the heart of the project and has its own section: [🌱 The platform idea](platform/README.md).
 
 **The first version uses text only.** She answers in a speech bubble and has no voice. This project does not copy the voices of real people, and a good voice is a project of its own, so voice is on the "later" list.
 
@@ -57,35 +59,64 @@ This is version 1.
 - [ ] She starts a conversation by herself.
 - [ ] Switch between characters and outfits.
 
-## ⏰ Stage 2: Everyday help
+What has to come along with these steps:
 
-This is version 2.
+- **Chat** is not tied to one AI company. DeepSeek, Qwen, Claude and GPT are ready to pick, and any other can be typed in. The settings page has a "test connection" button and explains errors in plain words. → [AI models and keys](platform/ai-models.md)
+- From chat onwards, features are put together from **building blocks**, to prepare for Stage 2. → [Adding a skill](platform/skills.md)
+- **Switching characters** includes a check-up: whatever is missing is replaced by a default, and she tells you. → [Checklist for a new character](platform/new-character.md)
 
-- [ ] Reminders to drink water and take medicine.
-- [ ] Homework list.
+## 🧰 Stage 2: Skills
 
-## 🤫 Stage 3: Knowing when to speak
+This is version 2. A feature is a few plain sentences written for her, called a "skill". Put it into the `skills` folder, and she can do one more thing. → [Adding a skill](platform/skills.md)
 
-Highlight 1. A desktop character that talks at the wrong moment gets switched off after a few days. The idea is to let her judge whether I am busy and whether a remark is worth making, and to measure it, for example by counting how often a remark is ignored.
+- [ ] The building blocks, and reading skill files.
+- [ ] Example 1: reminders to drink water and take medicine.
+- [ ] Example 2: homework list.
+- [ ] Example 3: daily accounts.
+
+## 🗣️ Stage 3: Just tell her
+
+This is version 3. No file to write at all: say "ask me every day at 9 what I spent", and she writes the skill file herself.
+
+- [ ] She can turn a sentence into a skill.
+
+## 🤫 Stage 4: Knowing when to speak
+
+Highlight 1. A desktop character that talks at the wrong moment gets switched off after a few days. The idea is to let her judge whether I am busy and whether a remark is worth making, and to measure it, for example by counting how often a remark is ignored. Every skill will use this judgement.
 
 - [ ] Judge whether now is a good moment to talk, or whether to stay quiet.
 
-## 🥤 Stage 4: Connected to real things
+## 🥤 Stage 5: Connected to real things
 
-Highlight 2. A reminder by the clock does not know whether I really drank. A small piece of hardware could tell her.
+Highlight 2. A reminder by the clock does not know whether I really drank. A small piece of hardware could tell her. I build the hardware and the program on its chip with my own hands. → [Connecting hardware](platform/hardware.md)
 
-- [ ] Connect hardware, for example a coaster that senses when you drink.
+- [ ] A local mailbox, so that other programs and hardware can send her messages.
+- [ ] A smart coaster, connected by USB cable first.
+- [ ] The coaster over Bluetooth.
 
-## 🎁 Stage 5: Open-source release
+## 🎁 Stage 6: Open-source release
+
+An app that you download and double-click.
 
 - [ ] A download that works without installing Unity.
+- [ ] A first-time guide and a friendly interface, for people who have never done anything like this.
+- [ ] A complete guide to getting a key, written by me.
+
+## 🛍️ Stage 7: Workshops
+
+A feature that works well takes many rounds of tuning, so people should be able to download one that somebody else has already tuned. → [Workshops](platform/workshop.md)
+
+- [ ] Skill workshop: share and install tuned skills.
+- [ ] Hardware workshop: share complete building instructions, for example for the smart coaster.
 
 ### 💭 Later, not scheduled yet
 
 - Voice: I speak, she answers aloud.
-- A few words about what I am doing, for example while I search or write homework.
-- Cheering after I hand in homework.
-- A way for other people to add their own features.
+- A few words about what I am doing, for example while I search or write homework. It would read only window titles, take no screenshots, and be off by default.
+- Cheering after I hand in homework on Canvas, the website my school uses.
+- Changing clothes by herself, for example into pajamas at night.
+- A smart pill box: when it is opened, she knows I took my medicine.
+- AI models that run on your own PC, without a key and without the internet.
 - My own original character, to replace the samples.
 
 ## 🧭 Why in this order
@@ -100,12 +131,15 @@ flowchart TD
     samples --> switch["Switch characters<br>and outfits"]
     move --> first["She speaks first"]
     chat --> first
-    first --> remind["Reminders and<br>homework list"]
+    first --> skills["Skills and<br>three examples"]
     first --> when["Knowing when<br>to speak"]
-    remind --> hw["Hardware"]
-    when --> release["Release"]
+    skills --> tell["Just tell her"]
+    skills --> hw["Hardware"]
+    tell --> release["Release"]
+    when --> release
     hw --> release
     switch --> release
+    release --> shop["Workshops"]
     classDef done fill:#d3f9d8,stroke:#2f9e44,color:#1b1b1b
     classDef next fill:#fff3bf,stroke:#f08c00,color:#1b1b1b
 ```
@@ -114,9 +148,10 @@ Green is done, yellow is next. An arrow means "has to exist first".
 
 1. **The least certain thing came first.** Nobody knew whether a 3D character could stand on the desktop with a see-through background on my PC. If that had failed, the whole plan would have changed, so it was tried right after the project was set up.
 2. **Foundations before features.** Chat, reminders and everything else need her on the screen first.
-3. **The highlights need the basics.** Whether she speaks at a good moment can only be judged once she can speak by herself.
-4. **Hardware is late on purpose.** It is the part I want to build with my own hands, and it needs the reminders to exist.
-5. **Release is last**, when there is something worth downloading.
+3. **Use it myself, then open it.** My own examples are made with the skill system. Once it feels right to me, I invite others to add theirs.
+4. **The highlights need the basics.** Whether she speaks at a good moment can only be judged once she can speak by herself.
+5. **Hardware is late on purpose.** It is the part I want to build with my own hands, and it needs the reminders to exist.
+6. **Release and workshops are last.** A release needs something worth downloading, and a workshop needs people who use it.
 
 ## 🔁 How one step is run
 
@@ -159,6 +194,11 @@ Three habits keep me from being led around by the AI:
 | Character files? | **VRM** for public characters. VRM is a common file format for anime-style 3D characters | Bones and expressions have the same names in every VRM file, so one movement fits most characters | My own model is in another format and is set up separately on my PC |
 | How are characters stored? | **One folder per character**, with outfits you name freely | Not every character has "summer" and "winter" clothes. Her personality stays the same whatever she wears | Each outfit is a complete model, so the files are larger |
 | Voice? | **Text only** in version 1 | See above | She is quieter at first |
+| A desktop pet or a platform? | **A platform**: I build the core and a few examples, others can add features | Everyone wants different features, and I cannot build them all | More care for rules and documentation |
+| How do others add a feature? | **A few plain sentences**, no code | Most people cannot program and have no tools for it | The parts that need understanding use an AI, which is sometimes wrong. So being on time is guaranteed by the program itself |
+| Which AI? | **Not tied to one**: DeepSeek, Qwen, Claude and GPT are ready to pick | Convenient for people in China and in the US | Each one must be tested, and the guides kept up to date |
+| Looks and skills? | **Completely separate** | A new character keeps all skills, a new skill works for every character | A core in the middle has to connect the two |
+| Where do the workshops start? | **A GitHub folder first**, maybe a website later | No server to rent, no accounts to manage | No ratings or comments at first |
 | Sample characters? | **AvatarSample_A and C** by pixiv | They may be passed on, and I like their look better than the older free ones | They are not under MIT and need [their own notice](../characters/NOTICE.md) |
 | Languages? | **English first**, Chinese one click away | Readers of both | Every page is written twice |
 | AI? | **Say it openly** on the home page | It is true, and the commits show it anyway | Nothing |

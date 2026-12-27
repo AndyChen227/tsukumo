@@ -213,3 +213,5 @@ flowchart TB
     classDef planned stroke-dasharray: 5 4
     class bubble,idle,remind,judge,hw planned
 ```
+
+这些部分以后怎么让别人也能往上加东西，见[平台构想](platform/README.zh.md)。
