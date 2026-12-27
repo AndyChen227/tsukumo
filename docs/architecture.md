@@ -35,7 +35,7 @@ flowchart TB
     end
     subgraph helpers["🧰 Helpers"]
         univrm["UniVRM<br>made by others<br>reads .vrm files"]
-        body["CharacterBones<br>Movements, Emotions<br>LooseBones<br>VrmFace"]
+        body["CharacterBones<br>Movements<br>Emotions<br>LooseBones<br>VrmFace"]
         shader["DesktopPresent<br>shader: finishes<br>the picture"]
         native["NativeWindow<br>NativeMenu<br>talk to Windows"]
     end
