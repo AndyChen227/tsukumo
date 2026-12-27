@@ -57,7 +57,7 @@ flowchart TD
     rev --> pass{"Is it all right?"}
     pass -- "no" --> back["Goes back to be changed"]
     pass -- "yes" --> list["✅ Published"]
-    low --> show["💭 States what it uses, such as<br>“keeps time, takes notes”"]
+    low --> show["📌 States what it uses, such as<br>“keeps time, takes notes”"]
     show --> list
 ```
 
