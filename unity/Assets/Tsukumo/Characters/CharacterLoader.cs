@@ -8,7 +8,7 @@ using UniVRM10;
 namespace Tsukumo.Characters
 {
     // Put this on the camera. Reads characters/<id>/character.json, loads the
-    // model of its default outfit, lowers the arms and points the camera at it.
+    // model of its default outfit, brings it to life and points the camera at it.
     [RequireComponent(typeof(Camera)), DisallowMultipleComponent]
     public sealed class CharacterLoader : MonoBehaviour
     {
@@ -56,16 +56,16 @@ namespace Tsukumo.Characters
             if (Current != null) Destroy(Current.gameObject);
             Current = next;
             next.name = file.name;
-            LowerArms(next);
-            next.GetComponent<RuntimeGltfInstance>().ShowMeshes();
             Frame(next);
+            BringToLife(next);
+            next.GetComponent<RuntimeGltfInstance>().ShowMeshes();
         }
 
-        void LowerArms(Vrm10Instance character)
+        // From here on she breathes, blinks and can be told what to do.
+        void BringToLife(Vrm10Instance character)
         {
-            var bones = character.Runtime.ControlRig;
-            bones.GetBoneTransform(HumanBodyBones.LeftUpperArm).localRotation = Quaternion.Euler(0, 0, armsDown);
-            bones.GetBoneTransform(HumanBodyBones.RightUpperArm).localRotation = Quaternion.Euler(0, 0, -armsDown);
+            var bones = new CharacterBones(character.transform, character.Runtime.ControlRig.GetBoneTransform, armsDown);
+            character.gameObject.AddComponent<Character>().Set(bones, new VrmFace(character));
             character.Runtime.Process();
         }
 

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -12,17 +13,22 @@ namespace Tsukumo.Desktop
     [RequireComponent(typeof(Camera)), DisallowMultipleComponent]
     public sealed class DesktopCompanion : MonoBehaviour
     {
-        [Tooltip("Window height as a share of the main screen's height.")]
-        [Range(0.1f, 1f)] public float heightOnScreen = 0.38f;
-        [Tooltip("Window width divided by its height.")]
+        [Tooltip("Height of the camera's view as a share of the main screen's height.")]
+        [Range(0.1f, 1f)] public float heightOnScreen = 0.285f;
+        [Tooltip("Extra window above that view, as a share of it, for raised arms.")]
+        [Range(0f, 1f)] public float headroom = 0.2f;
+        [Tooltip("Width of the camera's view divided by its height.")]
         [Range(0.2f, 2f)] public float aspect = 0.6f;
         [Tooltip("Gap in pixels between the body and the right screen edge at start.")]
         [Min(0)] public int rightGap = 40;
         [Tooltip("The picture is drawn this many times larger, then averaged for smooth edges.")]
         [Range(1, 4)] public int oversample = 3;
-        [Range(15, 120)] public int idleFrameRate = 30;
-        [Range(15, 120)] public int activeFrameRate = 60;
+        [Tooltip("Pictures per second. She always moves a little, so this stays the same all the time.")]
+        [Range(15, 240)] public int frameRate = 60;
         [SerializeField, HideInInspector] Shader presentShader;
+
+        // The other mouse button was clicked on her body.
+        public event Action MenuRequested;
 
 #if UNITY_EDITOR
         void Reset() => FindShader();
@@ -38,10 +44,12 @@ namespace Tsukumo.Desktop
 
         NativeWindow window;
         RectInt area;
+        Camera view;
+        int viewHeight; // the window without the headroom
         Material present;
         RenderTexture picture, maskPicture;
         byte[] mask;
-        bool maskPending, placed, wasDown, dragging;
+        bool maskPending, placed, wasDown, menuWasDown, dragging;
         Vector2Int grab;
 
         // Shows the Unity start logo without a frame, where the character will stand.
@@ -70,12 +78,12 @@ namespace Tsukumo.Desktop
                 yield break;
             }
             QualitySettings.vSyncCount = 0;
-            Application.targetFrameRate = idleFrameRate;
+            Application.targetFrameRate = frameRate;
             Application.runInBackground = true;
 
             RectInt work = NativeWindow.WorkArea;
-            int height = Mathf.RoundToInt(work.height * heightOnScreen);
-            area = StartArea(Mathf.RoundToInt(height * aspect), height, rightGap);
+            viewHeight = Mathf.RoundToInt(work.height * heightOnScreen);
+            area = StartArea(Mathf.RoundToInt(viewHeight * aspect), Mathf.RoundToInt(viewHeight * (1f + headroom)), rightGap);
             Screen.SetResolution(area.width, area.height, FullScreenMode.Windowed);
             yield return null; // the resize happens at the end of the frame
             yield return null;
@@ -95,18 +103,29 @@ namespace Tsukumo.Desktop
             maskPicture = new RenderTexture(area.width / 2, area.height / 2, 0,
                 RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
 
-            var cam = GetComponent<Camera>();
-            cam.targetTexture = picture;
-            cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = Color.clear;
-            cam.allowHDR = false;
+            view = GetComponent<Camera>();
+            view.targetTexture = picture;
+            view.clearFlags = CameraClearFlags.SolidColor;
+            view.backgroundColor = Color.clear;
+            view.allowHDR = false;
             // URP's post-processing overwrites alpha; oversampling smooths the edges instead.
-            if (cam.TryGetComponent(out UniversalAdditionalCameraData data))
+            if (view.TryGetComponent(out UniversalAdditionalCameraData data))
             {
                 data.renderPostProcessing = false;
                 data.antialiasing = AntialiasingMode.None;
             }
             RenderPipelineManager.endFrameRendering += Present;
+        }
+
+        // Adds the headroom to the top of the picture only, so that she keeps
+        // her size, her place and her look however large the headroom is.
+        void LateUpdate()
+        {
+            if (view == null) return;
+            float half = view.nearClipPlane * Mathf.Tan(view.fieldOfView * 0.5f * Mathf.Deg2Rad);
+            float side = half * area.width / viewHeight;
+            float top = 2f * half * area.height / viewHeight - half;
+            view.projectionMatrix = Matrix4x4.Frustum(-side, side, -half, top, view.nearClipPlane, view.farClipPlane);
         }
 
         void OnDestroy()
@@ -182,11 +201,15 @@ namespace Tsukumo.Desktop
             }
             wasDown = down;
 
+            bool menuDown = NativeWindow.SecondaryButtonDown;
+            if (menuDown && !menuWasDown && onBody && !dragging && window.IsFrontAt(cursor)) MenuRequested?.Invoke();
+            menuWasDown = menuDown;
+
             // Windows may resize the window when it moves to a screen with other
             // scaling, or drop it behind; put it back whenever it differs.
             if (!window.Area.Equals(area) || !window.IsTopmost) window.Place(area);
             window.SetClickThrough(!dragging && !onBody);
-            Application.targetFrameRate = dragging || onBody ? activeFrameRate : idleFrameRate;
+            Application.targetFrameRate = frameRate;
         }
 #endif
     }

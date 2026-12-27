@@ -135,6 +135,7 @@ GameObject:
   - component: {fileID: 637852996}
   - component: {fileID: 637853000}
   - component: {fileID: 637852999}
+  - component: {fileID: 637853001}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -220,12 +221,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e63a0e3f6cbd7754c81d4fd63c74cb20, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  heightOnScreen: 0.38
+  heightOnScreen: 0.285
+  headroom: 0.2
   aspect: 0.6
   rightGap: 40
   oversample: 3
-  idleFrameRate: 30
-  activeFrameRate: 60
+  frameRate: 60
   presentShader: {fileID: 4800000, guid: 3684e12594bc7ce49b1c2aa9351a95f3, type: 3}
 --- !u!114 &637853000
 MonoBehaviour:
@@ -242,6 +243,18 @@ MonoBehaviour:
   characterId: sample-a
   armsDown: 72
   characterShader: {fileID: 4800000, guid: 0781c64b7f2a1604ea6aa7e252080372, type: 3}
+--- !u!114 &637853001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 637852995}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abbe8f8217f94534b954d9aa929e2539, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1619961535
 GameObject:
   m_ObjectHideFlags: 0

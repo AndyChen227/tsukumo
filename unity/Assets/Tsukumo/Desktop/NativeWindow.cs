@@ -84,14 +84,11 @@ namespace Tsukumo.Desktop
         }
 
         // Read directly because a click-through window gets no mouse messages.
-        public static bool PrimaryButtonDown
-        {
-            get
-            {
-                int key = GetSystemMetrics(SM_SWAPBUTTON) != 0 ? VK_RBUTTON : VK_LBUTTON;
-                return (GetAsyncKeyState(key) & 0x8000) != 0;
-            }
-        }
+        public static bool PrimaryButtonDown => IsDown(Swapped ? VK_RBUTTON : VK_LBUTTON);
+        public static bool SecondaryButtonDown => IsDown(Swapped ? VK_LBUTTON : VK_RBUTTON);
+
+        static bool Swapped => GetSystemMetrics(SM_SWAPBUTTON) != 0;
+        static bool IsDown(int key) => (GetAsyncKeyState(key) & 0x8000) != 0;
 
         // Main screen without the taskbar.
         public static RectInt WorkArea
