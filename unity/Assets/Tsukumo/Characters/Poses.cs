@@ -21,11 +21,20 @@ namespace Tsukumo.Characters
             bones.Fingers(left, curl, curl, curl, curl);
         }
 
-        // A hand in front of her mouth, palm towards her face.
+        // An open hand in front of her mouth, palm towards her face.
         public static void HandOverMouth(CharacterBones bones, bool left, float weight)
         {
             bones.Hand(left, HumanBodyBones.Head, new Vector3(0.04f, -0.1f, 0.13f), new Vector3(0.5f, -1f, 0.1f), weight);
             bones.Turn(left ? HumanBodyBones.LeftHand : HumanBodyBones.RightHand, 90f * weight, 0f, 0f);
+            bones.Fingers(left, 1f, 1f, 1f, 1f);
+        }
+
+        // An open hand held up below her chin, palm towards her: "oh!". Her mouth stays in view.
+        public static void HandBelowChin(CharacterBones bones, bool left, float weight)
+        {
+            bones.Hand(left, HumanBodyBones.Head, new Vector3(0.05f, -0.17f, 0.12f), new Vector3(0.5f, -1f, 0.1f), weight);
+            bones.Turn(left ? HumanBodyBones.LeftHand : HumanBodyBones.RightHand, 90f * weight, 0f, 0f);
+            bones.Fingers(left, 1f, 1f, 1f, 1f);
         }
     }
 }

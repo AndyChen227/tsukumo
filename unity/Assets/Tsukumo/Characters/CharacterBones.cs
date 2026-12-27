@@ -18,6 +18,10 @@ namespace Tsukumo.Characters
         // A relaxed arm hangs a little to the front, turned inwards, elbow and fingers bent.
         const float RestRaise = 4f, RestTwist = 25f, RestElbow = 22f, RestFingers = 16f;
         const float OrdinaryLeg = 0.8f;
+        // How far a hand swings to the front on its way from one place to another, in
+        // metres, how much its elbow drops meanwhile, and the part of an arm's
+        // length from which it stretches softly.
+        const float TravelArc = 0.1f, ElbowLow = 0.9f, SoftFrom = 0.9f;
 
         sealed class Bone { public Transform transform; public Quaternion local, rest; }
 
@@ -232,9 +236,13 @@ namespace Tsukumo.Characters
                 }
                 else if (before.weight > 0f && before.near == now.near)
                 {
-                    now.offset = Vector3.Lerp(before.offset, now.offset, arms);
-                    now.elbow = Vector3.Lerp(before.elbow, now.elbow, arms);
-                    now.weight = Mathf.Lerp(before.weight, now.weight, arms);
+                    // Another place near the same bone: the hand slides over. A place
+                    // that is only asked for a little pulls only a little.
+                    float old = before.weight * (1f - arms), fresh = now.weight * arms;
+                    float share = fresh / (old + fresh);
+                    now.offset = Vector3.Lerp(before.offset, now.offset, share);
+                    now.elbow = Vector3.Lerp(before.elbow, now.elbow, share);
+                    now.weight = old + fresh;
                 }
                 else
                 {
@@ -308,9 +316,26 @@ namespace Tsukumo.Characters
             Add(pose.leaving[side], ref target, ref elbow, ref weight);
             if (weight <= 0f) return;
             target /= weight;
+            // From one place to another, from her hip to her face for example, the
+            // hand goes in an arc through the front and the elbow stays low. A
+            // straight line would lead through her shoulder, and the elbow would
+            // whip around.
+            if (pose.leaving[side].weight > 0f)
+            {
+                float onTheWay = Mathf.Sin(pose.hands[side].weight / weight * Mathf.PI) * Mathf.Min(weight, 1f);
+                target += Vector3.forward * (TravelArc * scale * onTheWay);
+                elbow += Vector3.down * (ElbowLow * weight * onTheWay);
+            }
             weight = Mathf.Min(weight, 1f);
 
             Vector3 shoulder = Place(arm.upper), hangs = Place(arm.end);
+            // An arm that reaches for something too far away would snap straight, and
+            // its elbow would stop with a jerk. So over the last tenth of the arm's
+            // length the place comes closer the further away it is.
+            Vector3 line = target - shoulder;
+            float longest = (arm.upperLength + arm.lowerLength) * 0.999f, nearlyStraight = longest * SoftFrom, far = line.magnitude;
+            if (far > nearlyStraight)
+                target = shoulder + line / far * (nearlyStraight + (longest - nearlyStraight) * (1f - Mathf.Exp(-(far - nearlyStraight) / (longest - nearlyStraight))));
             Vector3 elbowHangs = Across(Place(arm.lower) - shoulder, (hangs - shoulder).normalized);
             // On the way, the hand swings out a little so that it does not go through the body.
             Vector3 around = Vector3.right * ((side == 0 ? -0.04f : 0.04f) * scale * Mathf.Sin(weight * Mathf.PI));

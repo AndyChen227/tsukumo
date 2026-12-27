@@ -10,8 +10,9 @@ namespace Tsukumo.Characters
         // The names this face can show. "neutral" is always possible and not listed.
         IReadOnlyList<string> Names { get; }
 
-        // Called every frame. amount: 0 is neutral, 1 is the full expression.
-        // eyesClosed: 0 is open, 1 is shut; this is how blinking arrives.
+        // Called every frame. amount: 0 is neutral, 1 is the full expression;
+        // movements mostly ask for something in between. eyesClosed: 0 is
+        // open, 1 is shut; this is how blinking and sleepy eyes arrive.
         void Apply(string name, float amount, float eyesClosed);
     }
 

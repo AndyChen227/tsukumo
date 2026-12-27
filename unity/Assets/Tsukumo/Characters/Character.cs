@@ -5,15 +5,15 @@ using UnityEngine;
 namespace Tsukumo.Characters
 {
     // The character as the rest of the app sees her. Other features only need:
-    //   character.Show("happy");     her face changes, and her body shows it too
-    //   character.Play("wave");      she does one movement
+    //   character.Play("wave");      she waves, with the face that belongs to it
+    //   character.Play("happy");     she is happy for a moment, face and body
+    // She does one thing at a time, and when it is over she stands as before.
     // Breathing, blinking, shifting her weight and a small movement now and
     // then happen by themselves.
     [DisallowMultipleComponent]
     public sealed class Character : MonoBehaviour
     {
-        const float FaceSeconds = 0.12f, PostureSeconds = 0.6f, FadeIn = 0.25f, FadeOut = 0.35f, CutSeconds = 0.3f;
-        const float ArmsOut = 0.6f; // arms leave a movement more slowly than the rest of the body
+        const float FaceSeconds = 0.12f, StanceSeconds = 0.6f, FadeIn = 0.25f, FadeOut = 0.35f, CutSeconds = 0.3f;
 
         [Tooltip("Seconds between two blinks, shortest and longest.")]
         public Vector2 blinkPause = new Vector2(2f, 6f);
@@ -23,24 +23,36 @@ namespace Tsukumo.Characters
         [Min(1f)] public float breathSeconds = 4f;
 
         // A movement that is running. cut counts the seconds since another one took over, or is -1.
-        sealed class Playing { public Movement movement; public float time, cut = -1f; }
+        sealed class Run { public string name; public Movement movement; public float time, cut = -1f; }
 
         readonly Dictionary<string, Movement> movements = new Dictionary<string, Movement>();
-        readonly Dictionary<string, Movement> gestures = new Dictionary<string, Movement>();
-        readonly Dictionary<string, Posture> postures = new Dictionary<string, Posture>();
-        readonly List<Playing> playing = new List<Playing>();
+        readonly List<Run> running = new List<Run>();
         CharacterBones bones;
         LooseBones loose;
         IFace face;
-        Posture posture, lastPosture;
+        Posture stance = new HandsOnHipsPosture(), lastStance;
         string shown = Expressions.Neutral;
-        float amount, showUntil, blinkAt, idleAt, randomStart;
-        float postureWeight, postureSince, lastWeight, lastSince;
+        float amount, blinkAt, idleAt, randomStart;
+        float stanceWeight = 1f, stanceSince, lastWeight, lastSince;
 
-        // The expression that was asked for last.
-        public string Expression { get; private set; } = Expressions.Neutral;
-        public IEnumerable<string> ExpressionNames => new[] { Expressions.Neutral }.Concat(face.Names);
+        // Everything she can do, in the order it was added.
         public IEnumerable<string> MovementNames => movements.Keys;
+
+        // What she is doing right now, or null while she just stands.
+        public string Playing => running.LastOrDefault(run => run.cut < 0f)?.name;
+
+        // The way she stands between movements; she changes to a new one
+        // softly. null: her arms just hang.
+        public Posture Stance
+        {
+            get => stance;
+            set
+            {
+                if (value == stance) return;
+                lastStance = stance; lastWeight = stanceWeight; lastSince = stanceSince;
+                stance = value; stanceWeight = 0f; stanceSince = Time.time;
+            }
+        }
 
         // Whoever loads a model calls this once, while it stands in its T-pose.
         // loose: hair and other parts that should swing after the body, if any.
@@ -51,25 +63,14 @@ namespace Tsukumo.Characters
             this.loose = loose;
             Movements.AddTo(this);
             Emotions.AddTo(this);
-            StandLike(Expression);
-            postureWeight = 1f; // she is already standing that way when she appears
+            // An expression of this model that no movement uses gets a plain one,
+            // so that everything her face can do can also be asked for.
+            foreach (string name in face.Names)
+                if (!movements.ContainsKey(name)) movements[name] = new FaceMovement(name);
             randomStart = Random.Range(0f, 1000f); // so that she does not start every day the same way
             blinkAt = Time.time + Random.Range(blinkPause.x, blinkPause.y);
             idleAt = Time.time + Random.Range(idlePause.x, idlePause.y);
             Update();
-        }
-
-        // Changes her expression, for some seconds or (0) until the next change:
-        // her face, the movement that belongs to it, and the way she stands.
-        // Returns false if this character does not have that expression.
-        public bool Show(string expression, float seconds = 0f)
-        {
-            if (!ExpressionNames.Contains(expression)) return false;
-            Expression = expression;
-            showUntil = seconds > 0f ? Time.time + seconds : float.PositiveInfinity;
-            StandLike(expression);
-            if (gestures.TryGetValue(expression, out Movement gesture)) Begin(gesture);
-            return true;
         }
 
         // Starts a movement; one that is still running makes way for it.
@@ -77,79 +78,64 @@ namespace Tsukumo.Characters
         public bool Play(string name)
         {
             if (!movements.TryGetValue(name, out Movement next)) return false;
-            Begin(next);
+            Begin(name, next);
             return true;
         }
 
-        // Teaches her a movement. It shows up in Play and in the menu.
+        // Teaches her a movement, or replaces one she knows by that name.
+        // It shows up in Play and in the menu.
         public void AddMovement(string name, Movement added) => movements[name] = added;
 
-        // What her body does for an expression: a movement when it begins, and a
-        // way of standing while it lasts. Either may be null. The way she stands
-        // for "neutral" is the way she stands most of the day.
-        public void Embody(string expression, Movement gesture, Posture standing)
+        void Begin(string name, Movement next)
         {
-            if (gesture != null) gestures[expression] = gesture; else gestures.Remove(expression);
-            if (standing != null) postures[expression] = standing; else postures.Remove(expression);
-            if (expression == Expression) StandLike(expression);
-        }
-
-        // Changes softly to the way of standing that belongs to an expression.
-        void StandLike(string expression)
-        {
-            postures.TryGetValue(expression, out Posture next);
-            if (next == posture) return;
-            lastPosture = posture; lastWeight = postureWeight; lastSince = postureSince;
-            posture = next; postureWeight = 0f; postureSince = Time.time;
-        }
-
-        void Begin(Movement next)
-        {
-            foreach (Playing other in playing)
+            foreach (Run other in running)
                 if (other.cut < 0f) other.cut = 0f;
-            playing.Add(new Playing { movement = next });
+            running.Add(new Run { name = name, movement = next });
             idleAt = Time.time + next.Seconds + Random.Range(idlePause.x, idlePause.y);
+            // People blink when they start to move. It also hides the moment her face changes.
+            if (Time.time < blinkAt) blinkAt = Time.time;
         }
 
         void Update()
         {
             if (bones == null) return;
             float step = Time.deltaTime;
-            if (Time.time >= showUntil) Show(Expressions.Neutral);
             if (Time.time >= idleAt) DoSomething();
 
             // Every frame builds the pose again, layer on layer.
             bones.Stand();
-            lastWeight = Mathf.MoveTowards(lastWeight, 0f, step / PostureSeconds);
-            postureWeight = Mathf.MoveTowards(postureWeight, 1f, step / PostureSeconds);
-            StandAs(lastPosture, lastSince, lastWeight);
-            StandAs(posture, postureSince, postureWeight);
+            lastWeight = Mathf.MoveTowards(lastWeight, 0f, step / StanceSeconds);
+            stanceWeight = Mathf.MoveTowards(stanceWeight, 1f, step / StanceSeconds);
+            StandAs(lastStance, lastSince, lastWeight);
+            StandAs(stance, stanceSince, stanceWeight);
 
-            float eyesClosed = Blink();
-            string wanted = Expression;
-            for (int i = 0; i < playing.Count; i++)
+            float eyesClosed = Blink(), much = 0f;
+            string wanted = Expressions.Neutral;
+            for (int i = 0; i < running.Count; i++)
             {
-                Playing now = playing[i];
+                Run now = running[i];
                 Movement movement = now.movement;
                 now.time += step;
                 if (now.cut >= 0f) now.cut += step;
-                if (now.time >= movement.Seconds || now.cut >= CutSeconds) { playing.RemoveAt(i--); continue; }
+                if (now.time >= movement.Seconds || now.cut >= CutSeconds) { running.RemoveAt(i--); continue; }
                 float cut = now.cut < 0f ? 1f : Gently(1f - now.cut / CutSeconds);
                 float weight = Gently(now.time / FadeIn) * Gently((movement.Seconds - now.time) / FadeOut) * cut;
                 // Hands that rest somewhere, on her hips for example, take a moment
                 // longer. So they go straight to where the movement wants them.
-                float arms = Gently(now.time / movement.ArmsJoin) * Gently((movement.Seconds - now.time) / ArmsOut) * cut;
+                float arms = Gently(now.time / movement.ArmsJoin) * Gently((movement.Seconds - now.time) / movement.ArmsLeave) * cut;
                 bones.Mark();
                 movement.Pose(bones, now.time);
                 bones.Blend(weight, arms);
                 eyesClosed = Mathf.Max(eyesClosed, movement.EyesClosed(now.time) * weight);
-                if (movement.Face != null && now.cut < 0f && now.time < movement.Seconds - FadeOut) wanted = movement.Face;
+                // Her face belongs to the movement that has not been cut short.
+                (string name, float value) = movement.Face(now.time);
+                if (now.cut < 0f && name != null && value > 0f) { wanted = name; much = Mathf.Clamp01(value) * weight; }
             }
             Breathe();
             Fidget();
             bones.Apply();
             loose?.Update(step);
-            UpdateFace(wanted, eyesClosed);
+            UpdateFace(wanted, much, eyesClosed);
         }
 
         void StandAs(Posture standing, float since, float weight)
@@ -164,20 +150,20 @@ namespace Tsukumo.Characters
         void DoSomething()
         {
             idleAt = Time.time + Random.Range(idlePause.x, idlePause.y);
-            if (playing.Count > 0 || (posture != null && !posture.Restless)) return;
+            if (running.Count > 0) return;
             float pick = Random.value * movements.Values.Sum(m => m.ByHerself);
-            foreach (Movement movement in movements.Values)
+            foreach (KeyValuePair<string, Movement> one in movements)
             {
-                pick -= movement.ByHerself;
-                if (movement.ByHerself > 0f && pick <= 0f) { Begin(movement); return; }
+                pick -= one.Value.ByHerself;
+                if (one.Value.ByHerself > 0f && pick <= 0f) { Begin(one.Key, one.Value); return; }
             }
         }
 
-        // Fades the old expression out first, then the new one in.
-        void UpdateFace(string wanted, float eyesClosed)
+        // Fades the old expression out first, then the new one in, as far as 'much' says.
+        void UpdateFace(string wanted, float much, float eyesClosed)
         {
             if (shown != wanted && amount <= 0f) shown = wanted;
-            float target = shown == wanted && shown != Expressions.Neutral ? 1f : 0f;
+            float target = shown == wanted ? much : 0f;
             amount = Mathf.MoveTowards(amount, target, Time.deltaTime / FaceSeconds);
             face.Apply(shown, amount, eyesClosed);
         }

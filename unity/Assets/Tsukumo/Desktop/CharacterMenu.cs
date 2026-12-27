@@ -4,11 +4,9 @@ using UnityEngine;
 
 namespace Tsukumo.Desktop
 {
-    // Right-click on her body: one list with everything she can do right now.
-    // First what she does once, then, below a line, the expressions, which
-    // stay until another one is chosen. It lists what the character offers,
-    // so new movements and expressions show up here without any change to
-    // this file.
+    // Right-click on her body: one list with everything she can do. Click an
+    // entry and she does it once. It lists what the character offers, so a new
+    // movement shows up here without any change to this file.
     [RequireComponent(typeof(DesktopCompanion)), DisallowMultipleComponent]
     public sealed class CharacterMenu : MonoBehaviour
     {
@@ -19,9 +17,8 @@ namespace Tsukumo.Desktop
             [Movements.Wave] = "招手", [Movements.Nod] = "点头", [Movements.Shake] = "摇头", [Movements.Bow] = "鞠躬",
             [Movements.Hop] = "跳一下", [Movements.Stretch] = "伸懒腰", [Movements.LookAround] = "东张西望",
             [Movements.Tiptoe] = "踮踮脚", [Movements.Neck] = "活动脖子", [Movements.Sway] = "背着手晃一晃", [Movements.Yawn] = "打哈欠",
-            [Expressions.Neutral] = "平静", [Expressions.Happy] = "开心", [Expressions.Angry] = "生气",
-            [Expressions.Sad] = "难过", [Expressions.Surprised] = "惊讶", [Expressions.Relaxed] = "放松",
-            [Expressions.Wink] = "眨单眼",
+            [Expressions.Happy] = "开心", [Expressions.Angry] = "生气", [Expressions.Sad] = "难过",
+            [Expressions.Surprised] = "惊讶", [Expressions.Relaxed] = "放松", [Expressions.Wink] = "眨单眼",
         };
 
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
@@ -35,16 +32,8 @@ namespace Tsukumo.Desktop
             var menu = new NativeMenu();
             if (character != null)
             {
-                bool any = false;
                 foreach (string name in character.MovementNames)
-                {
                     menu.Add(Label(name), () => character.Play(name));
-                    any = true;
-                }
-                if (any) menu.AddLine();
-                // "neutral" is always among them. The one she has now gets a tick.
-                foreach (string name in character.ExpressionNames)
-                    menu.Add(Label(name), () => character.Show(name), name == character.Expression);
                 menu.AddLine();
             }
             menu.Add(Label("Quit"), Application.Quit);
