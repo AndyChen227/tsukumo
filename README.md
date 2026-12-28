@@ -107,6 +107,7 @@ I build this together with Claude, an AI assistant. Claude wrote the code so far
 - 🧪 **When a step is finished:** I try every step on my own PC, and the next one starts only after I accept it.
 - 👗 **How characters work:** one folder per character, with outfits you name freely instead of fixed categories.
 - 📓 **Nothing hidden:** the [journal](docs/journal/README.md) also tells what went wrong at each step, and a step is only finished when its pages are written.
+- 🤖 **The AI follows the framework:** the framework is settled first, Claude builds one step at a time, and asks me first about anything the framework does not have. These rules are written down for it in [Before you start](CLAUDE.md).
 
 ---
 

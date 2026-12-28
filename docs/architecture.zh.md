@@ -160,7 +160,7 @@ sequenceDiagram
 | 一个菜单项 | `CharacterMenu` 里的一行 | 写上文字和要做的事 | [右键菜单](features/right-click-menu.zh.md#-加一个菜单项) |
 | 让她对某件事做出反应 | 不用写新的类 | `character.Play("happy")`、`character.Play("wave")` | [动作](features/movements.zh.md) |
 
-最后一行是给以后的功能准备的：聊天和主动开口做出来之后，就是用这一句话让她做出反应。带情绪的动作和日常动作用的是同一句。
+最后一行是让她做动作的那一句话，带情绪的动作和日常动作用的是同一句。现在用它的只有右键菜单。以后的功能不会自己说这一句，而是把请求单交给**核心**，由核心排好队，再替它们说。见下面的[分三层，谁可以叫谁](#-分三层谁可以叫谁)。
 
 ## 🔒 哪些公开，哪些只留在本地
 
@@ -185,34 +185,49 @@ flowchart LR
 - 在 Unity 项目里，所有私人内容都放在一个被忽略的文件夹 `Assets/_Local/` 里。公开的代码从不引用它，所以没有它项目也能打开。
 - 在 `characters/` 里，除了两个示例角色，其他文件夹全部被忽略。这样不能分享的模型就不会被误传上去。
 
-## 🔮 还不存在的部分
+## 🧱 分三层，谁可以叫谁
 
-虚线框是[项目规划](plan.zh.md)里的计划，具体形式以后可能会变。
+上面讲的都是现在已有的部分，也就是她本人。以后要加的聊天、提醒和其他功能，不会和她直接连在一起，中间隔着一个**核心**。这是整个程序的骨架，写任何新功能之前，都要先看这张图。
+
+> 🚧 第二层和第三层是计划，程序里还没有。✅ 现在已有 · 📌 已经决定，还没做
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
-flowchart TB
-    subgraph today["✅ 现在已有"]
-        loading["读取角色"]
-        window["桌面窗口"]
-        motion["动作和表情"]
+flowchart TD
+    subgraph top["🧰 第三层 · 功能：决定要做什么 📌"]
+        chat["💬 打字聊天"]
+        idle["🗣️ 主动开口"]
+        skill["⏰ 提醒、作业清单<br>和别的技能"]
+        hw["🥤 硬件发来的消息"]
+        chat ~~~ skill
+        idle ~~~ hw
     end
-    subgraph later["⏳ 计划中，还没做"]
-        bubble["文字气泡和打字聊天"]
-        idle["主动开口"]
-        remind["提醒和作业清单"]
-        judge["知道什么时候该开口"]
-        hw["连接硬件"]
+    core["👻 第二层 · 核心 📌<br>收请求单，排队<br>换成她的语气"]
+    subgraph body["🧍 第一层 · 她本人"]
+        ch["Character ✅<br>动作和表情"]
+        win["DesktopCompanion ✅<br>桌面窗口和鼠标"]
+        bubble["💬 文字气泡 📌"]
     end
-    loading --> motion
-    window --> bubble
-    bubble --> idle
-    motion --> idle
-    idle --> judge
-    idle --> remind
-    remind --> hw
+    top -- "📝 只交请求单" --> core
+    core -. "📣 告诉它们发生了什么" .-> top
+    core -- "character.Play(...)" --> ch
+    core -- "要说的话" --> bubble
     classDef planned stroke-dasharray: 5 4
-    class bubble,idle,remind,judge,hw planned
+    classDef done fill:#d3f9d8,stroke:#2f9e44,color:#1b1b1b
+    class chat,idle,skill,hw,core,bubble planned
+    class ch,win done
 ```
 
-这些部分以后怎么让别人也能往上加东西，见[平台构想](platform/README.zh.md)。
+| 谁 | 可以 | 不可以 |
+| --- | --- | --- |
+| 🧰 功能 | 把请求单交给核心<br>用核心提供的定时和记事本 | 自己去碰文字气泡或 `Character`<br>翻别的功能的记事本<br>认屏幕上是哪个角色 |
+| 👻 核心 | 用 `character.Play(...)` 让她做动作<br>让气泡显示她要说的话 | 知道某一个具体的功能<br>比如什么是吃药、什么是记账 |
+| 🧍 她本人 | 自己呼吸、眨眼、找事做<br>被叫到时做一个动作 | 知道核心、功能或 AI 的存在 |
+
+这样分的好处是：加一个新功能时，核心和她本人的代码都不用改；换一个角色时，所有功能照常能用。
+
+**现在的情况**：程序里只有第一层。眼下会叫她做动作的只有右键菜单，它直接用 `character.Play`。核心做出来以后，右键菜单也走同一个入口。
+
+核心不会一次做完，而是跟着功能一点点长出来：做打字聊天时先有入口，做主动开口时再有排队。排队的规矩和东西存在哪，见[核心怎么工作](platform/core.zh.md)。每一步具体做什么，见项目规划里的[步骤卡](plan.zh.md#-步骤卡)。
+
+角色文件夹只管形象、性格和台词，和功能完全分开。以后别人怎么加功能、加角色、接硬件，见[平台构想](platform/README.zh.md)。

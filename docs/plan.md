@@ -65,6 +65,38 @@ What has to come along with these steps:
 - From chat onwards, features are put together from **building blocks**, to prepare for Stage 2. → [Adding a skill](platform/skills.md)
 - **Switching characters** includes a check-up: whatever is missing is replaced by a default, and she tells you. → [Checklist for a new character](platform/new-character.md)
 
+### 🧾 Step cards
+
+Every step that is not finished gets a card before work starts. It says three things: the goal, how I will know it is finished, and what is not part of this step. Claude builds what the card says and nothing else. The later stages are still far away, so their cards are written when they come near.
+
+The numbers are those of the [journal](journal/README.md) chapters, so typed chat is step 6. When a step is finished, its card is marked ✅.
+
+> 📌 I have agreed to the scope · 💭 a first draft, which I confirm again before work starts
+
+| | Step 6: typed chat 📌 |
+| --- | --- |
+| 🎯 Goal | I type, and she answers in a speech bubble |
+| ✅ Finished when | ① A click on her opens a box to type in, and she answers in a bubble<br>② Her tone fits her personality, and a fitting movement comes with it<br>③ On the settings page, DeepSeek, Qwen, Claude and GPT take one click each<br>④ Any other address can be typed in<br>⑤ A "test connection" button, and errors explained in plain words<br>⑥ Without a key she still moves, and answers with ready-made lines<br>⑦ It is tried for real with Claude first |
+| 🚫 Not in this step | Voice<br>Speaking first<br>Adding skills in plain words |
+| 👻 What the core gains | The one way in, and the place for settings and keys |
+
+| | Step 7: she speaks first 💭 |
+| --- | --- |
+| 🎯 Goal | She says something by herself when I am not talking to her |
+| ✅ Finished when | ① Now and then she says a line of small talk, together with a movement<br>② How often can be set, and it can be switched off<br>③ Small talk never cuts in while she answers me or is mid-sentence<br>④ Small talk that waited too long is dropped, not saved up<br>⑤ Without a key she uses the character's ready-made lines |
+| 🚫 Not in this step | Judging whether I am busy (Stage 4)<br>Remarks about what I am doing<br>Reminders such as water and medicine (Stage 2) |
+| 👻 What the core gains | The four levels of the line, and small talk that expires<br>The automatic tests begin here, with the rules of the line |
+| 💭 Still open | Whether to note on this PC if I reacted after she spoke, for Stage 4 |
+
+| | Step 8: switch characters and outfits 💭 |
+| --- | --- |
+| 🎯 Goal | Change to another character, or to another outfit, without restarting the app |
+| ✅ Finished when | ① In the app I can pick another character or outfit, and she changes at once<br>② After the change, movements, expressions and chat work as before<br>③ A new character brings her own tone. A new outfit does not change it<br>④ Every change runs a check-up: a default replaces whatever is missing<br>⑤ She tells me in plain words what was replaced<br>⑥ With broken files she does not just vanish. She tells me what is wrong |
+| 🚫 Not in this step | Changing clothes by herself<br>Movements that belong to one character only<br>Downloading characters from a workshop |
+| 💭 Still open | Whether she remembers where she stood last time, and which character was used |
+
+Every card has the first three rows. "What the core gains" says what [the core](platform/core.md) gets in this step, because it grows together with the features.
+
 ## 🧰 Stage 2: Skills
 
 This is version 2. A feature is a few plain sentences written for her, called a "skill". Put it into the `skills` folder, and she can do one more thing. → [Adding a skill](platform/skills.md)
@@ -171,7 +203,7 @@ flowchart TD
     save --> say
 ```
 
-Every step is written down in the same form before work starts. This is the real one for step 3:
+Every step is written down in the same form before work starts, as a **step card**. This is the real one for step 3. The cards of the steps to come are [further up](#-step-cards):
 
 | | Step 3: she stands on the desktop |
 | --- | --- |
@@ -184,6 +216,8 @@ Three habits keep me from being led around by the AI:
 - 💡 A new idea goes on the "later" list first. I decide whether it gets built.
 - 🗣️ When I do not understand an explanation, I ask for plain words before I agree.
 - ↩️ When something is still wrong after two or three tries, we go back to the last working version and I describe the need again.
+
+The same rules are also written down for Claude, in [Before you start](../CLAUDE.md). Claude Code reads that file by itself when it works in this repository, so every new session starts from the same rules.
 
 ## ⚖️ Decisions so far
 

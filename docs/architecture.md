@@ -160,7 +160,7 @@ This project is open source, so the code has a few **interfaces** on purpose: ag
 | A menu entry | One line in `CharacterMenu` | The text and what to do | [Right-click menu](features/right-click-menu.md#-adding-a-menu-entry) |
 | A reaction of hers to something | No new class | `character.Play("happy")`, `character.Play("wave")` | [Movements](features/movements.md) |
 
-The last row is there for features to come: once chat and speaking up exist, this one call is how they will make her react. Movements that show a feeling and everyday movements are asked for in the same way.
+The last row is the one call that makes her move. Movements that show a feeling and everyday movements are asked for in the same way. Today only the right-click menu uses it. Features to come will not make this call themselves: they hand a request slip to **the core**, which lines the slips up and makes the call for them. See [Three layers, and who may call whom](#-three-layers-and-who-may-call-whom) below.
 
 ## 🔒 What is public and what is private
 
@@ -185,34 +185,49 @@ Two rules in [`.gitignore`](../.gitignore), the list of files that git must leav
 - Inside the Unity project, everything private lives in one ignored folder, `Assets/_Local/`. The public code never refers to it, so the project opens without it.
 - Inside `characters/`, every folder is ignored except the two samples. A model that may not be shared cannot be uploaded by accident.
 
-## 🔮 Parts that do not exist yet
+## 🧱 Three layers, and who may call whom
 
-The dashed boxes are plans from the [project plan](plan.md). Their shape may still change.
+Everything above is what exists today: she herself. Chat, reminders and all other features to come will not be wired to her directly. Between them sits **the core**. This is the skeleton of the whole program, so look at this picture before writing any new feature.
+
+> 🚧 The second and third layer are plans. They are not in the program yet. ✅ exists today · 📌 decided, not built yet
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
-flowchart TB
-    subgraph today["✅ Exists today"]
-        loading["Character loading"]
-        window["Desktop window"]
-        motion["Movements and expressions"]
+flowchart TD
+    subgraph top["🧰 Layer 3 · Features: decide what to do 📌"]
+        chat["💬 Typed chat"]
+        idle["🗣️ Speaking first"]
+        skill["⏰ Reminders, homework list<br>and other skills"]
+        hw["🥤 Messages from hardware"]
+        chat ~~~ skill
+        idle ~~~ hw
     end
-    subgraph later["⏳ Planned, not built"]
-        bubble["Speech bubble<br>and typed chat"]
-        idle["Speaking by herself"]
-        remind["Reminders and<br>homework list"]
-        judge["Knowing when to speak"]
-        hw["Hardware link"]
+    core["👻 Layer 2 · The core 📌<br>takes the slips, lines them up,<br>puts the words in her tone"]
+    subgraph body["🧍 Layer 1 · She herself"]
+        ch["Character ✅<br>movements and expressions"]
+        win["DesktopCompanion ✅<br>desktop window and mouse"]
+        bubble["💬 Speech bubble 📌"]
     end
-    loading --> motion
-    window --> bubble
-    bubble --> idle
-    motion --> idle
-    idle --> judge
-    idle --> remind
-    remind --> hw
+    top -- "📝 request slips only" --> core
+    core -. "📣 tells them what happened" .-> top
+    core -- "character.Play(...)" --> ch
+    core -- "her words" --> bubble
     classDef planned stroke-dasharray: 5 4
-    class bubble,idle,remind,judge,hw planned
+    classDef done fill:#d3f9d8,stroke:#2f9e44,color:#1b1b1b
+    class chat,idle,skill,hw,core,bubble planned
+    class ch,win done
 ```
 
-How others will be able to add to these parts is described in [the platform idea](platform/README.md).
+| Who | May | May not |
+| --- | --- | --- |
+| 🧰 A feature | Hand a request slip to the core<br>Use the core's timer and notebook | Touch the speech bubble or `Character`<br>Read another feature's notebook<br>Depend on which character is shown |
+| 👻 The core | Make her move with `character.Play(...)`<br>Show her words in the bubble | Know any single feature,<br>such as medicine or accounts |
+| 🧍 She herself | Breathe, blink, find something to do<br>Play a movement when asked | Know about the core, features or an AI |
+
+What this buys: a new feature needs no change in the core or in her own code, and a new character keeps every feature.
+
+**Where things stand today:** the program has only the first layer. The right-click menu is the one place that makes her move, and it calls `character.Play` directly. Once the core exists, the menu will go through the same way in.
+
+The core is not built all at once. It grows together with the features: typed chat brings the way in, speaking first brings the line. The rules of the line and where things are kept are on the page [How the core works](platform/core.md). What each step builds is on its [step card](plan.md#-step-cards) in the project plan.
+
+A character folder holds looks, personality and lines only, completely separate from the features. How others will add skills, characters and hardware is described in [the platform idea](platform/README.md).

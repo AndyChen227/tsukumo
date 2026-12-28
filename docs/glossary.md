@@ -120,7 +120,8 @@ These words come from [the platform idea](platform/README.md) and describe parts
 | Word | Meaning | More |
 | --- | --- | --- |
 | **Platform** | Something that does only the basics and lets others add to it. A phone's system is a platform | [The platform idea](platform/README.md) |
-| **Core** | The part of the program that stays the same and connects characters with skills | [The platform idea](platform/README.md) |
+| **Core** | The part of the program that stays the same and connects characters with skills | [How the core works](platform/core.md) |
+| **Request slip** | What a feature hands to the core when it wants her to say or do something. It says who it is from, what to say, which movement, and how urgent it is | [How the core works](platform/core.md) |
 | **Skill** | A few plain sentences that tell her how to do one new thing | [Adding a skill](platform/skills.md) |
 | **Building block** | One of the core's five basic abilities: timer, notebook, speaking, asking, messages | [Adding a skill](platform/skills.md) |
 | **AI model** | A program that understands and writes human language. It usually runs on an AI company's computers | [AI models and keys](platform/ai-models.md) |
@@ -140,6 +141,9 @@ These words come from [the platform idea](platform/README.md) and describe parts
 | **Stage** | A large part of the plan with one goal, such as "a companion on the desktop" | [Project plan](plan.md) |
 | **Step** | One piece of work inside a stage, small enough to test by itself | [Journal](journal/README.md) |
 | **Accept** | I try a finished step on my own PC and say yes. Only then the next step begins | [Project plan](plan.md#-how-one-step-is-run) |
+| **Step card** | Three lines written down before a step starts: the goal, when it is finished, and what is not part of it | [Project plan](plan.md#-step-cards) |
+| **Framework** | What is settled first and followed from then on: the stages and their order, the step cards, the rules of the core, the three layers | [Before you start](../CLAUDE.md) |
+| **`CLAUDE.md`** | The rules written for Claude. Claude Code reads this file by itself when it works in this repository | [Before you start](../CLAUDE.md) |
 | **Regression test** | Checking again that old things still work after something new was added | [Journal step 4](journal/04-public-repo-and-samples.md) |
 | **Sample character** | One of the two characters that come with the repository, so that anyone can try the app | [`characters/`](../characters/README.md) |
 | **Tsukumogami** | In Japanese folklore, an old object that wakes up with a spirit of its own. The project's name comes from it | |
