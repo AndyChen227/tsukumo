@@ -194,14 +194,7 @@ Everything above is what exists today: she herself. Chat, reminders and all othe
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
-    subgraph top["🧰 Layer 3 · Features: decide what to do 📌"]
-        chat["💬 Typed chat"]
-        idle["🗣️ Speaking first"]
-        skill["⏰ Reminders, homework list<br>and other skills"]
-        hw["🥤 Messages from hardware"]
-        chat ~~~ skill
-        idle ~~~ hw
-    end
+    top["🧰 Layer 3 · Features: decide what to do 📌<br>💬 Typed chat<br>🗣️ Speaking first<br>⏰ Reminders, homework list and other skills<br>🥤 Messages from hardware"]
     core["👻 Layer 2 · The core 📌<br>takes the slips, lines them up,<br>puts the words in her tone"]
     subgraph body["🧍 Layer 1 · She herself"]
         ch["Character ✅<br>movements and expressions"]
@@ -209,12 +202,13 @@ flowchart TD
         bubble["💬 Speech bubble 📌"]
     end
     top -- "📝 request slips only" --> core
-    core -. "📣 tells them what happened" .-> top
+    core -. "📣 says what happened" .-> top
     core -- "character.Play(...)" --> ch
+    core ~~~ win
     core -- "her words" --> bubble
     classDef planned stroke-dasharray: 5 4
     classDef done fill:#d3f9d8,stroke:#2f9e44,color:#1b1b1b
-    class chat,idle,skill,hw,core,bubble planned
+    class top,core,bubble planned
     class ch,win done
 ```
 

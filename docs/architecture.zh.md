@@ -194,14 +194,7 @@ flowchart LR
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
-    subgraph top["🧰 第三层 · 功能：决定要做什么 📌"]
-        chat["💬 打字聊天"]
-        idle["🗣️ 主动开口"]
-        skill["⏰ 提醒、作业清单<br>和别的技能"]
-        hw["🥤 硬件发来的消息"]
-        chat ~~~ skill
-        idle ~~~ hw
-    end
+    top["🧰 第三层 · 功能：决定要做什么 📌<br>💬 打字聊天<br>🗣️ 主动开口<br>⏰ 提醒、作业清单和别的技能<br>🥤 硬件发来的消息"]
     core["👻 第二层 · 核心 📌<br>收请求单，排队<br>换成她的语气"]
     subgraph body["🧍 第一层 · 她本人"]
         ch["Character ✅<br>动作和表情"]
@@ -211,10 +204,11 @@ flowchart TD
     top -- "📝 只交请求单" --> core
     core -. "📣 告诉它们发生了什么" .-> top
     core -- "character.Play(...)" --> ch
+    core ~~~ win
     core -- "要说的话" --> bubble
     classDef planned stroke-dasharray: 5 4
     classDef done fill:#d3f9d8,stroke:#2f9e44,color:#1b1b1b
-    class chat,idle,skill,hw,core,bubble planned
+    class top,core,bubble planned
     class ch,win done
 ```
 
