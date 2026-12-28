@@ -76,6 +76,8 @@ flowchart LR
 - Add a skill, and every character has it.
 - A skill only says what to do, and the tone comes from the character. This is one of the [three rules for skills](skills.md#-three-rules-for-these-notes-).
 
+How the core passes messages on, who speaks first and where things are kept: [How the core works](core.md).
+
 ## 🧭 What would you like to do?
 
 | I want to … | What I need to be able to do | Page |

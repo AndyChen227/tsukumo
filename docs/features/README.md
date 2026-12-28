@@ -55,5 +55,5 @@ These have no page yet, because there is nothing to explain yet. A page is writt
 | 🗯️ | Starting a conversation by herself | 1 |
 | 🔀 | Switching characters and outfits while the app runs | 1 |
 | ⏰ | Reminders and a homework list | 2 |
-| 🤫 | Knowing when to speak | 3 |
-| 🥤 | Hardware, for example a coaster that senses drinking | 4 |
+| 🤫 | Knowing when to speak | 4 |
+| 🥤 | Hardware, for example a coaster that senses drinking | 5 |

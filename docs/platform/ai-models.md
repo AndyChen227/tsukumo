@@ -62,7 +62,7 @@ Claude offers it too, but its [official page](https://platform.claude.com/docs/e
 | | Without a key | With a key |
 | --- | :-: | :-: |
 | Standing on the desktop, being dragged | ✅ works today | ✅ works today |
-| Movements and expressions | 📌 | 📌 |
+| Movements and expressions | ✅ works today | ✅ works today |
 | Reminders on time | 📌 ready-made lines | 📌 different words each time |
 | Typed chat | — | 📌 |
 | Telling her to learn a new skill | — | 📌 |
